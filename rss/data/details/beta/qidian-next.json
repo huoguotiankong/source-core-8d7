@@ -1,16 +1,16 @@
 {
   "kind": "source",
   "title": "🌈 起点增强 · Beta",
-  "summary": "Beta 1.3.0-beta4：修复 Android Rhino 下 QQ段评因 globalThis 缺失与点击回调缺 book/chapter 对象导致的静默回退；回退时弹出具体原因并写入诊断面板。",
+  "summary": "Beta 1.3.0-beta5：修复 QQ段评楼中楼回复正文为空 Bug；楼中楼补齐头像/回复对象/时间/IP/点赞/配图与收起展开；新增「复制原文」与评论/回复一键「复制」按钮，视觉交互与起点段评统一。",
   "badges": [
     "Beta",
-    "1.3.0-beta4",
-    "QQ段评修复"
+    "1.3.0-beta5",
+    "楼中楼修复"
   ],
   "sections": [
     {
       "title": "本版更新",
-      "text": "修复 Android Rhino 环境致命 Bug：review_qq 原加密模块依赖 globalThis（Rhino 1.7 不存在），在模块闭包内抛错并被静默吞掉；现改用模块内局部对象 _qqRoot 绑定 QQBlowfishConst / QQBCrypt / QQFockDevice，彻底消除 globalThis 依赖；修复阅读点击气泡回调中 book / chapter 对象常为空的问题：新增多层书名/章名获取链（当前对象 → 变量 → 内存/持久缓存 → 起点 m 站轻量化兜底），并在正文入口自动写入缓存；新增可观测回退诊断：若 QQ段评因未收录或网络异常回退起点段评，会弹出简短提示并在「诊断」面板显示「QQ回退: 具体原因」，再也不会静默切换；其余 24 个懒加载模块字节级不变，Stable 1.2.9 严格未动"
+      "text": "修复 QQ段评楼中楼回复正文为空的 Bug：对齐 userIdeaDetail 真实字段（originalContent / originalUser / replyOriginalUser / originalImages / createTimeStr）；楼中楼视觉与信息补齐：24px 圆形头像（含确定性彩色字母兜底与加载统计）、作者/粉丝徽章、A 回复 B 标注、配图点击灯箱放大、时间与 IP、SVG 点赞图标及「展开/加载更多/收起」流畅切换；交互与起点段评保持统一：原文卡片新增「复制原文」，主评论与每条楼中楼回复均新增一键「复制」按钮，统一底部时间/复制/点赞行布局并完整适配深色与液态玻璃皮肤；仅升级 review_qq 模块，其余 26 个懒加载模块（含起点段评 review / review_local_ui 及全部正文源）字节级不变；Stable 1.2.9 严格未动"
     },
     {
       "title": "版本状态",
@@ -21,7 +21,7 @@
       "text": "从本订阅页重新导入/更新即可覆盖现有 🌈 起点增强 · Beta。"
     }
   ],
-  "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13004",
-  "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=13004",
-  "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13004"
+  "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13005",
+  "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=13005",
+  "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13005"
 }

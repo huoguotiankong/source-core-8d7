@@ -1,3 +1,8 @@
+## 2026-12-27 · qidian-next 1.3.0-beta5 — 修复 QQ段评楼中楼正文并统一头像/时间/复制按钮
+- **楼中楼修复**：对齐 `userIdeaDetail` 真实字段 `originalContent` / `originalUser` / `replyOriginalUser` / `originalImages` / `createTimeStr`，解决真机回复正文为空的问题。
+- **视觉与交互统一**：补齐 24px 回复头像（彩色字母兜底）、回复对象标注、配图灯箱、展开/加载更多/收起；新增「复制原文」与主评/回复一键「复制」按钮，统一底部时间/复制/SVG点赞行布局。
+- **SHA-256**：`7407dd93ffab40ca6ee3b8a6cd4334585444f68f5a0caded8557791972c9974f`；其余 26 个懒加载模块字节级不变，Stable `1.2.9` 严格未动。
+
 ## 2026-12-27 · qidian-next 1.3.0-beta4 — 修复 Android Rhino globalThis 与气泡点击缺 Meta 导致 QQ段评静默回退
 - **Rhino 兼容修复**：`review_qq` 移除全部 3 处 `globalThis`（改为局部 `_qqRoot` 对象）与 `require()` 分支，避免在 Android Rhino 1.7 懒模块闭包内抛错。
 - **点击上下文补齐**：新增 `qfQqGetBookMetaV130` / `qfQqGetChapTitleV130` 多层兜底（对象 → 变量 → 内存/持久缓存 → 起点 m 站轻量获取），并在 `qfContentEntryV38` 持久化书名/章名缓存。

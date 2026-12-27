@@ -1,3 +1,8 @@
+## 2026-12-27 · 1.3.0-beta5 — QQ段评楼中楼修复与 UI 统一
+- 基线：`1.3.0-beta4`（`66e2faa`）；**Stable `1.2.9` 严格未动**。
+- 仅升级 `review_qq` 弹窗：修复 `originalContent` 楼中楼正文、补齐头像/回复对象/时间/IP/复制原文/复制评论/收起展开与 SVG 点赞；其余 26 个模块字节级不变。
+- SHA-256：`7407dd93ffab40ca6ee3b8a6cd4334585444f68f5a0caded8557791972c9974f`；待真机确认。
+
 ## 2026-12-27 · 1.3.0-beta4 — 修复 Rhino globalThis 与气泡点击缺 Meta
 - 基线：`1.3.0-beta3`（`4a3b654`）；**Stable `1.2.9` 严格未动**。
 - `review_qq` 移除 `globalThis`，新增多层书名/章名兜底与结构化 `{ok, reason}` 回退诊断；SHA-256：`bdb374f43bc9a54ad9027c4a7e009b6315b81137061532e157aaeb1c9221d0da`。
