@@ -1,3 +1,9 @@
+## 2026-12-27 · 1.2.9-beta6 — 一体化快捷面板/正文设置热修
+- 基线：`1.2.9-beta5`（真机已确认搜索标签修复与 `ajaxTestAll` 10源并发测活 10/10 可达 2137ms）；**Stable `1.2.8` 严格未动**。
+- 根因：`Legado_Max` 对已入库/已打开书籍的 `book.intro` 保留 DB 快照，导致旧书详情页不显示新加的「🎛 快捷面板」按钮。
+- 修复：直接升级旧书已有的「⚡ 正文设置」为一体化「⚡ 本书快捷面板 & 正文设置」；`ruleBookInfo.intro` 新按钮换行防溢出；修复 `qfBookInfoOpenRoleV20` → `V373` 与 3 处 WebView `<title>`。
+- 全部 24 个懒模块字节级不变；SHA-256：`36248b51535a77fd5f167c5da0c3fa399ed485363e19c892f86a813d2da4fa91`。
+
 ## 2026-12-27 · 1.2.9-beta5 — MAX 专版优化第四阶段 + 搜索标签热修
 - 基线：`1.2.9-beta4`；**Stable `1.2.8` 严格未动**。
 - 本轮修复：`ruleSearch.kind` / `ruleSearch.wordCount` 展开 Java `ArrayList`，解决 `[玄幻 完结 446.77万字]` 中括号与字数重复问题。

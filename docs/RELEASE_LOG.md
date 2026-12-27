@@ -1,3 +1,9 @@
+## 2026-12-27 · qidian-next 1.2.9-beta6 — 一体化快捷面板/正文设置与角色卡/标题修复（待真机确认）
+- 面向 SUM 版阅读 MAX（`Suml-1/Legado_Max`）热修：只更新 Beta 通道，Stable 1.2.8 严格未动。
+- 升级 `qfBookInfoOpenContentSettingsV1114` 为一体化「⚡ 本书快捷面板 & 正文设置」，解决已缓存书籍详情页不刷新也立即可用单书固定源、全局路由、评论开关、气泡样式与 10 源并发测活。
+- 将 `ruleBookInfo.intro` 的「🎛 快捷面板」移至第二行防溢出；修复 `qfReadQuickPanelV129` 角色卡回调（`V20` → `V373`）；为 3 个 WebView 弹窗补齐 `<title>`；同步 `loginUi` 版本号为 `v1.2.9-beta6`。
+- 全部 24 个懒加载模块字节级不变；文件体积：1118756B → 1124940B；SHA-256：`36248b51535a77fd5f167c5da0c3fa399ed485363e19c892f86a813d2da4fa91`。
+
 ## 2026-12-27 · qidian-next 1.2.9-beta5 — 搜索标签修复、详情快捷面板、首页模块、10源并发测活与评论复制（待真机确认）
 - 面向 SUM 版阅读 MAX（`Suml-1/Legado_Max`）优化第四阶段 + 第三阶段热修：只更新 Beta 通道，Stable 1.2.8 严格未动。
 - 修复 `ruleSearch.kind` 未展开 Java `ArrayList` 导致搜索标签出现中括号与字数重复的 Bug（同步加固 `ruleSearch.wordCount`）。
