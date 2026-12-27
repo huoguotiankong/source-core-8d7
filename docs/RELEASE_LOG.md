@@ -1,3 +1,10 @@
+## 2026-12-27 · qidian-next 1.2.9-beta10 — 新增肥猫(36)/升级顶点(31) + 修复七猫/书旗/万相搜索与检测（待真机确认）
+- **七猫（`preferred_qm` / 21）**：移除返回 404 的失效 tourist 登录，改为官方直签协议（`api-bc` / `api-ks`），支持短篇 `reader_agent=1` 与 EPUB 章节解压；测活探针改 `https://api-bc.wtzw.com/`。
+- **书旗（`preferred_sq` / 22）**：兼容嵌套模块书籍提取与变体搜索（严格校验作者并过滤听书误配），移除详情页对 `source.get/put` 的硬依赖，查可用源优先走高速 `SQ_openToc` JSON。
+- **万相（`fallback_wx` / 35）**：对齐 Donor 搜索表选择器（`table tbody tr` + `a@title` + `td:eq(1)` 作者）及目录/下一页选择器，精简搜索入口并补齐无作者行详情二次校验与 `og:novel:latest_chapter_name` 回退。
+- **顶点（`fallback_my` / 31）+ 新增肥猫（`fallback_fm` / 36）**：同步 `yutinglu` `261116` 家族修复（`DPRE/DPATH` 短 ID、逗号前缀 `F()`、UTF-8 `D8` 搜索解密与首条 IV 覆盖恢复），修复无章节标题时多候选误抛异常；31 展示名更新为「顶点」并保留「猫眼」内部兼容键。
+- **路由与检测面板**：「🚀 11源并发测活」与「🔍 查可用源（5优选 + 6兜底）」全量纳入肥猫(36)与顶点(31)，支持 `lock_31..36` 锁定；其余 20 个懒加载模块字节级不变；SHA-256：`545641567aca44f1057236597f49a2621a0b142fb49196b45bfc44e3560b1623`；Stable 1.2.8 严格未动。
+
 ## 2026-12-27 · qidian-next 1.2.9-beta9 — 修复查可用源卡死/Rhino 正则 + 详情按钮对齐 + 段评弹窗美化（待真机确认）
 - **严重 Bug 修复**：移除 `qfCheckBookProvidersV129` 中 Rhino 不兼容的 ES2018 `/[s\p{P}]+/gu` 正则，改为 ES5 安全正则并增加外层异常提示。
 - **速度优化**：默认先快检 5 优选源并立即出结果，支持一键续检 5 兜底源合并对比 / 刷新全部 10 源；提速 `preferred_dj / preferred_kw / fallback_69 / fallback_wx` 的 `qfProbeBookV129` 为单次轻量探测。
