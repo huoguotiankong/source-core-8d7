@@ -1,16 +1,16 @@
 {
   "kind": "source",
   "title": "🌈 起点增强 · Beta",
-  "summary": "Beta 1.2.9-beta1：修复原猫眼改名顶点后的失效接口；接入加密搜索、多线路目录与 AES 正文，保留猫眼选项及书籍变量 31。",
+  "summary": "Beta 1.2.9-beta2：面向 SUM 版阅读 MAX 优化第一阶段——彻底移除全部失效限免源（情无/神魔/晴天/同人/X）、STV 源及失效服务器评论模块与历史冗余审计数据；默认正文层级改为优选源→兜底源→全源智能（兼容旧配置自动回退），保留全部 10 个优选/兜底源（含顶点修复）与起点本地段评链不变。",
   "badges": [
     "Beta",
-    "1.2.9-beta1",
-    "猫眼"
+    "1.2.9-beta2",
+    "瘦身清理"
   ],
   "sections": [
     {
       "title": "本版更新",
-      "text": "从用户提供的「🐈 顶点小说」书源迁移原猫眼已更新的 API，停用旧 /search 与 /novel/{id}/chapters 链；书籍绑定须书名和作者完全对应，目录按章号及真实章名严格匹配，避免误入同名不同作者或串章；章节线路优先选原站用户选择率高的来源，不可用时尝试其它目录和章节线路；只替换 fallback_my 懒模块并使用独立缓存；「猫眼」名称、书籍变量31、起点官方目录/评论、书旗等其它 Provider 不变；已通过静态语法、模拟搜索/目录/正文、错误作者/章节拒绝和备用线路回退检查；真实 API 与阅读端仍需真机测试"
+      "text": "彻底移除 5 个已失效限免源（情无/神魔/晴天/同人/X）及 STV 源（40/41），清理全部对应懒模块、登录/检测函数与配置项；移除 3 个已关停服务器评论模块（review_server_core/review_server_ui/review_sunny）及每章多余的 qfQwDecorateV1214 判定，统一走起点本地段评链；删除主 jsLib 中约 44 KB 历史静态审计 JSON 与无效顶层字段 shouldOverrideUrlLoading，更新变量说明与设置页文案；默认正文源类别改为优选源（兼容旧限免源/STV 配置与书籍变量自动回退），补齐得间（24）/酷我（25）书籍变量说明；24 个保留懒加载模块（含本地段评/书友圈/角色卡/彩蛋/版权与全部 10 个优选兜底源及顶点修复）字节级保持不变；Stable 1.2.8 未动"
     },
     {
       "title": "版本状态",
@@ -21,7 +21,7 @@
       "text": "从本订阅页重新导入/更新即可覆盖现有 🌈 起点增强 · Beta。"
     }
   ],
-  "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=12091",
-  "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=12091",
-  "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=12091"
+  "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=12092",
+  "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=12092",
+  "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=12092"
 }

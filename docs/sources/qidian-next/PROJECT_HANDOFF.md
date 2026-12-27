@@ -1,3 +1,10 @@
+## 2026-12-27 · 1.2.9-beta2 — MAX 专版优化第一阶段：移除失效限免/STV/服务器评论
+- 基线：`1.2.9-beta1`（含 Stable `1.2.8` 书旗修复 + 猫眼→顶点 API 迁移）；**Stable `1.2.8` 严格未动**。
+- 目标阅读器：`Suml-1/Legado_Max`（SUM 版阅读 MAX）。
+- 本轮清理：8 个失效懒模块（`limited_qw/sm/qt/tr/x`、`review_server_core/ui`、`review_sunny`）、STV 源（40/41）、历史静态审计 JSON、`shouldOverrideUrlLoading`、`loginUrl` 中全部失效账号函数及 `ruleContent.content` 的 `qfQwDecorateV1214` 残留。
+- 兼容保护：24 个保留懒加载模块字节级不变；旧版 `限免源`/`STV源` 配置及旧书籍变量 `1/11-15/40/41` 自动回退；`段评来源=服务器` 强制走本地段评链。
+- 后续路线：待真机确认第一阶段基础阅读、目录、本地段评无回归后，依次推进阶段 2（MAX 原生 `dp:` 气泡与主题自适应）、阶段 3（`SourceCallBack` 长按快捷面板与清缓存联动）、阶段 4（`homepageModules` 首页模块与并发测活工具）。
+
 ## 2026-09-24 · 1.2.8-beta1 — 书旗匹配测试
 
 - 基线：Stable 1.2.7。用户真机发现书旗固定源可把正确书名绑定到错误作者的同名书，继而章节目录完全不对应。

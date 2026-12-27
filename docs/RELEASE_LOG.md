@@ -1,3 +1,11 @@
+## 2026-12-27 · qidian-next 1.2.9-beta2 — 移除限免/STV/失效服务器评论与冗余清理（待真机确认）
+- 面向 SUM 版阅读 MAX（`Suml-1/Legado_Max`）专版优化第一阶段：只更新 Beta 通道，Stable 1.2.8 严格保持不变。
+- 移除 5 个已失效限免源（情无/神魔/晴天/同人/X）与 STV 源（40/41），清理对应懒模块、注册表、设置项及 70+ 登录/检测函数。
+- 移除 3 个已关停服务器评论模块（`review_server_core`、`review_server_ui`、`review_sunny`）及 `qfQwDecorateV1214` 每章判定，统一走起点本地段评链。
+- 清理主 `jsLib` 约 44 KB 历史静态审计 JSON 与无效字段 `shouldOverrideUrlLoading`，更新 `variableComment` 与多级设置页文案，补齐得间（24）/酷我（25）书籍变量说明。
+- 默认正文类别改为 `优选源`，兼容旧版 `限免源`/`STV源` 配置与书籍变量自动回退；24 个保留懒加载模块（含本地段评/书友圈/角色卡/彩蛋/版权与全部 10 个优选兜底源及 1.2.9-beta1 顶点修复）字节级不变。
+- 文件体积：1346780B → 1085644B（减少 261136B）；`jsLib`：1060180 → 912738；`loginUrl`：113396 → 27981。
+
 ## 2026-11-14 · qidian-next 1.2.9-beta1 — 猫眼→顶点接口迁移（待真机确认）
 - 参考用户上传的「🐈 顶点小说」书源，将 fallback_my 从失效的猫眼 /search、/novel 旧接口改为顶点 s.yutinglu.com 加密搜索、d.yutinglu.com 线路、catalog.yutinglu.com 目录、chapter.yutinglu.com AES 正文。
 - 书籍匹配严格校验起点书名与作者；目录逐章解密后按章节号+核心标题精确匹配，拒绝同名异作者与低置信度串章。
