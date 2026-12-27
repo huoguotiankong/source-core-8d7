@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "source-core-8d7",
-  "updatedAt": "2026-12-27T22:16:29.248+08:00",
+  "updatedAt": "2026-12-27T22:38:24.285+08:00",
   "channels": {
     "stable": {
       "catalog": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/subscription/stable.json",
@@ -222,32 +222,32 @@
       "artifactType": "bookSource",
       "id": "qidian-next-beta",
       "name": "🌈 起点增强 · Beta",
-      "summary": "Beta 1.3.0-beta5：修复 QQ段评楼中楼回复正文为空 Bug；楼中楼补齐头像/回复对象/时间/IP/点赞/配图与收起展开；新增「复制原文」与评论/回复一键「复制」按钮，视觉交互与起点段评统一。",
+      "summary": "Beta 1.3.0-beta6：修复替换源/VIP 章节 QQ阅读段评整章错位 Bug（标题核心匹配优先于纯章号、支持双章号前缀与分卷重置、透传精确章节元数据）；诊断面板新增「起点章 / QQ章 / 匹配模式 / 正文源」。",
       "icon": "",
       "channel": "beta",
-      "version": "1.3.0-beta5",
-      "updatedAt": "2026-12-27T22:16:29.248+08:00",
+      "version": "1.3.0-beta6",
+      "updatedAt": "2026-12-27T22:38:24.285+08:00",
       "tags": [
         "起点",
         "测试版",
-        "QQ段评优化",
-        "楼中楼修复",
-        "液态玻璃",
-        "复制按钮",
+        "QQ段评修复",
+        "章节对齐",
+        "防错配",
         "MAX适配"
       ],
       "changelog": [
-        "修复 QQ段评楼中楼回复正文为空的 Bug：对齐 userIdeaDetail 真实字段（originalContent / originalUser / replyOriginalUser / originalImages / createTimeStr）",
-        "楼中楼视觉与信息补齐：24px 圆形头像（含确定性彩色字母兜底与加载统计）、作者/粉丝徽章、A 回复 B 标注、配图点击灯箱放大、时间与 IP、SVG 点赞图标及「展开/加载更多/收起」流畅切换",
-        "交互与起点段评保持统一：原文卡片新增「复制原文」，主评论与每条楼中楼回复均新增一键「复制」按钮，统一底部时间/复制/点赞行布局并完整适配深色与液态玻璃皮肤",
-        "仅升级 review_qq 模块，其余 26 个懒加载模块（含起点段评 review / review_local_ui 及全部正文源）字节级不变；Stable 1.2.9 严格未动"
+        "重构 qfQqResolveChapterV130 分层防错配算法：精准全标题 → 净核心标题 → 去括号核心 → 高相似度包含/Dice 匹配，纯章号仅在无副标题时兜底，彻底杜绝因上架感言/多卷重置/QQ重编号导致的整章错位",
+        "修复章号与副标题解析：「第X卷 第Y章」不再误取卷号，支持 QQ 双章号前缀（如「第121章 第一百一十八 ...」），剥离求订阅/月票/更数/字数尾标同时严防（上）/（下）分章串章",
+        "qfContentEntryV38 全路径向 qfDecorateV38 透传精确书名/作者/章名/章序，exact cache 优先于 qfChapter，并增强替换源首行重复标题跳过；QQ目录缓存未命中自动强制刷新一次",
+        "QQ段评「诊断」面板新增起点章 / QQ章 / 匹配模式 / 正文源，真机一点即可核对章节对齐情况",
+        "仅升级 jsLib（透传元数据）与 review_qq 模块，其余 26 个懒加载模块字节级不变；Stable 1.2.9 严格未动"
       ],
-      "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13005",
-      "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=13005",
-      "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13005",
+      "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13006",
+      "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=13006",
+      "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13006",
       "detailUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/rss/data/details/beta/qidian-next.json",
-      "versionCode": 13005,
-      "sha256": "7407dd93ffab40ca6ee3b8a6cd4334585444f68f5a0caded8557791972c9974f",
+      "versionCode": 13006,
+      "sha256": "17e6fb0948acf931497e267c789cf9983cdc15394f0617bbbba3fc97a2b8db8b",
       "sourcePath": "sources/novel/qidian-next/qidian-next-beta.json",
       "bookSourceUrl": "https://m.qidian.com/?qf_source=qidian_next_8d7"
     }
@@ -257,5 +257,5 @@
     "comic": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/subscription/comic.json",
     "rss": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/subscription/rss.json"
   },
-  "generatedAt": "2026-12-27T22:16:29.248+08:00"
+  "generatedAt": "2026-12-27T22:38:24.285+08:00"
 }
