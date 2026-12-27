@@ -3,9 +3,12 @@ on:
   push:
     branches: [main]
     paths:
-      - 'subscription/beta.json'
       - 'manifest.json'
-      - 'sources/novel/qidian-next/qidian-next-beta.json'
+      - 'subscription/**'
+      - 'bundles/**'
+      - 'rss/**'
+      - 'sources/**'
+  workflow_dispatch:
 jobs:
   sync:
     if: github.actor != 'github-actions[bot]'
@@ -17,40 +20,27 @@ jobs:
         with:
           ref: main
       - name: Sync Qidian beta detail card
+        id: sync_detail
         run: |
-          python3 - <<'PY'
-          import json
-          from pathlib import Path
-          sub=json.loads(Path('subscription/beta.json').read_text())
-          item=next(x for x in sub.get('items',[]) if x.get('id')=='qidian-next-beta')
-          changes=item.get('changelog') or []
-          tags=item.get('tags') or []
-          sections=[]
-          if changes:
-              sections.append({'title':'本版更新','text':'；'.join(str(x) for x in changes)})
-          sections.append({'title':'版本状态','text':'当前为 Beta / 测试通道，需真机确认后才会晋升正式版。'})
-          sections.append({'title':'更新方式','text':'从本订阅页重新导入/更新即可覆盖现有 🌈 起点增强 · Beta。'})
-          detail={
-              'kind':'source',
-              'title':item.get('name') or '🌈 起点增强 · Beta',
-              'summary':item.get('summary') or '',
-              'badges':['Beta',item.get('version') or ''] + ([tags[2]] if len(tags)>2 else []),
-              'sections':sections,
-              'sourceUrl':item.get('sourceUrl') or '',
-              'backupUrl':item.get('backupUrl') or '',
-              'importUrl':item.get('importUrl') or ''
-          }
-          p=Path('rss/data/details/beta/qidian-next.json')
-          old=p.read_text() if p.exists() else ''
-          new=json.dumps(detail,ensure_ascii=False,indent=2)+'\n'
-          if new!=old:
-              p.write_text(new)
-          PY
+          echo "orig_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          python3 tools/sync_qidian_next_beta_detail.py
       - name: Commit if changed
+        id: commit_detail
         run: |
-          if git diff --quiet -- rss/data/details/beta/qidian-next.json; then exit 0; fi
+          if git diff --quiet -- rss/data/details/beta/qidian-next.json; then
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add rss/data/details/beta/qidian-next.json
           git commit -m 'chore(qidian): sync beta subscription detail card'
           git push origin HEAD:main
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+      - name: Purge jsDelivr CDN cache
+        run: |
+          if [ "${{ steps.commit_detail.outputs.pushed }}" = "true" ]; then
+            sleep 2
+          fi
+          EXTRA=$(git diff-tree --no-commit-id --name-only -r "${{ steps.sync_detail.outputs.orig_sha }}" | grep -E '\.json$' || true)
+          python3 tools/purge_jsdelivr_cache.py $EXTRA

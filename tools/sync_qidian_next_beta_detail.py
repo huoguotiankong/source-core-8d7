@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import json
 import re
+import sys
 from pathlib import Path
 
 def sanitize_text(s):
@@ -34,3 +35,8 @@ out = ROOT / 'rss/data/details/beta/qidian-next.json'
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(json.dumps(detail, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 print(f'synced {item.get("version")} -> {out.relative_to(ROOT)}')
+
+if '--purge' in sys.argv[1:]:
+    sys.path.insert(0, str(ROOT / 'tools'))
+    import purge_jsdelivr_cache
+    purge_jsdelivr_cache.main([])
