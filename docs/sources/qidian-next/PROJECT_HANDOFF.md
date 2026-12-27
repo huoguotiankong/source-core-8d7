@@ -1,3 +1,8 @@
+## 2026-12-27 · Stable 1.2.9 — 当前正式兜底基线
+- 由 `1.2.9-beta11` 原运行代码直接晋升 Stable（`versionCode: 12900`），零运行时改动。
+- SHA-256：`35f12aea35ac2952f5acdddfa77d0995aa3904cc38b31ad2c75aa181a6901afa`；`bookSourceUrl`：`https://m.qidian.com/?qf_source=qidian_next_8d7`。
+- 后续 `1.3.0-beta1` 及之后 Beta 测试均不得修改 Stable `1.2.9` 文件。
+
 ## 2026-12-27 · 1.2.9-beta11 — 笔名变更章节指纹校验 + 新增小说迷优选源(26)
 - 基线：`1.2.9-beta10`（真机反馈《全职法师》因起点将作者「乱」合并为「鱼的天空」导致仅 QQ 匹配，并要求新增小说迷源）；**Stable `1.2.8` 严格未动**。
 - 本轮改动：新增 `qfResolvePenNameCandV129` 章节指纹校验引擎（全量接入各源阅读与探测，既匹配改笔名书又严防同名异书）；新增 `preferred_xsm`（小说迷，优选源 26）；升级为 12 源（6优选 + 6兜底）。

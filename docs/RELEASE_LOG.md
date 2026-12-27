@@ -1,3 +1,9 @@
+## 2026-12-27 · qidian-next Stable 1.2.9 — 由 1.2.9-beta11 原样晋升正式版
+- **晋升基线**：直接沿用 `1.2.9-beta11` 运行代码晋升正式版（`versionCode: 12900`），不新增业务修改，作为后续 `1.3.0-beta1` 升级的稳定兜底版本。
+- **包含能力**：SUM 版阅读 MAX 深度适配（MAX原生段评气泡、全链路主题跟随、一体化快捷面板、12源并发测活）、12 源多正文引擎（6优选+6兜底，新增肥猫/顶点/小说迷并修复七猫/书旗/万相）、详情页一键查可用源对比与笔名变更章节指纹交叉校验引擎。
+- **SHA-256**：`35f12aea35ac2952f5acdddfa77d0995aa3904cc38b31ad2c75aa181a6901afa`；`bookSourceUrl` 保持不变。
+- **发布同步**：Stable Source、Manifest、Stable Subscription、Stable Bundle、RSS Stable Detail 与 `tools/purge_jsdelivr_cache.py`（新增 Stable 文件自动清缓存）。
+
 ## 2026-12-27 · qidian-next 1.2.9-beta11 — 笔名变更章节指纹校验 + 新增小说迷优选源(26) + 12源检测（待真机确认）
 - **笔名变更 / 作者合并引擎**：新增 `qfResolvePenNameCandV129` + `qfVerifyChaptersMatchV129` + `qfGetQidianFingerprintsV129`，精确书名+作者未命中时，对完全同名候选拉取起点真实章节指纹进行交叉核对；确认同一本书（如《全职法师》起点「鱼的天空」↔ 各源「乱」/ 小说迷「阅文」）才绑定并标注 `笔名:xxx`，同名异书（如《惊悚乐园》傀儡先生）则 0 命中严格拦截并显示 `同名异作者(...)`。
 - **新增小说迷优选源（`preferred_xsm` / 26）**：接入 `com.wbydq.txtreader` v2.2.2 官方签名接口（`novel/read.wowonongjia.com`），支持目录/正文读取与笔名校验，纳入优选源与默认首屏快检。

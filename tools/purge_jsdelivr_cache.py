@@ -19,7 +19,9 @@ DEFAULT_PATHS = [
     "rss/reader-source-repository-beta.json",
     "rss/reader-source-repository.json",
     "rss/data/details/beta/qidian-next.json",
+    "rss/data/details/stable/qidian-next.json",
     "sources/novel/qidian-next/qidian-next-beta.json",
+    "sources/novel/qidian-next/qidian-next.json",
 ]
 
 

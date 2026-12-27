@@ -1,26 +1,25 @@
 {
   "kind": "source",
   "title": "🌈 起点增强",
-  "summary": "正式版 1.2.8：书旗 APP 接口修复已获真机确认；加密搜索、全量目录、CDN 正文及备用链恢复，保留严格书籍/章节匹配。",
+  "summary": "正式版 1.2.9：由 1.2.9-beta11 原样晋升正式版作为稳定兜底基线；含 SUM 版阅读 MAX 深度适配、12 源多正文引擎（6优选+6兜底）、一键查可用源对比与笔名变更章节指纹校验。",
   "badges": [
     "Stable",
-    "1.2.8",
-    "书旗接口修复",
-    "官方目录",
-    "评论",
-    "多 Provider"
+    "1.2.9",
+    "MAX适配",
+    "12源引擎",
+    "笔名指纹校验"
   ],
-  "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next.json?v=12080",
-  "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next.json?v=12080",
-  "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next.json?v=12080",
+  "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next.json?v=12900",
+  "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next.json?v=12900",
+  "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next.json?v=12900",
   "sections": [
     {
       "title": "本版更新",
-      "text": "用户真机确认 1.2.8-beta2 书旗正文恢复正常，正式版直接沿用已验证代码，不新增业务修改；书旗使用 APP 加密搜索、H5 全量目录及 OpenAPI 回退，CDN JSONP 正文及 chapterinfo 备用链；书名+作者双重严格命中；章节号与标题核心严格校验，避免串书、串章；书旗 Provider 继续独立懒加载，使用新版独立缓存；起点官方搜索、目录、评论、账号及其它 Provider 不变"
+      "text": "由 1.2.9-beta11 运行代码原样晋升 Stable 1.2.9 正式版，不新增任何业务修改，作为后续 Beta 升级的稳定兜底基线；SUM 版阅读 MAX 深度适配：默认 MAX原生段评气泡、全链路日夜间主题跟随、一体化快捷面板、12源并发测活与纯净链接复制；12 源多正文引擎（6优选+6兜底）：新增肥猫(36)/顶点(31)/小说迷(26)，修复七猫/书旗/万相搜索与检测，移除失效限免/STV/服务器评论；新增详情页「查可用源」与「笔名变更/作者合并章节指纹交叉校验引擎」，解决《全职法师》等改笔名书籍搜不到并严防同名异书误配"
     },
     {
       "title": "版本状态",
-      "text": "正式版 1.2.8。由用户真机确认的 1.2.8-beta2 原运行代码直接晋升 Stable。"
+      "text": "正式版 1.2.9（versionCode: 12900）。由 1.2.9-beta11 原运行代码直接晋升 Stable，作为稳定兜底版本。"
     },
     {
       "title": "更新方式",
