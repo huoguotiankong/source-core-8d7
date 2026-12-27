@@ -1,3 +1,8 @@
+## 2026-12-27 · 1.3.0-beta1 — QQ阅读段评 + 段评弹窗升级（液态玻璃/诊断/防误拖/字母头像）
+- 基线：Stable `1.2.9`（`55a8b99`）；**Stable `1.2.9` 严格未动**。
+- 新增第 27 个懒模块 `review_qq`，仅修改 `review` 与 `review_local_ui`，其余 24 个懒模块字节级不变；默认 `段评来源=起点段评` 与 `段评皮肤=默认`。
+- SHA-256：`e597d7644f581e260670c981a1bdea3ccecd3965ad81448b26c4ca42539b4e7a`；待真机确认后决定是否继续打磨气泡皮肤或晋升。
+
 ## 2026-12-27 · Stable 1.2.9 — 当前正式兜底基线
 - 由 `1.2.9-beta11` 原运行代码直接晋升 Stable（`versionCode: 12900`），零运行时改动。
 - SHA-256：`35f12aea35ac2952f5acdddfa77d0995aa3904cc38b31ad2c75aa181a6901afa`；`bookSourceUrl`：`https://m.qidian.com/?qf_source=qidian_next_8d7`。
