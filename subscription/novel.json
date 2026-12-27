@@ -2,40 +2,39 @@
   "schemaVersion": 1,
   "type": "novel",
   "name": "小说源",
-  "updatedAt": "2026-12-27T16:58:16.406+08:00",
+  "updatedAt": "2026-12-27T17:18:01.262+08:00",
   "items": [
     {
       "id": "qidian-next-beta",
       "name": "🌈 起点增强 · Beta",
-      "summary": "Beta 1.2.9-beta6：升级详情页「⚡ 正文设置」为一体化「⚡ 本书快捷面板 & 正文设置」，已缓存书籍无需刷新即可直接切源/开关评论/并发测活；优化「🎛 快捷面板」按钮换行布局；修复角色卡回调与弹窗标题。",
+      "summary": "Beta 1.2.9-beta7：合并去重「⚡ 正文设置」与「🎛 快捷面板」为单一入口「⚡ 快捷设置」；接入复制纯净起点书页/目录链接回调；10源并发测活新增健康/冷却标注与一键处置；补全校验词并优化发现页字数格式。",
       "icon": "",
       "channel": "beta",
-      "version": "1.2.9-beta6",
-      "updatedAt": "2026-12-27T16:58:16.406+08:00",
+      "version": "1.2.9-beta7",
+      "updatedAt": "2026-12-27T17:18:01.262+08:00",
       "tags": [
         "起点",
         "测试版",
-        "快捷面板",
-        "正文设置",
-        "并发测活",
-        "首页模块",
-        "搜索修复",
+        "快捷设置",
+        "去重优化",
+        "纯净复制",
+        "智能测活",
         "MAX适配",
         "段评"
       ],
       "changelog": [
-        "升级 qfBookInfoOpenContentSettingsV1114：点击任意已缓存书籍详情页现有的「⚡ 正文设置」，直接打开一体化「⚡ 本书快捷面板 & 正文设置」（单书固定源 + 全局路由 + 评论开关 + 气泡样式 + 10源并发测活/清缓存/智能状态/角色卡）",
-        "将 ruleBookInfo.intro 新增的「🎛 快捷面板」移至第二行换行显示，避免窄屏刷新后溢出或遮挡",
-        "修复 qfReadQuickPanelV129 角色卡回调误写 qfBookInfoOpenRoleV20（修正为 qfBookInfoOpenRoleV373）",
-        "为 10源并发测活、快捷面板、正文设置 WebView 补齐网页标题，消除顶部栏显示 data:te...",
-        "同步 loginUi 顶部按钮版本号为 v1.2.9-beta6；全部 24 个懒加载模块字节级不变，Stable 1.2.8 未动"
+        "合并去重「⚡ 正文设置」与「🎛 快捷面板」：详情页恢复单行 3 按钮（书友圈 / 角色卡 / ⚡ 快捷设置），qfReadQuickPanelV129 统一复用 qfBookInfoOpenContentSettingsV1114，同时清理详情页已失效的限免信息行",
+        "接入阅读 MAX 原生 clickCopyBookUrl 与 clickCopyTocUrl 回调（qfCopyCleanQidianUrlV129），复制书页或目录链接时自动剥离搜索查询参数与 base64 目录伪链接，输出纯净起点 URL",
+        "升级 qfProbeAllProvidersV129（10源并发测活）：实时标注当前书的源冷却时长与历史成功次数，报告底部新增一键处置（重置本书源健康与冷却记录 / 一键锁定首个畅通优选源）",
+        "补全 ruleSearch.checkKeyWord 为「诡秘之主」用于书源体检，并优化 ruleExplore.wordCount 将纯数字字数格式化为万字",
+        "同步 loginUi 顶部按钮版本号为 v1.2.9-beta7；全部 24 个懒加载模块字节级不变，Stable 1.2.8 未动"
       ],
-      "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=12096",
-      "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=12096",
-      "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=12096",
+      "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=12097",
+      "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=12097",
+      "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=12097",
       "detailUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/rss/data/details/beta/qidian-next.json",
-      "versionCode": 12096,
-      "sha256": "36248b51535a77fd5f167c5da0c3fa399ed485363e19c892f86a813d2da4fa91",
+      "versionCode": 12097,
+      "sha256": "b5f21f179eecedf7e006fddedcb6883487148a07d6a27bf071fe08742a09c86d",
       "sourcePath": "sources/novel/qidian-next/qidian-next-beta.json",
       "bookSourceUrl": "https://m.qidian.com/?qf_source=qidian_next_8d7",
       "type": "novel"
@@ -104,5 +103,5 @@
       "type": "novel"
     }
   ],
-  "generatedAt": "2026-12-27T16:58:16.406+08:00"
+  "generatedAt": "2026-12-27T17:18:01.262+08:00"
 }

@@ -1,3 +1,11 @@
+## 2026-12-27 · qidian-next 1.2.9-beta7 — 阶段 5：合并快捷设置、纯净链接复制与交互式测活（待真机确认）
+- 面向 SUM 版阅读 MAX（`Suml-1/Legado_Max`）优化第五阶段：只更新 Beta 通道，Stable 1.2.8 严格未动。
+- **合并去重**：详情页快捷入口收敛为单行 3 按钮（书友圈 / 角色卡 / ⚡ 快捷设置），`qfReadQuickPanelV129` 直接委托 `qfBookInfoOpenContentSettingsV1114`，同步移除详情页已失效限免信息行。
+- **新增回调**：接入 `clickCopyBookUrl` 与 `clickCopyTocUrl`（`qfCopyCleanQidianUrlV129`），自动复制纯净起点书页/目录链接。
+- **测活升级**：`qfProbeAllProvidersV129` 增加当前书源冷却与历史成功次数标注，并支持报告底部一键处置（重置健康记录 / 锁定首个畅通优选源）。
+- **规则打磨**：补全 `ruleSearch.checkKeyWord = "诡秘之主"`，美化 `ruleExplore.wordCount` 纯数字万字格式；同步 `loginUi` 为 `v1.2.9-beta7`；全部 24 个懒模块字节级不变。
+- 文件体积：1124940B → 1121069B；SHA-256：`b5f21f179eecedf7e006fddedcb6883487148a07d6a27bf071fe08742a09c86d`。
+
 ## 2026-12-27 · 阅读书源仓库 RSS UI Beta 18（0.5.0-beta18）— 全新应用商店交互首页 + 修复 ruleDescription 回归
 - **回归修复**：确认 `Legado_Max` `ReadRssViewModel.kt:77` 会在 `article.description` 非空时跳过 `ruleContent`；将 `ruleDescription` 恢复为 `"@js:' '"`，彻底恢复经典 8 分类视图完整详情与置顶导入按钮。
 - **全面升级**：新增 `startHtml` + `startStyle` + `startJs` 应用商店式交互首页（缓存秒开 + 双线路容错拉取、实时搜索、分类 Tab、GitHub Raw/jsDelivr CDN 一键切换与测速、卡片直装/设置直达/复制直链/展开日志、日夜间主题同步、右上角 📑 切回经典分类）。
