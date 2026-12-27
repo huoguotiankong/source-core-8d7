@@ -1,16 +1,16 @@
 {
   "kind": "source",
   "title": "🌈 起点增强 · Beta",
-  "summary": "Beta 1.2.9-beta7：合并去重「⚡ 正文设置」与「🎛 快捷面板」为单一入口「⚡ 快捷设置」；接入复制纯净起点书页/目录链接回调；10源并发测活新增健康/冷却标注与一键处置；补全校验词并优化发现页字数格式。",
+  "summary": "Beta 1.2.9-beta8：新增「🔍 查本书可用源」一键检测 10 源收录与最新章节对比（支持一键锁定此源）；全面美化书籍详情页、角色卡（氛围模糊+日夜间双主题）与书友圈 UI 排版。",
   "badges": [
     "Beta",
-    "1.2.9-beta7",
-    "快捷设置"
+    "1.2.9-beta8",
+    "查可用源"
   ],
   "sections": [
     {
       "title": "本版更新",
-      "text": "合并去重「⚡ 正文设置」与「🎛 快捷面板」：详情页恢复单行 3 按钮（书友圈 / 角色卡 / ⚡ 快捷设置），qfReadQuickPanelV129 统一复用 qfBookInfoOpenContentSettingsV1114，同时清理详情页已失效的限免信息行；接入阅读 MAX 原生 clickCopyBookUrl 与 clickCopyTocUrl 回调（qfCopyCleanQidianUrlV129），复制书页或目录链接时自动剥离搜索查询参数与 base64 目录伪链接，输出纯净起点 URL；升级 qfProbeAllProvidersV129（10源并发测活）：实时标注当前书的源冷却时长与历史成功次数，报告底部新增一键处置（重置本书源健康与冷却记录 / 一键锁定首个畅通优选源）；补全 ruleSearch.checkKeyWord 为「诡秘之主」用于书源体检，并优化 ruleExplore.wordCount 将纯数字字数格式化为万字；同步 loginUi 顶部按钮版本号为 v1.2.9-beta7；全部 24 个懒加载模块字节级不变，Stable 1.2.8 未动"
+      "text": "新增「🔍 查本书可用源」（qfCheckBookProvidersV129 + 10 个 Provider 独立 qfProbeBookV129 接口）：一键检测全部 5 优选 + 5 兜底源是否收录当前书，实时对比各源最新章节与起点官方进度（同步最新 / 仅差 N 章 / 落后 N 章），并支持 5 分钟缓存、69 书吧防验证弹窗及一键锁定此源；美化书籍详情页：加入细腻分隔线、在作品资料中实时展示当前生效正文源、升级为对称 2×2 快捷按钮（书友圈 / 角色卡 / 查可用源 / 快捷设置）并优化配色与简介段落；美化角色卡（role 模块）：立绘区域新增氛围模糊背景消除黑边、全面适配阅读 MAX 日间与夜间双主题、精修毛玻璃标签与卡片阴影层次；美化书友圈（circle 模块）：优化顶部渐变卡片、三段 Tab 与筛选胶囊、帖子卡片边框与「查看详情」按钮层次及深色模式对比度；12 个核心懒模块（段评/对齐/版权/目录/彩蛋/匹配/运行时等）字节级不变；同步 loginUi 为 v1.2.9-beta8；Stable 1.2.8 严格未动"
     },
     {
       "title": "版本状态",
@@ -21,7 +21,7 @@
       "text": "从本订阅页重新导入/更新即可覆盖现有 🌈 起点增强 · Beta。"
     }
   ],
-  "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=12097",
-  "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=12097",
-  "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=12097"
+  "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=12098",
+  "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=12098",
+  "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=12098"
 }
