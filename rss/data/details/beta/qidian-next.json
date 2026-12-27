@@ -1,16 +1,16 @@
 {
   "kind": "source",
   "title": "🌈 起点增强 · Beta",
-  "summary": "Beta 1.3.0-beta6：修复替换源/VIP 章节 QQ阅读段评整章错位 Bug（标题核心匹配优先于纯章号、支持双章号前缀与分卷重置、透传精确章节元数据）；诊断面板新增「起点章 / QQ章 / 匹配模式 / 正文源」。",
+  "summary": "Beta 1.3.0-beta7：紧急修复万相替换源误把「下一章」当「下一页」连拼多章（3 千字变 1.2 万字）的 Bug，新增同章 _N.html 分页强校验；其余 26 个懒加载模块字节级不变。",
   "badges": [
     "Beta",
-    "1.3.0-beta6",
-    "QQ段评修复"
+    "1.3.0-beta7",
+    "万相修复"
   ],
   "sections": [
     {
       "title": "本版更新",
-      "text": "重构 qfQqResolveChapterV130 分层防错配算法：精准全标题 → 净核心标题 → 去括号核心 → 高相似度包含/Dice 匹配，纯章号仅在无副标题时兜底，彻底杜绝因上架感言/多卷重置/QQ重编号导致的整章错位；修复章号与副标题解析：「第X卷 第Y章」不再误取卷号，支持 QQ 双章号前缀（如「第121章 第一百一十八 ...」），剥离求订阅/月票/更数/字数尾标同时严防（上）/（下）分章串章；qfContentEntryV38 全路径向 qfDecorateV38 透传精确书名/作者/章名/章序，exact cache 优先于 qfChapter，并增强替换源首行重复标题跳过；QQ目录缓存未命中自动强制刷新一次；QQ段评「诊断」面板新增起点章 / QQ章 / 匹配模式 / 正文源，真机一点即可核对章节对齐情况；仅升级 jsLib（透传元数据）与 review_qq 模块，其余 26 个懒加载模块字节级不变；Stable 1.2.9 严格未动"
+      "text": "修复万相替换源（fallback_wx）误把章节末尾「下一章」按钮当成「下一页」连拼 8 页（约 4 章 / 1.2 万字）的严重 Bug；新增 wxChapterStemV527 与 wxIsSameChapterNextV527 强校验：仅跟随文本为「下一页」（不含「下一章」）且 URL 属同章 _N.html 的分页链接，翻页循环增加硬终止保护；同步完善正文首尾「上一页 / 下一页 / 上一章 / 下一章」残留导航文本清理；已排查其余 5 个兜底源（69书吧 / 得奇 / 速读谷 / 顶点 / 肥猫），均无同类连章 Bug；仅更新 fallback_wx 模块，其余 26 个懒加载模块（含 1.3.0-beta6 QQ段评章节对齐修复）字节级不变；Stable 1.2.9 严格未动"
     },
     {
       "title": "版本状态",
@@ -21,7 +21,7 @@
       "text": "从本订阅页重新导入/更新即可覆盖现有 🌈 起点增强 · Beta。"
     }
   ],
-  "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13006",
-  "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=13006",
-  "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13006"
+  "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13007",
+  "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=13007",
+  "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13007"
 }
