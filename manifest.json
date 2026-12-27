@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "source-core-8d7",
-  "updatedAt": "2026-12-27T16:17:15.187+08:00",
+  "updatedAt": "2026-12-27T16:26:07.109+08:00",
   "channels": {
     "stable": {
       "catalog": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/subscription/stable.json",
@@ -222,35 +222,35 @@
       "artifactType": "bookSource",
       "id": "qidian-next-beta",
       "name": "🌈 起点增强 · Beta",
-      "summary": "Beta 1.2.9-beta3：面向 SUM 版阅读 MAX 优化第二阶段——默认启用 MAX 原生 bubble://paragraph 段评气泡（联动段评气泡管理自定义模板/缩放/日夜间配色，保留兼容SVG切换）；全链路日夜间与阅读主题自适应（热评/作者说/本章说/版权页 SVG、段评弹窗、书友圈、多级设置中心）。",
+      "summary": "Beta 1.2.9-beta4：面向 SUM 版阅读 MAX 优化第三阶段——阅读页长按自定义按钮直开「⚡ 本书快捷面板」；详情页清理缓存联动清理本书换源映射缓存；补全搜索分类净化与字数提取；放大优化兼容SVG气泡并补充MAX原生气泡缩放指引；发现页分组标题居中。",
       "icon": "",
       "channel": "beta",
-      "version": "1.2.9-beta3",
-      "updatedAt": "2026-12-27T16:17:15.187+08:00",
+      "version": "1.2.9-beta4",
+      "updatedAt": "2026-12-27T16:26:07.109+08:00",
       "tags": [
         "起点",
         "测试版",
-        "MAX原生气泡",
-        "日夜间自适应",
-        "优选源",
-        "兜底源",
+        "快捷面板",
+        "清缓存联动",
+        "搜索补全",
+        "MAX适配",
         "官方目录",
         "段评",
         "本章说"
       ],
       "changelog": [
-        "接入 SUM 版阅读 MAX 原生 bubble://paragraph 段评气泡（带末尾 &_ =1 防参数污染），默认启用「MAX原生」，自动联动「设置 → 段评气泡管理」的自定义样式、缩放比例与日夜间四色配色；大幅缩减单章气泡缓存体积",
-        "设置 → 评论显示新增「段评气泡样式」开关（MAX原生 / 兼容SVG），切回兼容SVG时也已适配日夜间配色",
-        "新增 qfMaxThemeV129 主题感知器（读取 MAX 的 getThemeConfigMap / getReadBookConfigMap / getThemeMode），热评卡片、作者说卡片、本章说卡片与版权页 SVG 全部支持日夜间及阅读文字色自适应",
-        "段评弹窗（review_local_ui initTheme）、书友圈双视图、多级设置中心与详情页「正文设置」弹窗统一跟随 MAX 应用内日夜间模式（覆盖系统深浅色冲突，仍保留段评页右上角手动切换）",
-        "章节装饰快照 key 纳入气泡样式与主题签名，切换模式后即时生效；19 个其余懒模块字节级不变，Stable 1.2.8 未动"
+        "阅读页长按自定义按钮新增「⚡ 本书快捷面板」（免背数字代码直接切换当前书正文源、全局评论开关、气泡样式、清理本书源缓存及查看智能状态/角色卡），保存后自动刷新当前章",
+        "详情页「清理缓存」联动调用 qfClearBookRouteCacheV129，自动清除本书旧源绑定/健康/学习/快照缓存（保留手动书籍变量 custom），并继续执行 MAX 原生清缓存",
+        "补全 search 结果 ruleSearch.wordCount 字数提取并净化 ruleSearch.kind 分类标签（基于 m.qidian.com/soushu 实测 DOM）",
+        "放大并加粗「兼容SVG」段评气泡（viewBox 7 15 43 34、180×162、描边 1.4、字号 21）；「MAX原生」补充阅读 MAX「段评气泡管理 → 缩放比例 1.25–1.35」指引",
+        "多级设置中心与详情页「正文设置」保存后自动调用 java.refreshContent() 即时重载；发现页分组标题增加居中布局；22 个其余懒模块字节级不变，Stable 1.2.8 未动"
       ],
-      "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=12093",
-      "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=12093",
-      "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=12093",
+      "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=12094",
+      "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=12094",
+      "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=12094",
       "detailUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/rss/data/details/beta/qidian-next.json",
-      "versionCode": 12093,
-      "sha256": "38bb212d0166c99f4ad04aa8e71a3dc77a4ded444b21b95b07bc4dc389381b15",
+      "versionCode": 12094,
+      "sha256": "6ef4b4f26cdeefcd31b1c2103b0455fbc43a232441735489d6cd3336fdb1c213",
       "sourcePath": "sources/novel/qidian-next/qidian-next-beta.json",
       "bookSourceUrl": "https://m.qidian.com/?qf_source=qidian_next_8d7"
     }

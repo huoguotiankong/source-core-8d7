@@ -1,3 +1,9 @@
+## 2026-12-27 · 1.2.9-beta4 — MAX 专版优化第三阶段：快捷面板、清缓存联动与搜索/气泡打磨
+- 基线：`1.2.9-beta3`（用户真机确认段评打开明显提速且整体正常，反馈原生气泡偏小）；**Stable `1.2.8` 严格未动**。
+- 本轮新增：`longClickCustomButton` → `qfReadQuickPanelV129`、`clickClearCache` → `qfClearBookRouteCacheV129`、`ruleSearch.wordCount` 与纯净 `kind`、`兼容SVG` 气泡放大、`exploreUrl` 分组标题居中及设置保存自动刷新正文。
+- 注：`MAX原生` 气泡大小由 MAX 端「段评气泡管理 → 缩放比例」统一控制（推荐 `1.25–1.35`）。
+- 下一步：待真机验证后推进阶段 4（`homepageModules` 首页模块、并发源测活工具、热评复制增强）。
+
 ## 2026-12-27 · 1.2.9-beta3 — MAX 专版优化第二阶段：原生段评气泡与全链路主题自适应
 - 基线：`1.2.9-beta2`（用户已真机确认正常）；**Stable `1.2.8` 严格未动**。
 - 本轮新增：`bubble://paragraph` 原生气泡（`MAX原生` 默认 / `兼容SVG` 可切换）、`qfMaxThemeV129` 主题感知、热评/作者说/本章说/版权页 SVG 日夜间自适应、段评弹窗/书友圈/设置页应用内深浅色同步。
