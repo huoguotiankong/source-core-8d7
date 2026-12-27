@@ -2,37 +2,36 @@
   "schemaVersion": 1,
   "type": "novel",
   "name": "小说源",
-  "updatedAt": "2026-12-27T21:48:23.506+08:00",
+  "updatedAt": "2026-12-27T22:08:15.473+08:00",
   "items": [
     {
       "id": "qidian-next-beta",
       "name": "🌈 起点增强 · Beta",
-      "summary": "Beta 1.3.0-beta3：修复首次打开段评弹窗失败（点重试才正常）、切换 QQ阅读段评仍进起点（已缓存章分流 + 中文章号解析 + 配置 JSON 兜底），统一弹窗文案为「起点段评」/「QQ段评」。",
+      "summary": "Beta 1.3.0-beta4：修复 Android Rhino 下 QQ段评因 globalThis 缺失与点击回调缺 book/chapter 对象导致的静默回退；回退时弹出具体原因并写入诊断面板。",
       "icon": "",
       "channel": "beta",
-      "version": "1.3.0-beta3",
-      "updatedAt": "2026-12-27T21:48:23.506+08:00",
+      "version": "1.3.0-beta4",
+      "updatedAt": "2026-12-27T22:08:15.473+08:00",
       "tags": [
         "起点",
         "测试版",
-        "段评修复",
-        "QQ段评",
-        "液态玻璃",
+        "QQ段评修复",
+        "Rhino兼容",
         "诊断面板",
         "MAX适配"
       ],
       "changelog": [
-        "修复首次打开段评弹窗提示「评论加载失败」、点击重新加载即正常的 Bug：将彩色头像调色板 QF_AVA_PAL_V130 及初始化逻辑移到首次 load() 调用之前，并内置调色板兜底",
-        "修复切换 QQ阅读段评后仍显示起点的问题：在 showCmtV20 增加动态分流，已缓存章节点击气泡/章评也会立即打开 QQ段评（未收录时自动回退起点段评）",
-        "review_qq 新增中文数字章号解析（如「第一章」「第二百零三章」），并在 qfSetting 增加 source.getLoginInfo() JSON 兜底，确保保存的来源/皮肤/开关即时读取",
-        "统一弹窗来源文案：起点显示「起点段评」，QQ阅读显示「QQ段评」（同步标题栏、章评尾卡与诊断面板）；其余 24 个懒加载模块字节级不变，Stable 1.2.9 严格未动"
+        "修复 Android Rhino 环境致命 Bug：review_qq 原加密模块依赖 globalThis（Rhino 1.7 不存在），在模块闭包内抛错并被静默吞掉；现改用模块内局部对象 _qqRoot 绑定 QQBlowfishConst / QQBCrypt / QQFockDevice，彻底消除 globalThis 依赖",
+        "修复阅读点击气泡回调中 book / chapter 对象常为空的问题：新增多层书名/章名获取链（当前对象 → 变量 → 内存/持久缓存 → 起点 m 站轻量化兜底），并在正文入口自动写入缓存",
+        "新增可观测回退诊断：若 QQ段评因未收录或网络异常回退起点段评，会弹出简短提示并在「诊断」面板显示「QQ回退: 具体原因」，再也不会静默切换",
+        "其余 24 个懒加载模块字节级不变，Stable 1.2.9 严格未动"
       ],
-      "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13003",
-      "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=13003",
-      "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13003",
+      "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13004",
+      "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=13004",
+      "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13004",
       "detailUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/rss/data/details/beta/qidian-next.json",
-      "versionCode": 13003,
-      "sha256": "dbc1b943f58a101d6ef7d8875a58c7dfd509fc37ceba594020f5c35025f883b9",
+      "versionCode": 13004,
+      "sha256": "bdb374f43bc9a54ad9027c4a7e009b6315b81137061532e157aaeb1c9221d0da",
       "sourcePath": "sources/novel/qidian-next/qidian-next-beta.json",
       "bookSourceUrl": "https://m.qidian.com/?qf_source=qidian_next_8d7",
       "type": "novel"
@@ -101,5 +100,5 @@
       "type": "novel"
     }
   ],
-  "generatedAt": "2026-12-27T21:48:23.506+08:00"
+  "generatedAt": "2026-12-27T22:08:15.473+08:00"
 }

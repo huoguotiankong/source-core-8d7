@@ -1,3 +1,9 @@
+## 2026-12-27 · qidian-next 1.3.0-beta4 — 修复 Android Rhino globalThis 与气泡点击缺 Meta 导致 QQ段评静默回退
+- **Rhino 兼容修复**：`review_qq` 移除全部 3 处 `globalThis`（改为局部 `_qqRoot` 对象）与 `require()` 分支，避免在 Android Rhino 1.7 懒模块闭包内抛错。
+- **点击上下文补齐**：新增 `qfQqGetBookMetaV130` / `qfQqGetChapTitleV130` 多层兜底（对象 → 变量 → 内存/持久缓存 → 起点 m 站轻量获取），并在 `qfContentEntryV38` 持久化书名/章名缓存。
+- **可观测回退**：`qqOpenFromQidianClickV130` 返回 `{ok, reason}`，回退时 Toast 提示并写入起点段评「诊断」面板（`QQ回退`）。
+- **SHA-256**：`bdb374f43bc9a54ad9027c4a7e009b6315b81137061532e157aaeb1c9221d0da`；其余 24 个懒加载模块字节级不变，Stable `1.2.9` 严格未动。
+
 ## 2026-12-27 · 阅读书源仓库 RSS UI Beta 20（0.5.0-beta20）— 强一致性防缓存，杜绝卡片/导入版本错位
 - **根因**：`UI Beta 19` 在手机网络下 `api.github.com/.../commits/main` 超时后仍复用 `localStorage` 旧 `S.sha`（如 `ae58198`），导致卡片展示主线 `1.3.0-beta3` 而点导入仍走旧提交 `beta2`。
 - **修复**：停止持久化旧 `S.sha`；并发校验 `rawFresh` / `cdnFresh`，`!cdnFresh` 时自动清 SHA 并将主导入/复制按钮切换至主线；`fetchLatestSha` 超时放宽至 7s 并支持 `java.ajax` 回退。

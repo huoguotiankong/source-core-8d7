@@ -1,3 +1,7 @@
+## 2026-12-27 · 1.3.0-beta4 — 修复 Rhino globalThis 与气泡点击缺 Meta
+- 基线：`1.3.0-beta3`（`4a3b654`）；**Stable `1.2.9` 严格未动**。
+- `review_qq` 移除 `globalThis`，新增多层书名/章名兜底与结构化 `{ok, reason}` 回退诊断；SHA-256：`bdb374f43bc9a54ad9027c4a7e009b6315b81137061532e157aaeb1c9221d0da`。
+
 ## 2026-12-27 · 1.3.0-beta3 — 段评首开修复 + QQ段评动态分流/中文章号 + 文案统一
 - 基线：`1.3.0-beta2`（`cbd3958`）；**Stable `1.2.9` 严格未动**。
 - 修复 `QF_AVA_PAL_V130` 初始化顺序、补齐 `showCmtV20` → `qqOpenFromQidianClickV130` 分流、支持中文章号与 `getLoginInfo()` JSON 兜底、统一「起点段评」/「QQ段评」文案。
