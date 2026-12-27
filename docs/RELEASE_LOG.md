@@ -1,3 +1,9 @@
+## 2026-12-27 · 阅读书源仓库 RSS UI Beta 19（0.5.0-beta19）— @CommitSHA 防缓存根治 + 按钮排版修复
+- **防缓存根治**：`startJs` 自动拉取 `api.github.com/.../commits/main` 最新 SHA 锁定 jsDelivr 不可变地址（`@<sha>`），彻底消除 12h 分支缓存与清缓存限流；并发请求 Raw 与 CDN 并按 `updatedAt`/`versionCode` 单调保新，旧缓存永不覆盖新版；状态栏显示短 SHA；切线路自动刷新。
+- **排版修复**：书源卡片按钮改为两行对齐（首行全宽「导入 / 更新」，次行均分网格「设置 / 复制 / 日志」），消除「日志 ▾」孤立换行。
+- **CI 加固**：`tools/purge_jsdelivr_cache.py` 识别 `throttled: true` 自动跳过重试，避免触发长时间限流。
+- Stable `1.2.9` 与 Beta `1.3.0-beta2` 书源本体严格未动。
+
 ## 2026-12-27 · qidian-next 1.3.0-beta2 — 修复多级设置页中文 DOM ID 冲突导致开关无法开启
 - **根因**：`loginUrl` 原用 `key.replace(/[^A-Za-z0-9]/g, "_")` 生成控件 ID，导致同字数中文键全部碰撞为 `____`/`___`/`_____`/`______`；1.3.0-beta1 新增 4 字下拉项「段评来源」「段评皮肤」排在 4 字开关「起点段评」「热评显示」前，`getElementById("____")` 始终命中下拉框（`checked=undefined`），导致每次保存强制关闭起点段评与热评显示。
 - **修复**：新增 `qfMKeyId423`（Unicode 十六进制唯一 ID）替换全部 6 处生成逻辑；`qfMSave423` 与 `qfBookInfoSettingsSaveV1114` 保存后立即清除 `QF_CFG40_MAP` 与章节装饰快照缓存；同步 `loginUi` 为 `v1.3.0-beta2`。

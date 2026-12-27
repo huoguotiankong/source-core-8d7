@@ -2,22 +2,22 @@
   "schemaVersion": 1,
   "type": "rss",
   "name": "订阅",
-  "updatedAt": "2026-12-27T17:10:24.983+08:00",
+  "updatedAt": "2026-12-27T21:32:41.613+08:00",
   "items": [
     {
       "id": "reader-repository",
       "name": "🌈 阅读书源仓库",
-      "summary": "唯一当前订阅入口；UI Beta18 全新应用商店式交互首页（搜索/分类Tab/Raw与CDN一键切换测速/卡片直装/设置直达/展开日志/日夜间同步），并修复 ruleDescription 跳过详情页 Bug。",
+      "summary": "唯一当前订阅入口；UI Beta19 自动锁定 jsDelivr 最新 Commit SHA（彻底根治缓存延迟与限流），双路并发单调保新，并修复卡片操作按钮换行对齐。",
       "icon": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/assets/reader-repo-icon.png",
       "channel": "current",
       "meta": "当前",
-      "version": "0.5.0-beta18",
+      "version": "0.5.0-beta19",
       "updatedAt": "2026-12-27",
       "tags": [
         "订阅源",
         "唯一入口",
-        "UI Beta18",
-        "应用商店首页",
+        "UI Beta19",
+        "SHA防缓存",
         "MAX适配"
       ],
       "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/rss/reader-source-repository-beta.json",

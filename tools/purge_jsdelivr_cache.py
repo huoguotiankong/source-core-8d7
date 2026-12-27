@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Purge jsDelivr CDN cache for core source-core-8d7 release files, with optional SHA-256 verification and retry."""
+"""Purge jsDelivr CDN cache for core source-core-8d7 release files, with SHA-256 verification and throttle awareness."""
 import argparse
 import hashlib
 import json
@@ -30,12 +30,13 @@ DEFAULT_PATHS = [
 ]
 
 
-def purge_path(rel_path: str) -> Tuple[bool, str]:
+def purge_path(rel_path: str) -> Tuple[bool, str, bool, int]:
+    """Return (ok, status, throttled, reset_seconds)."""
     rel = rel_path.lstrip("/")
     url = f"https://purge.jsdelivr.net/gh/{REPO}@{REF}/{rel}"
     req = urllib.request.Request(
         url,
-        headers={"User-Agent": "source-core-8d7-release-bot/1.1"},
+        headers={"User-Agent": "source-core-8d7-release-bot/1.2"},
     )
     try:
         with urllib.request.urlopen(req, timeout=15) as resp:
@@ -43,13 +44,17 @@ def purge_path(rel_path: str) -> Tuple[bool, str]:
             try:
                 data = json.loads(body)
                 status = str(data.get("status") or resp.status)
+                paths_info = data.get("paths") or {}
+                info = paths_info.get(f"/gh/{REPO}@{REF}/{rel}") or {}
+                throttled = bool(info.get("throttled"))
+                reset_sec = int(info.get("throttlingReset") or 0)
+                return True, status, throttled, reset_sec
             except Exception:
-                status = str(resp.status)
-            return True, status
+                return True, str(resp.status), False, 0
     except urllib.error.HTTPError as err:
-        return False, f"HTTP {err.code}"
+        return False, f"HTTP {err.code}", False, 0
     except Exception as exc:
-        return False, str(exc)
+        return False, str(exc), False, 0
 
 
 def local_sha256(rel_path: str) -> Optional[str]:
@@ -65,7 +70,7 @@ def cdn_sha256(rel_path: str) -> Tuple[Optional[str], str]:
     req = urllib.request.Request(
         url,
         headers={
-            "User-Agent": "source-core-8d7-release-bot/1.1",
+            "User-Agent": "source-core-8d7-release-bot/1.2",
             "Cache-Control": "no-cache",
             "Pragma": "no-cache",
         },
@@ -105,7 +110,10 @@ def main(argv: List[str]) -> int:
     if not args.verify:
         ok_count = 0
         for rel in targets:
-            ok, info = purge_path(rel)
+            ok, info, throttled, reset_sec = purge_path(rel)
+            if throttled:
+                print(f"[THROTTLED] purge {rel} (reset in {reset_sec}s) — skipping retries")
+                continue
             if ok:
                 ok_count += 1
             mark = "OK" if ok else "WARN"
@@ -116,18 +124,27 @@ def main(argv: List[str]) -> int:
     expected: Dict[str, Optional[str]] = {rel: local_sha256(rel) for rel in targets}
     pending: List[str] = list(targets)
     verified: set = set()
+    throttled_set: set = set()
     max_rounds = max(1, int(args.retries))
 
     for round_no in range(1, max_rounds + 1):
         print(f"--- jsDelivr purge+verify round {round_no}/{max_rounds} ({len(pending)} pending) ---")
+        active: List[str] = []
         for rel in pending:
-            ok, info = purge_path(rel)
+            ok, info, throttled, reset_sec = purge_path(rel)
+            if throttled:
+                print(f"[THROTTLED] purge {rel} (reset in {reset_sec}s) — skipping retries")
+                throttled_set.add(rel)
+                continue
             mark = "OK" if ok else "WARN"
             print(f"[{mark}] purge {rel} -> {info}")
+            active.append(rel)
+        if not active:
+            break
         time.sleep(2)
 
         next_pending: List[str] = []
-        for rel in pending:
+        for rel in active:
             exp = expected.get(rel)
             if exp is None:
                 print(f"[SKIP] verify {rel} (not found locally)")
@@ -149,7 +166,7 @@ def main(argv: List[str]) -> int:
             print(f"Retrying {len(pending)} stale file(s) in {args.retry_wait}s...")
             time.sleep(args.retry_wait)
 
-    print(f"jsDelivr purge+verify finished: {len(verified)}/{len(targets)} matched")
+    print(f"jsDelivr purge+verify finished: {len(verified)}/{len(targets)} matched ({len(throttled_set)} throttled/skipped)")
     return 0
 
 

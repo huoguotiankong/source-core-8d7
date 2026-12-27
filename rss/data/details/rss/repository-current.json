@@ -1,20 +1,20 @@
 {
   "kind": "rss",
   "title": "🌈 阅读书源仓库",
-  "summary": "当前唯一订阅入口。UI Beta18 升级为应用商店式交互首页，并修复经典分类视图因 ruleDescription 非空跳过 ruleContent 的问题。",
+  "summary": "当前唯一订阅入口。UI Beta19 通过 Commit SHA 锁定 jsDelivr 彻底根治旧缓存问题，并优化卡片按钮排版。",
   "badges": [
     "订阅源",
     "唯一入口",
-    "UI Beta 18"
+    "UI Beta 19"
   ],
   "sections": [
     {
-      "title": "UI Beta 18 更新",
-      "text": "新增 startHtml 应用商店式交互首页（搜索、分类 Tab、Raw/CDN 一键切换与测速、卡片直装、设置直达、复制直链、展开日志）；修复 ruleDescription 必须为空白的 Legado 机制，恢复经典 8 分类视图完整详情与置顶导入按钮；联动阅读 MAX 应用内日夜间主题。"
+      "title": "UI Beta 19 更新",
+      "text": "jsDelivr 自动锁定最新 Commit SHA（cdn.jsdelivr.net/.../source-core-8d7@SHA/...），彻底告别 12h 边缘缓存与清缓存限流；Raw 与 CDN 并发比对 updatedAt 单调保新；切线路自动刷新；卡片按钮两行网格对齐（导入/更新独占首行，设置/复制/日志均分第二行）；保留经典 8 分类视图与日夜间主题同步。"
     },
     {
       "title": "更新方式",
-      "text": "点击上方「一键更新订阅源」覆盖现有订阅定义即可体验新版交互首页。"
+      "text": "点击上方「一键更新订阅源」覆盖现有订阅定义即可生效。"
     }
   ],
   "rssUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/rss/reader-source-repository-beta.json"
