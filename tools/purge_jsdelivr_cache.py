@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
-"""Purge jsDelivr CDN cache for core source-core-8d7 release files."""
+"""Purge jsDelivr CDN cache for core source-core-8d7 release files, with optional SHA-256 verification and retry."""
+import argparse
+import hashlib
 import json
 import sys
+import time
 import urllib.error
 import urllib.request
-from typing import List, Tuple
+from pathlib import Path
+from typing import Dict, List, Optional, Tuple
 
 REPO = "huoguotiankong/source-core-8d7"
 REF = "main"
+ROOT = Path(__file__).resolve().parents[1]
 
 DEFAULT_PATHS = [
     "manifest.json",
@@ -30,7 +35,7 @@ def purge_path(rel_path: str) -> Tuple[bool, str]:
     url = f"https://purge.jsdelivr.net/gh/{REPO}@{REF}/{rel}"
     req = urllib.request.Request(
         url,
-        headers={"User-Agent": "source-core-8d7-release-bot/1.0"},
+        headers={"User-Agent": "source-core-8d7-release-bot/1.1"},
     )
     try:
         with urllib.request.urlopen(req, timeout=15) as resp:
@@ -47,25 +52,104 @@ def purge_path(rel_path: str) -> Tuple[bool, str]:
         return False, str(exc)
 
 
+def local_sha256(rel_path: str) -> Optional[str]:
+    p = ROOT / rel_path.lstrip("/")
+    if not p.is_file():
+        return None
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def cdn_sha256(rel_path: str) -> Tuple[Optional[str], str]:
+    rel = rel_path.lstrip("/")
+    url = f"https://cdn.jsdelivr.net/gh/{REPO}@{REF}/{rel}"
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "source-core-8d7-release-bot/1.1",
+            "Cache-Control": "no-cache",
+            "Pragma": "no-cache",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            data = resp.read()
+            return hashlib.sha256(data).hexdigest(), str(resp.status)
+    except urllib.error.HTTPError as err:
+        return None, f"HTTP {err.code}"
+    except Exception as exc:
+        return None, str(exc)
+
+
 def main(argv: List[str]) -> int:
+    parser = argparse.ArgumentParser(description="Purge (and optionally verify) jsDelivr CDN cache.")
+    parser.add_argument("--delay", type=int, default=0, help="Seconds to wait before first purge.")
+    parser.add_argument("--verify", action="store_true", help="Verify CDN SHA-256 matches local files and retry stale ones.")
+    parser.add_argument("--retries", type=int, default=4, help="Max purge+verify retry rounds when --verify is enabled.")
+    parser.add_argument("--retry-wait", type=int, default=20, help="Seconds to wait between retry rounds.")
+    parser.add_argument("paths", nargs="*", help="Extra repository-relative paths to purge.")
+    args = parser.parse_args(argv)
+
     seen = set()
     targets: List[str] = []
-    for p in DEFAULT_PATHS + argv:
+    for p in DEFAULT_PATHS + list(args.paths):
         p = str(p or "").strip().lstrip("/")
         if not p or p in seen:
             continue
         seen.add(p)
         targets.append(p)
 
-    ok_count = 0
-    for rel in targets:
-        ok, info = purge_path(rel)
-        if ok:
-            ok_count += 1
-        mark = "OK" if ok else "WARN"
-        print(f"[{mark}] purge {rel} -> {info}")
+    if args.delay > 0:
+        print(f"Waiting {args.delay}s for jsDelivr @{REF} propagation...")
+        time.sleep(args.delay)
 
-    print(f"jsDelivr purge finished: {ok_count}/{len(targets)} succeeded")
+    if not args.verify:
+        ok_count = 0
+        for rel in targets:
+            ok, info = purge_path(rel)
+            if ok:
+                ok_count += 1
+            mark = "OK" if ok else "WARN"
+            print(f"[{mark}] purge {rel} -> {info}")
+        print(f"jsDelivr purge finished: {ok_count}/{len(targets)} succeeded")
+        return 0
+
+    expected: Dict[str, Optional[str]] = {rel: local_sha256(rel) for rel in targets}
+    pending: List[str] = list(targets)
+    verified: set = set()
+    max_rounds = max(1, int(args.retries))
+
+    for round_no in range(1, max_rounds + 1):
+        print(f"--- jsDelivr purge+verify round {round_no}/{max_rounds} ({len(pending)} pending) ---")
+        for rel in pending:
+            ok, info = purge_path(rel)
+            mark = "OK" if ok else "WARN"
+            print(f"[{mark}] purge {rel} -> {info}")
+        time.sleep(2)
+
+        next_pending: List[str] = []
+        for rel in pending:
+            exp = expected.get(rel)
+            if exp is None:
+                print(f"[SKIP] verify {rel} (not found locally)")
+                verified.add(rel)
+                continue
+            got, status = cdn_sha256(rel)
+            if got == exp:
+                print(f"[VERIFIED] {rel} sha256={got[:12]}")
+                verified.add(rel)
+            else:
+                got_s = got[:12] if got else status
+                print(f"[STALE] {rel} cdn={got_s} local={exp[:12]}")
+                next_pending.append(rel)
+
+        pending = next_pending
+        if not pending:
+            break
+        if round_no < max_rounds and args.retry_wait > 0:
+            print(f"Retrying {len(pending)} stale file(s) in {args.retry_wait}s...")
+            time.sleep(args.retry_wait)
+
+    print(f"jsDelivr purge+verify finished: {len(verified)}/{len(targets)} matched")
     return 0
 
 

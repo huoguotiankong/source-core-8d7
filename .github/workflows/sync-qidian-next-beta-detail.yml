@@ -39,8 +39,5 @@ jobs:
           echo "pushed=true" >> "$GITHUB_OUTPUT"
       - name: Purge jsDelivr CDN cache
         run: |
-          if [ "${{ steps.commit_detail.outputs.pushed }}" = "true" ]; then
-            sleep 2
-          fi
           EXTRA=$(git diff-tree --no-commit-id --name-only -r "${{ steps.sync_detail.outputs.orig_sha }}" | grep -E '\.json$' || true)
-          python3 tools/purge_jsdelivr_cache.py $EXTRA
+          python3 tools/purge_jsdelivr_cache.py --delay 20 --verify $EXTRA
