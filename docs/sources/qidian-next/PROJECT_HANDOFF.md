@@ -1,3 +1,10 @@
+## 2026-12-27 · 1.2.9-beta5 — MAX 专版优化第四阶段 + 搜索标签热修
+- 基线：`1.2.9-beta4`；**Stable `1.2.8` 严格未动**。
+- 本轮修复：`ruleSearch.kind` / `ruleSearch.wordCount` 展开 Java `ArrayList`，解决 `[玄幻 完结 446.77万字]` 中括号与字数重复问题。
+- 本轮新增：详情页「🎛 快捷面板」直达按钮、`homepageModules` 首页 6 模块定义、`qfProbeAllProvidersV129`（`ajaxTestAll` 10 源并发测活）、`review_local_ui` 轻量一键「复制」按钮。
+- 23 个其余懒模块字节级不变；SHA-256：`7b58746b355862753a7e974ac3178f151149cb9c4af0f3558d0992590ab90b78`。
+- 下一步：待真机确认 `1.2.9-beta5` 各项功能后，再决定优选/兜底源增删及是否晋升 Stable。
+
 ## 2026-12-27 · 1.2.9-beta4 — MAX 专版优化第三阶段：快捷面板、清缓存联动与搜索/气泡打磨
 - 基线：`1.2.9-beta3`（用户真机确认段评打开明显提速且整体正常，反馈原生气泡偏小）；**Stable `1.2.8` 严格未动**。
 - 本轮新增：`longClickCustomButton` → `qfReadQuickPanelV129`、`clickClearCache` → `qfClearBookRouteCacheV129`、`ruleSearch.wordCount` 与纯净 `kind`、`兼容SVG` 气泡放大、`exploreUrl` 分组标题居中及设置保存自动刷新正文。

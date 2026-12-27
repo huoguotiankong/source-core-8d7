@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "source-core-8d7",
-  "updatedAt": "2026-12-27T16:26:07.109+08:00",
+  "updatedAt": "2026-12-27T16:49:04.043+08:00",
   "channels": {
     "stable": {
       "catalog": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/subscription/stable.json",
@@ -222,35 +222,35 @@
       "artifactType": "bookSource",
       "id": "qidian-next-beta",
       "name": "🌈 起点增强 · Beta",
-      "summary": "Beta 1.2.9-beta4：面向 SUM 版阅读 MAX 优化第三阶段——阅读页长按自定义按钮直开「⚡ 本书快捷面板」；详情页清理缓存联动清理本书换源映射缓存；补全搜索分类净化与字数提取；放大优化兼容SVG气泡并补充MAX原生气泡缩放指引；发现页分组标题居中。",
+      "summary": "Beta 1.2.9-beta5：修复搜索标签中括号与字数重复 Bug；详情页补齐「🎛 快捷面板」直达入口；接入阅读 MAX 原生 homepageModules 首页 6 模块；新增 10 源并发测活工具（ajaxTestAll）；段评本地页增加轻量一键「复制」按钮。",
       "icon": "",
       "channel": "beta",
-      "version": "1.2.9-beta4",
-      "updatedAt": "2026-12-27T16:26:07.109+08:00",
+      "version": "1.2.9-beta5",
+      "updatedAt": "2026-12-27T16:49:04.043+08:00",
       "tags": [
         "起点",
         "测试版",
+        "首页模块",
+        "并发测活",
         "快捷面板",
-        "清缓存联动",
-        "搜索补全",
+        "搜索修复",
         "MAX适配",
         "官方目录",
-        "段评",
-        "本章说"
+        "段评"
       ],
       "changelog": [
-        "阅读页长按自定义按钮新增「⚡ 本书快捷面板」（免背数字代码直接切换当前书正文源、全局评论开关、气泡样式、清理本书源缓存及查看智能状态/角色卡），保存后自动刷新当前章",
-        "详情页「清理缓存」联动调用 qfClearBookRouteCacheV129，自动清除本书旧源绑定/健康/学习/快照缓存（保留手动书籍变量 custom），并继续执行 MAX 原生清缓存",
-        "补全 search 结果 ruleSearch.wordCount 字数提取并净化 ruleSearch.kind 分类标签（基于 m.qidian.com/soushu 实测 DOM）",
-        "放大并加粗「兼容SVG」段评气泡（viewBox 7 15 43 34、180×162、描边 1.4、字号 21）；「MAX原生」补充阅读 MAX「段评气泡管理 → 缩放比例 1.25–1.35」指引",
-        "多级设置中心与详情页「正文设置」保存后自动调用 java.refreshContent() 即时重载；发现页分组标题增加居中布局；22 个其余懒模块字节级不变，Stable 1.2.8 未动"
+        "修复搜索结果 ruleSearch.kind 未展开 Java ArrayList 导致显示 `[玄幻 完结 446.77万字]` 的 Bug（同步加固 ruleSearch.wordCount），现输出纯净 `玄幻,完结` + 独立字数标签",
+        "书籍详情页快捷入口新增「🎛 快捷面板」直达按钮，无需再记忆仅阅读页长按 ◎ 触发；快捷面板新增「🚀 10源并发测活」并补充入口说明",
+        "接入 SUM 版阅读 MAX 原生 homepageModules 首页模块定义（三江推荐轮播、热门分类按钮组、男频风云榜多 Tab 网格榜、新书强推卡片、女频榜单、畅销完本网格）",
+        "新增 qfProbeAllProvidersV129（优先调用阅读 MAX 原生 java.ajaxTestAll 并发探测 5 优选 + 5 兜底源，自动回退顺序探测），在「🩺 诊断工具」与「🎛 快捷面板」均提供入口并支持日夜间主题报告",
+        "本地段评页（review_local_ui）仅做 3 处外科级增量改动，为评论卡片新增轻量一键「复制」按钮；其余 23 个懒模块字节级不变，Stable 1.2.8 未动"
       ],
-      "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=12094",
-      "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=12094",
-      "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=12094",
+      "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=12095",
+      "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=12095",
+      "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=12095",
       "detailUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/rss/data/details/beta/qidian-next.json",
-      "versionCode": 12094,
-      "sha256": "6ef4b4f26cdeefcd31b1c2103b0455fbc43a232441735489d6cd3336fdb1c213",
+      "versionCode": 12095,
+      "sha256": "7b58746b355862753a7e974ac3178f151149cb9c4af0f3558d0992590ab90b78",
       "sourcePath": "sources/novel/qidian-next/qidian-next-beta.json",
       "bookSourceUrl": "https://m.qidian.com/?qf_source=qidian_next_8d7"
     }
@@ -259,5 +259,6 @@
     "novel": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/subscription/novel.json",
     "comic": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/subscription/comic.json",
     "rss": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/subscription/rss.json"
-  }
+  },
+  "generatedAt": "2026-12-27T16:49:04.043+08:00"
 }
