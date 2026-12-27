@@ -1,16 +1,16 @@
 {
   "kind": "source",
   "title": "🌈 起点增强 · Beta",
-  "summary": "Beta 1.3.0-beta1：新增可选「QQ阅读段评」第二评论源（默认起点段评零回归，免登录直连）；段评弹窗升级（可选液态玻璃皮肤、半屏防误拖、内置可折叠诊断面板、彩色字母头像兜底）。",
+  "summary": "Beta 1.3.0-beta2：修复多级设置页中文 ID 冲突导致「起点段评」「热评显示」等开关保存后自动关闭的 Bug，并补齐保存后立即清配置/快照缓存；完整保留 QQ阅读段评与段评弹窗升级。",
   "badges": [
     "Beta",
-    "1.3.0-beta1",
-    "QQ阅读段评"
+    "1.3.0-beta2",
+    "设置修复"
   ],
   "sections": [
     {
       "title": "本版更新",
-      "text": "基于刚晋升的正式版 Stable 1.2.9 开启 Beta 1.3.0 测试线，Stable 1.2.9 严格保持未动作为安全兜底；新增可选「段评来源」开关（起点段评 默认 / QQ阅读段评），位于登录设置「评论显示」与详情/阅读页「快捷设置」；默认起点段评零改动且完全不加载 QQ阅读模块；新增独立懒加载模块 review_qq：游客免登录直连 QQ阅读段评与章评，支持笔名章节指纹匹配（如《全职法师》），支持本段/本章切换、游标翻页、楼中楼回复与图片灯箱，未收录或请求失败时自动回退起点段评；段评弹窗全面升级：新增可选「段评皮肤」开关（默认 / 液态玻璃，仅在顶栏与浮动按钮启用边缘折射确保滚动流畅）；固化半屏防误拖配置；新增默认收起、出错自动高亮的可折叠「诊断」面板；升级确定性彩色字母头像兜底并统计头像加载状态"
+      "text": "修复严重 Bug：多级设置页原使用 key.replace(/[^A-Za-z0-9]/g, \"_\") 生成控件 ID，导致所有同字数中文设置项互相碰撞（例如段评来源/段评皮肤/起点段评/热评显示全部共用 id=\"____\"，保存时读取到下拉框的 checked=undefined 从而强制把起点段评和热评显示存为关闭）；新增 Unicode 十六进制唯一 ID 生成函数 qfMKeyId423，全面替换下拉框、开关、输入框及同步脚本全部 6 处位置，彻底消除评论显示、正文设置、界面提示等所有子页面的中文 ID 冲突；保存设置后立即失效 500ms 配置缓存（QF_CFG40_MAP）与章节装饰快照缓存（qfClearReviewSnapV129），确保刷新正文即时生效（多级设置页与详情/阅读页快捷设置均已覆盖）；同步 loginUi 标题版本号为 v1.3.0-beta2；全部 27 个懒加载模块字节级不变，Stable 1.2.9 严格未动"
     },
     {
       "title": "版本状态",
@@ -21,7 +21,7 @@
       "text": "从本订阅页重新导入/更新即可覆盖现有 🌈 起点增强 · Beta。"
     }
   ],
-  "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13001",
-  "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=13001",
-  "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13001"
+  "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13002",
+  "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=13002",
+  "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13002"
 }

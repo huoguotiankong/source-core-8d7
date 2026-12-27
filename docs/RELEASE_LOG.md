@@ -1,3 +1,8 @@
+## 2026-12-27 · qidian-next 1.3.0-beta2 — 修复多级设置页中文 DOM ID 冲突导致开关无法开启
+- **根因**：`loginUrl` 原用 `key.replace(/[^A-Za-z0-9]/g, "_")` 生成控件 ID，导致同字数中文键全部碰撞为 `____`/`___`/`_____`/`______`；1.3.0-beta1 新增 4 字下拉项「段评来源」「段评皮肤」排在 4 字开关「起点段评」「热评显示」前，`getElementById("____")` 始终命中下拉框（`checked=undefined`），导致每次保存强制关闭起点段评与热评显示。
+- **修复**：新增 `qfMKeyId423`（Unicode 十六进制唯一 ID）替换全部 6 处生成逻辑；`qfMSave423` 与 `qfBookInfoSettingsSaveV1114` 保存后立即清除 `QF_CFG40_MAP` 与章节装饰快照缓存；同步 `loginUi` 为 `v1.3.0-beta2`。
+- **SHA-256**：`50255c67d2c32e98214e490e0b1bc6a26032b5475a2c811b4672b32e73a94ad6`；全部 27 个懒加载模块字节级不变，Stable `1.2.9` 严格未动。
+
 ## 2026-12-27 · qidian-next 1.3.0-beta1 — 新增 QQ阅读段评与段评弹窗升级（待真机确认）
 - **基线**：基于已晋升的正式版 Stable `1.2.9`（`55a8b99`），**Stable `1.2.9` 严格未动**作为安全兜底。
 - **QQ阅读段评（`review_qq`）**：新增可选「段评来源」（`起点段评` 默认 / `QQ阅读段评`），游客免登录直连 `commontgw.reader.qq.com` + `book.qq.com/api/book/detail/chapters`；接入笔名章节指纹匹配；支持本段/本章切换、游标翻页、楼中楼回复、图片灯箱；未收录自动回退起点段评。
