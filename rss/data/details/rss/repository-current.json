@@ -1,16 +1,16 @@
 {
   "kind": "rss",
   "title": "🌈 阅读书源仓库",
-  "summary": "当前唯一订阅入口。UI Beta19 通过 Commit SHA 锁定 jsDelivr 彻底根治旧缓存问题，并优化卡片按钮排版。",
+  "summary": "当前唯一订阅入口。UI Beta20 启用强一致性防缓存，卡片版本与导入版本 100% 对齐。",
   "badges": [
     "订阅源",
     "唯一入口",
-    "UI Beta 19"
+    "UI Beta 20"
   ],
   "sections": [
     {
-      "title": "UI Beta 19 更新",
-      "text": "jsDelivr 自动锁定最新 Commit SHA（cdn.jsdelivr.net/.../source-core-8d7@SHA/...），彻底告别 12h 边缘缓存与清缓存限流；Raw 与 CDN 并发比对 updatedAt 单调保新；切线路自动刷新；卡片按钮两行网格对齐（导入/更新独占首行，设置/复制/日志均分第二行）；保留经典 8 分类视图与日夜间主题同步。"
+      "title": "UI Beta 20 更新",
+      "text": "修复 UI Beta 19 在手机网络下 GitHub SHA API 超时时沿用本地旧 Commit SHA（导致卡片显示新版、导入却是旧版）的问题；改为每次刷新强校验 CDN 与主线最新度，CDN 滞后自动切主线导入并提示「CDN滞后→主线」。"
     },
     {
       "title": "更新方式",

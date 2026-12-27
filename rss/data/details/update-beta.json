@@ -1,16 +1,16 @@
 {
   "kind": "rss",
   "title": "🔄 更新订阅源",
-  "summary": "一键更新到 UI Beta 19：自动锁定最新 Commit SHA 彻底根治 jsDelivr 缓存旧版问题，并优化卡片按钮两行网格对齐。",
+  "summary": "一键更新到 UI Beta 20：彻底消除「卡片显示新版、点导入却是旧版」Bug（CDN 滞后自动切主线）。",
   "badges": [
     "RSS",
-    "UI Beta 19",
-    "防缓存根治"
+    "UI Beta 20",
+    "强一致防缓存"
   ],
   "sections": [
     {
       "title": "本次更新",
-      "text": "jsDelivr CDN 自动解析并锁定仓库最新 Commit SHA（秒级生效、永不依赖清缓存接口）；同时并发比对 GitHub Raw 与 CDN 时间戳，严格单调保新（旧缓存绝不覆盖新版）；切换顶部线路自动刷新；卡片操作区改为两行网格对齐，消除「日志」按钮孤立换行；保留经典 8 分类视图。"
+      "text": "移除旧 Commit SHA 本地持久化；每次刷新自动校验 Raw 与 CDN 一致性，若 CDN 滞后或获取最新 SHA 失败则自动清除旧 SHA 并切换主线导入，确保点「导入 / 更新」拿到的 100% 是卡片显示的版本；保留两行网格对齐按钮与经典 8 分类视图。"
     }
   ],
   "rssUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/rss/reader-source-repository-beta.json"

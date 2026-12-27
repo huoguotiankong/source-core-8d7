@@ -1,3 +1,8 @@
+## 2026-12-27 · 阅读书源仓库 RSS UI Beta 20（0.5.0-beta20）— 强一致性防缓存，杜绝卡片/导入版本错位
+- **根因**：`UI Beta 19` 在手机网络下 `api.github.com/.../commits/main` 超时后仍复用 `localStorage` 旧 `S.sha`（如 `ae58198`），导致卡片展示主线 `1.3.0-beta3` 而点导入仍走旧提交 `beta2`。
+- **修复**：停止持久化旧 `S.sha`；并发校验 `rawFresh` / `cdnFresh`，`!cdnFresh` 时自动清 SHA 并将主导入/复制按钮切换至主线；`fetchLatestSha` 超时放宽至 7s 并支持 `java.ajax` 回退。
+- Stable `1.2.9` 与 Beta `1.3.0-beta3` 书源本体严格未动。
+
 ## 2026-12-27 · qidian-next 1.3.0-beta3 — 修复段评首开失败、QQ段评切换与来源文案
 - **首开失败修复**：`review_local_ui` 将 `QF_AVA_PAL_V130` / `uiDiagBoot` 移至首次 `load()` 之前并内置调色板兜底，消除 `var` 提升导致的首次渲染抛错。
 - **QQ段评切换修复**：`showCmtV20` 动态分流已缓存章节点击至 `qqOpenFromQidianClickV130`（未收录自动回退起点）；`review_qq` 支持中文数字章号（如「第一章」）；`qfSetting` 补充 `source.getLoginInfo()` JSON 兜底。
