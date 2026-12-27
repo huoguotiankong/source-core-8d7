@@ -2,39 +2,37 @@
   "schemaVersion": 1,
   "type": "novel",
   "name": "小说源",
-  "updatedAt": "2026-12-27T18:07:41.841+08:00",
+  "updatedAt": "2026-12-27T20:01:12.247+08:00",
   "items": [
     {
       "id": "qidian-next-beta",
       "name": "🌈 起点增强 · Beta",
-      "summary": "Beta 1.2.9-beta10：新增肥猫(36)并升级顶点(31，261116修复)；修复七猫/书旗/万相搜不到已有书籍与检测漏配；并发测活与一键查可用源升级为 11 源（5优选+6兜底）。",
+      "summary": "Beta 1.2.9-beta11：新增笔名变更/作者合并章节指纹校验（解决《全职法师》等改笔名书籍多源搜不到，同时严防同名异书）；新增小说迷优选源(26)；测活与一键查可用源升级为 12 源（6优选+6兜底）。",
       "icon": "",
       "channel": "beta",
-      "version": "1.2.9-beta10",
-      "updatedAt": "2026-12-27T18:07:41.841+08:00",
+      "version": "1.2.9-beta11",
+      "updatedAt": "2026-12-27T20:01:12.247+08:00",
       "tags": [
         "起点",
         "测试版",
-        "肥猫新源",
-        "顶点修复",
-        "七猫直签",
-        "书旗万相修复",
-        "11源检测",
+        "笔名指纹校验",
+        "小说迷新源",
+        "12源检测",
+        "防同名异书",
         "MAX适配"
       ],
       "changelog": [
-        "修复七猫（preferred_qm / 21）：移除返回 404 的失效 tourist 登录，切换为官方直签协议（api-bc/api-ks），支持短篇 reader_agent=1 与 EPUB 章节解压，并发测活探针改为 api-bc.wtzw.com",
-        "修复书旗（preferred_sq / 22）：兼容嵌套模块书籍提取与变体搜索（严格校验作者，过滤有声听书误配），移除详情页上下文对 source.get/put 的硬依赖，查可用源改用高速 openToc（JSON）优先",
-        "修复万相（fallback_wx / 35）：对齐 Donor 表格选择器（table tbody tr + a title 属性 + 第2列作者）及目录/下一页选择器，精简死链入口，补齐无作者行详情二次校验与最新章回退",
-        "升级顶点（fallback_my / 31）并新增肥猫（fallback_fm / 36）：同步 yutinglu 261116 家族修复（DPRE/DPATH 短 ID、逗号前缀 F()、UTF-8 D8 搜索解密及首条 IV 覆盖恢复），修复无章节标题时多候选误抛异常；31 展示名更新为顶点并保留猫眼内部兼容键",
-        "全面升级路由与检测面板：「🚀 11源并发测活」与「🔍 查可用源」（默认快检 5 优选源 + 一键续检 6 兜底源）全部纳入肥猫(36)与顶点(31)并支持 lock_31..36 锁定；其余 20 个懒加载模块字节级不变，Stable 1.2.8 严格未动"
+        "新增「笔名变更 / 作者合并章节指纹交叉校验引擎」（qfResolvePenNameCandV129）：当精确匹配书名+作者无结果但存在完全同名作品时，自动拉取起点目录真实章节指纹（如《全职法师》第1-4章与中段章）与候选源目录核对，确认同一本书才绑定并标注“笔名:乱/阅文”，非同一本书则严格拦截并显示“同名异作者”",
+        "全量覆盖 10 个核心源的阅读与探测链路（书旗/七猫/小说迷/得间/酷我/顶点/肥猫/万相/69书吧/速读谷/得奇），并在加载目录时自动缓存章节指纹，正常同作者书籍零额外请求开销",
+        "新增「小说迷」优选源（preferred_xsm / 26）：接入 com.wbydq.txtreader v2.2.2 官方签名协议（novel/read.wowonongjia.com + xss/xst 签名与 10 秒正文 token），默认纳入首屏快检与一键锁定",
+        "「🚀 12源并发测活」与「🔍 查可用源」（默认快检 6 优选源 + 一键续检 6 兜底源）全面支持 12 源对比与 lock_21..26 / lock_31..36 锁定；其余 15 个核心懒模块字节级不变，Stable 1.2.8 严格未动"
       ],
-      "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=12100",
-      "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=12100",
-      "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=12100",
+      "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=12110",
+      "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=12110",
+      "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=12110",
       "detailUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/rss/data/details/beta/qidian-next.json",
-      "versionCode": 12100,
-      "sha256": "545641567aca44f1057236597f49a2621a0b142fb49196b45bfc44e3560b1623",
+      "versionCode": 12110,
+      "sha256": "a7cf05c6e5da53f1926b91ceda9bf0c9f576f940d2841c932b8a992152c7bd5b",
       "sourcePath": "sources/novel/qidian-next/qidian-next-beta.json",
       "bookSourceUrl": "https://m.qidian.com/?qf_source=qidian_next_8d7",
       "type": "novel"
@@ -103,5 +101,5 @@
       "type": "novel"
     }
   ],
-  "generatedAt": "2026-12-27T18:07:41.841+08:00"
+  "generatedAt": "2026-12-27T20:01:12.247+08:00"
 }

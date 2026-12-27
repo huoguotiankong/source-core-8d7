@@ -1,3 +1,8 @@
+## 2026-12-27 · qidian-next 1.2.9-beta11 — 笔名变更章节指纹校验 + 新增小说迷优选源(26) + 12源检测（待真机确认）
+- **笔名变更 / 作者合并引擎**：新增 `qfResolvePenNameCandV129` + `qfVerifyChaptersMatchV129` + `qfGetQidianFingerprintsV129`，精确书名+作者未命中时，对完全同名候选拉取起点真实章节指纹进行交叉核对；确认同一本书（如《全职法师》起点「鱼的天空」↔ 各源「乱」/ 小说迷「阅文」）才绑定并标注 `笔名:xxx`，同名异书（如《惊悚乐园》傀儡先生）则 0 命中严格拦截并显示 `同名异作者(...)`。
+- **新增小说迷优选源（`preferred_xsm` / 26）**：接入 `com.wbydq.txtreader` v2.2.2 官方签名接口（`novel/read.wowonongjia.com`），支持目录/正文读取与笔名校验，纳入优选源与默认首屏快检。
+- **12 源检测与路由**：`🚀 12源并发测活` 与 `🔍 查可用源`（6 优选 + 6 兜底）全面支持 `lock_21..26` 与 `lock_31..36`；其余 15 个核心懒加载模块字节级不变；SHA-256：`a7cf05c6e5da53f1926b91ceda9bf0c9f576f940d2841c932b8a992152c7bd5b`；Stable 1.2.8 严格未动。
+
 ## 2026-12-27 · qidian-next 1.2.9-beta10 — 新增肥猫(36)/升级顶点(31) + 修复七猫/书旗/万相搜索与检测（待真机确认）
 - **七猫（`preferred_qm` / 21）**：移除返回 404 的失效 tourist 登录，改为官方直签协议（`api-bc` / `api-ks`），支持短篇 `reader_agent=1` 与 EPUB 章节解压；测活探针改 `https://api-bc.wtzw.com/`。
 - **书旗（`preferred_sq` / 22）**：兼容嵌套模块书籍提取与变体搜索（严格校验作者并过滤听书误配），移除详情页对 `source.get/put` 的硬依赖，查可用源优先走高速 `SQ_openToc` JSON。
