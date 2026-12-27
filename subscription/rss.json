@@ -2,22 +2,22 @@
   "schemaVersion": 1,
   "type": "rss",
   "name": "订阅",
-  "updatedAt": "2026-12-27T17:04:03.748+08:00",
+  "updatedAt": "2026-12-27T17:10:24.983+08:00",
   "items": [
     {
       "id": "reader-repository",
       "name": "🌈 阅读书源仓库",
-      "summary": "唯一当前订阅入口；UI Beta17 防 HTML 实体反转义破坏导入按钮、按钮置顶、支持一键复制直链、列表展示版本/摘要、适配阅读 MAX 日夜间主题。",
+      "summary": "唯一当前订阅入口；UI Beta18 全新应用商店式交互首页（搜索/分类Tab/Raw与CDN一键切换测速/卡片直装/设置直达/展开日志/日夜间同步），并修复 ruleDescription 跳过详情页 Bug。",
       "icon": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/assets/reader-repo-icon.png",
       "channel": "current",
       "meta": "当前",
-      "version": "0.5.0-beta17",
+      "version": "0.5.0-beta18",
       "updatedAt": "2026-12-27",
       "tags": [
         "订阅源",
         "唯一入口",
-        "UI Beta17",
-        "小说分类",
+        "UI Beta18",
+        "应用商店首页",
         "MAX适配"
       ],
       "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/rss/reader-source-repository-beta.json",

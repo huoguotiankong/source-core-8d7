@@ -1,24 +1,20 @@
 {
   "kind": "rss",
   "title": "🌈 阅读书源仓库",
-  "summary": "当前唯一订阅入口。UI Beta17 修复更新日志含尖括号导致导入按钮消失的问题，并全面升级详情页交互与主题适配。",
+  "summary": "当前唯一订阅入口。UI Beta18 升级为应用商店式交互首页，并修复经典分类视图因 ruleDescription 非空跳过 ruleContent 的问题。",
   "badges": [
     "订阅源",
     "唯一入口",
-    "UI Beta 17"
+    "UI Beta 18"
   ],
   "sections": [
     {
-      "title": "UI Beta 17 更新",
-      "text": "防 HTML 实体反转义破坏详情页（双重转义 + 详情生成器净化）；导入/更新按钮置顶到首屏卡片下方；新增「复制直链」按钮；文章列表显示版本号/日期/摘要；适配阅读 MAX 应用内日夜间主题；更新日志自动按要点列表排版。"
-    },
-    {
-      "title": "分类布局",
-      "text": "当前顺序：首页 → 小说 → 漫画 → 正式版 → 测试版 → 订阅 → 批量 → 帮助。各分类 URL 保持固定。"
+      "title": "UI Beta 18 更新",
+      "text": "新增 startHtml 应用商店式交互首页（搜索、分类 Tab、Raw/CDN 一键切换与测速、卡片直装、设置直达、复制直链、展开日志）；修复 ruleDescription 必须为空白的 Legado 机制，恢复经典 8 分类视图完整详情与置顶导入按钮；联动阅读 MAX 应用内日夜间主题。"
     },
     {
       "title": "更新方式",
-      "text": "点击上方「一键更新订阅源」覆盖现有订阅定义即可生效。"
+      "text": "点击上方「一键更新订阅源」覆盖现有订阅定义即可体验新版交互首页。"
     }
   ],
   "rssUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/rss/reader-source-repository-beta.json"

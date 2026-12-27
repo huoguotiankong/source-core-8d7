@@ -1,20 +1,16 @@
 {
   "kind": "rss",
   "title": "🔄 更新订阅源",
-  "summary": "一键更新到 UI Beta 17：修复导入按钮被吃掉的 Bug，按钮置顶、复制直链、列表增强、更新日志排版优化及 MAX 日夜间主题同步。",
+  "summary": "一键更新到 UI Beta 18：全新应用商店式交互首页 + 修复经典分类视图详情页空白问题。",
   "badges": [
     "RSS",
-    "UI Beta 17",
+    "UI Beta 18",
     "重要修复"
   ],
   "sections": [
     {
       "title": "本次更新",
-      "text": "彻底修复更新日志中出现尖括号标签导致 Legado 反转义后隐藏导入按钮的问题；把导入/备用 CDN 按钮移到首屏顶部卡片正下方；新增一键「复制直链」按钮；文章列表新增版本号、更新日期与摘要；更新日志自动分条列表展示；联动阅读 MAX 应用内日夜间主题。"
-    },
-    {
-      "title": "分类顺序",
-      "text": "首页 → 小说 → 漫画 → 正式版 → 测试版 → 订阅 → 批量 → 帮助。各分类 URL 继续保持固定。"
+      "text": "修复 UI Beta 17 因 ruleDescription 非空导致阅读跳过 ruleContent 的严重 Bug；新增 startHtml 原生交互商店首页（实时搜索、分类 Tab、GitHub Raw / jsDelivr CDN 一键切换与测速、卡片内一键导入/打开设置/复制直链/展开日志）；经典 8 分类视图继续保留并可通过右上角 📑 一键进入。"
     }
   ],
   "rssUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/rss/reader-source-repository-beta.json"

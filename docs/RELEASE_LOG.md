@@ -1,3 +1,8 @@
+## 2026-12-27 · 阅读书源仓库 RSS UI Beta 18（0.5.0-beta18）— 全新应用商店交互首页 + 修复 ruleDescription 回归
+- **回归修复**：确认 `Legado_Max` `ReadRssViewModel.kt:77` 会在 `article.description` 非空时跳过 `ruleContent`；将 `ruleDescription` 恢复为 `"@js:' '"`，彻底恢复经典 8 分类视图完整详情与置顶导入按钮。
+- **全面升级**：新增 `startHtml` + `startStyle` + `startJs` 应用商店式交互首页（缓存秒开 + 双线路容错拉取、实时搜索、分类 Tab、GitHub Raw/jsDelivr CDN 一键切换与测速、卡片直装/设置直达/复制直链/展开日志、日夜间主题同步、右上角 📑 切回经典分类）。
+- `qidian-next-beta.json`（`1.2.9-beta6`）与 Stable `1.2.8` 严格未动。
+
 ## 2026-12-27 · 阅读书源仓库 RSS UI Beta 17（0.5.0-beta17）— 防反转义丢失导入按钮 + 交互与主题全面升级
 - **根因修复**：`Legado_Max` 的 `Rss.kt` / `AnalyzeRule.kt:401` 会对 `ruleContent` 输出执行一次 `unescapeHtml4`，导致日志里的 `&lt;title&gt;` 被还原为真实 `<title>` 标签，吞掉后续全部导入按钮。
 - **双保险防护**：① 净化 `qidian-next-beta 1.2.9-beta6` 在 `manifest.json` / `subscription/*.json` / `rss/data/details/beta/qidian-next.json` 的更新日志（无 raw `<`/`>`）并在 `tools/sync_qidian_next_beta_detail.py` 增加自动净化（`qidian-next-beta.json` 本体与 Stable 1.2.8 严格未动）；② RSS `ruleContent` 的 `esc()` 升级为双重实体转义，反转义后依然安全。
