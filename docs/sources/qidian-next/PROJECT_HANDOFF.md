@@ -1,3 +1,8 @@
+## 2026-12-27 · 1.3.0-beta3 — 段评首开修复 + QQ段评动态分流/中文章号 + 文案统一
+- 基线：`1.3.0-beta2`（`cbd3958`）；**Stable `1.2.9` 严格未动**。
+- 修复 `QF_AVA_PAL_V130` 初始化顺序、补齐 `showCmtV20` → `qqOpenFromQidianClickV130` 分流、支持中文章号与 `getLoginInfo()` JSON 兜底、统一「起点段评」/「QQ段评」文案。
+- SHA-256：`d480efbdcbcab638cebf7a38d83bca5a983434aa3bb6aebd4671f10bcbbc60cd`；待真机复测。
+
 ## 2026-12-27 · 1.3.0-beta2 — 修复设置页中文 DOM ID 冲突与缓存即时失效
 - 基线：`1.3.0-beta1`（`0e58fbe`）；**Stable `1.2.9` 严格未动**。
 - 新增 `qfMKeyId423` 彻底修复全部子设置页中文键 DOM ID 冲突；保存设置立即清 `QF_CFG40_MAP` 与快照缓存；全部 27 个懒模块字节级不变。

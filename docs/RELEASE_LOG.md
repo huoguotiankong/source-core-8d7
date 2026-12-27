@@ -1,3 +1,9 @@
+## 2026-12-27 · qidian-next 1.3.0-beta3 — 修复段评首开失败、QQ段评切换与来源文案
+- **首开失败修复**：`review_local_ui` 将 `QF_AVA_PAL_V130` / `uiDiagBoot` 移至首次 `load()` 之前并内置调色板兜底，消除 `var` 提升导致的首次渲染抛错。
+- **QQ段评切换修复**：`showCmtV20` 动态分流已缓存章节点击至 `qqOpenFromQidianClickV130`（未收录自动回退起点）；`review_qq` 支持中文数字章号（如「第一章」）；`qfSetting` 补充 `source.getLoginInfo()` JSON 兜底。
+- **文案统一**：起点显示「起点段评」，QQ阅读显示「QQ段评」。
+- **SHA-256**：`d480efbdcbcab638cebf7a38d83bca5a983434aa3bb6aebd4671f10bcbbc60cd`；其余 24 个懒加载模块字节级不变，Stable `1.2.9` 严格未动。
+
 ## 2026-12-27 · 阅读书源仓库 RSS UI Beta 19（0.5.0-beta19）— @CommitSHA 防缓存根治 + 按钮排版修复
 - **防缓存根治**：`startJs` 自动拉取 `api.github.com/.../commits/main` 最新 SHA 锁定 jsDelivr 不可变地址（`@<sha>`），彻底消除 12h 分支缓存与清缓存限流；并发请求 Raw 与 CDN 并按 `updatedAt`/`versionCode` 单调保新，旧缓存永不覆盖新版；状态栏显示短 SHA；切线路自动刷新。
 - **排版修复**：书源卡片按钮改为两行对齐（首行全宽「导入 / 更新」，次行均分网格「设置 / 复制 / 日志」），消除「日志 ▾」孤立换行。

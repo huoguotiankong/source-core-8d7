@@ -2,37 +2,37 @@
   "schemaVersion": 1,
   "channel": "beta",
   "name": "测试版",
-  "updatedAt": "2026-12-27T21:07:34.535+08:00",
+  "updatedAt": "2026-12-27T21:48:23.506+08:00",
   "items": [
     {
       "id": "qidian-next-beta",
       "name": "🌈 起点增强 · Beta",
-      "summary": "Beta 1.3.0-beta2：修复多级设置页中文 ID 冲突导致「起点段评」「热评显示」等开关保存后自动关闭的 Bug，并补齐保存后立即清配置/快照缓存；完整保留 QQ阅读段评与段评弹窗升级。",
+      "summary": "Beta 1.3.0-beta3：修复首次打开段评弹窗失败（点重试才正常）、切换 QQ阅读段评仍进起点（已缓存章分流 + 中文章号解析 + 配置 JSON 兜底），统一弹窗文案为「起点段评」/「QQ段评」。",
       "icon": "",
       "channel": "beta",
-      "version": "1.3.0-beta2",
-      "updatedAt": "2026-12-27T21:07:34.535+08:00",
+      "version": "1.3.0-beta3",
+      "updatedAt": "2026-12-27T21:48:23.506+08:00",
       "tags": [
         "起点",
         "测试版",
-        "设置修复",
-        "QQ阅读段评",
+        "段评修复",
+        "QQ段评",
         "液态玻璃",
         "诊断面板",
         "MAX适配"
       ],
       "changelog": [
-        "修复严重 Bug：多级设置页原使用 key.replace(/[^A-Za-z0-9]/g, \"_\") 生成控件 ID，导致所有同字数中文设置项互相碰撞（例如段评来源/段评皮肤/起点段评/热评显示全部共用 id=\"____\"，保存时读取到下拉框的 checked=undefined 从而强制把起点段评和热评显示存为关闭）",
-        "新增 Unicode 十六进制唯一 ID 生成函数 qfMKeyId423，全面替换下拉框、开关、输入框及同步脚本全部 6 处位置，彻底消除评论显示、正文设置、界面提示等所有子页面的中文 ID 冲突",
-        "保存设置后立即失效 500ms 配置缓存（QF_CFG40_MAP）与章节装饰快照缓存（qfClearReviewSnapV129），确保刷新正文即时生效（多级设置页与详情/阅读页快捷设置均已覆盖）",
-        "同步 loginUi 标题版本号为 v1.3.0-beta2；全部 27 个懒加载模块字节级不变，Stable 1.2.9 严格未动"
+        "修复首次打开段评弹窗提示「评论加载失败」、点击重新加载即正常的 Bug：将彩色头像调色板 QF_AVA_PAL_V130 及初始化逻辑移到首次 load() 调用之前，并内置调色板兜底",
+        "修复切换 QQ阅读段评后仍显示起点的问题：在 showCmtV20 增加动态分流，已缓存章节点击气泡/章评也会立即打开 QQ段评（未收录时自动回退起点段评）",
+        "review_qq 新增中文数字章号解析（如「第一章」「第二百零三章」），并在 qfSetting 增加 source.getLoginInfo() JSON 兜底，确保保存的来源/皮肤/开关即时读取",
+        "统一弹窗来源文案：起点显示「起点段评」，QQ阅读显示「QQ段评」（同步标题栏、章评尾卡与诊断面板）；其余 24 个懒加载模块字节级不变，Stable 1.2.9 严格未动"
       ],
-      "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13002",
-      "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=13002",
-      "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13002",
+      "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13003",
+      "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=13003",
+      "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13003",
       "detailUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/rss/data/details/beta/qidian-next.json",
-      "versionCode": 13002,
-      "sha256": "50255c67d2c32e98214e490e0b1bc6a26032b5475a2c811b4672b32e73a94ad6",
+      "versionCode": 13003,
+      "sha256": "dbc1b943f58a101d6ef7d8875a58c7dfd509fc37ceba594020f5c35025f883b9",
       "sourcePath": "sources/novel/qidian-next/qidian-next-beta.json",
       "bookSourceUrl": "https://m.qidian.com/?qf_source=qidian_next_8d7"
     },
@@ -128,5 +128,5 @@
       "detailUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/rss/data/details/beta/wanxiang.json"
     }
   ],
-  "generatedAt": "2026-12-27T21:07:34.535+08:00"
+  "generatedAt": "2026-12-27T21:48:23.506+08:00"
 }
