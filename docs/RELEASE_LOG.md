@@ -1,3 +1,8 @@
+## 2026-12-27 · 阅读书源仓库 RSS UI Beta 17（0.5.0-beta17）— 防反转义丢失导入按钮 + 交互与主题全面升级
+- **根因修复**：`Legado_Max` 的 `Rss.kt` / `AnalyzeRule.kt:401` 会对 `ruleContent` 输出执行一次 `unescapeHtml4`，导致日志里的 `&lt;title&gt;` 被还原为真实 `<title>` 标签，吞掉后续全部导入按钮。
+- **双保险防护**：① 净化 `qidian-next-beta 1.2.9-beta6` 在 `manifest.json` / `subscription/*.json` / `rss/data/details/beta/qidian-next.json` 的更新日志（无 raw `<`/`>`）并在 `tools/sync_qidian_next_beta_detail.py` 增加自动净化（`qidian-next-beta.json` 本体与 Stable 1.2.8 严格未动）；② RSS `ruleContent` 的 `esc()` 升级为双重实体转义，反转义后依然安全。
+- **体验升级**：导入/更新与备用 CDN 按钮置顶到首屏卡片正下方；新增一键「复制直链」按钮；文章列表补全版本号/短日期/摘要；更新日志自动按要点分条列表排版；联动阅读 MAX 应用内日夜间主题；补齐详情页 `<title>`。
+
 ## 2026-12-27 · qidian-next 1.2.9-beta6 — 一体化快捷面板/正文设置与角色卡/标题修复（待真机确认）
 - 面向 SUM 版阅读 MAX（`Suml-1/Legado_Max`）热修：只更新 Beta 通道，Stable 1.2.8 严格未动。
 - 升级 `qfBookInfoOpenContentSettingsV1114` 为一体化「⚡ 本书快捷面板 & 正文设置」，解决已缓存书籍详情页不刷新也立即可用单书固定源、全局路由、评论开关、气泡样式与 10 源并发测活。

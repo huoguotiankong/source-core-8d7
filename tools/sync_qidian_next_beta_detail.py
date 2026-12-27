@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
 import json
+import re
 from pathlib import Path
 
+def sanitize_text(s):
+    text = str(s)
+    text = re.sub(r'</?([A-Za-z][A-Za-z0-9_-]*)(?:\s[^>]*)?/?>', r'[\1]', text)
+    return text.replace('<', '').replace('>', '')
+
 ROOT = Path(__file__).resolve().parents[1]
-sub = json.loads((ROOT / 'subscription/beta.json').read_text())
+sub = json.loads((ROOT / 'subscription/beta.json').read_text(encoding='utf-8'))
 item = next(x for x in sub.get('items', []) if x.get('id') == 'qidian-next-beta')
-changes = [str(x) for x in (item.get('changelog') or [])]
+changes = [sanitize_text(x) for x in (item.get('changelog') or [])]
 tags = item.get('tags') or []
 sections = []
 if changes:
@@ -15,8 +21,8 @@ sections.append({'title': '更新方式', 'text': '从本订阅页重新导入/�
 
 detail = {
     'kind': 'source',
-    'title': item.get('name') or '🌈 起点增强 · Beta',
-    'summary': item.get('summary') or '',
+    'title': sanitize_text(item.get('name') or '🌈 起点增强 · Beta'),
+    'summary': sanitize_text(item.get('summary') or ''),
     'badges': ['Beta', item.get('version') or ''] + ([tags[2]] if len(tags) > 2 else []),
     'sections': sections,
     'sourceUrl': item.get('sourceUrl') or '',
@@ -26,5 +32,5 @@ detail = {
 
 out = ROOT / 'rss/data/details/beta/qidian-next.json'
 out.parent.mkdir(parents=True, exist_ok=True)
-out.write_text(json.dumps(detail, ensure_ascii=False, indent=2) + '\n')
+out.write_text(json.dumps(detail, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 print(f'synced {item.get("version")} -> {out.relative_to(ROOT)}')
