@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "source-core-8d7",
-  "updatedAt": "2026-12-28T18:36:34.672+08:00",
+  "updatedAt": "2026-12-28T18:49:04.383+08:00",
   "channels": {
     "stable": {
       "catalog": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/subscription/stable.json",
@@ -219,32 +219,33 @@
       "artifactType": "bookSource",
       "id": "qidian-next-beta",
       "name": "🌈 起点增强 · Beta",
-      "summary": "Beta 1.3.0-beta8：新增可切换「QQ阅读主页」（发现页一键切起点/QQ、男频女频榜单与全量分类、搜索自动跟随、原生详情/目录/免费章直读）；段评来源默认「跟随主页」（哪个主页的书就默认用哪个源的段评）。",
+      "summary": "Beta 1.3.1-beta1：替换源优胜劣汰（12→8，移除得间/69书吧/速读谷/肥猫，保留5优选+3兜底）+ 统一正文质量与分页字数护栏（防爬拦截/自动去重/连章截断）+ 万相重复页指纹停机与18000字上限。",
       "icon": "",
       "channel": "beta",
-      "version": "1.3.0-beta8",
-      "updatedAt": "2026-12-28T18:23:24.264+08:00",
+      "version": "1.3.1-beta1",
+      "updatedAt": "2026-12-28T18:49:04.383+08:00",
       "tags": [
         "起点",
         "QQ阅读主页",
         "测试版",
-        "双主页切换",
-        "发现榜单",
+        "正文护栏",
+        "源精简8源",
         "MAX适配"
       ],
       "changelog": [
-        "发现页顶部新增「主页」下拉（起点主页 / QQ阅读主页），QQ 主页同步提供「频道」切换（男频 / 女频），覆盖四大榜单（会员榜 / 热门榜 / 新书榜 / 完结榜）及男频 15 大类 / 女频 11 大类与全部细分分类；登录页同步增加「切换主页」快捷按钮",
-        "搜索自动跟随当前主页：QQ 阅读主页直搜 commontgw 签名接口（支持分页），起点主页保持原 m.qidian.com 搜索",
-        "新增 QQ 原生详情页、目录（自动提取章节指纹兼容笔名校验）与免费章直读（book.qq.com/api/book/read）；VIP 章自动走 12 源替换链（含 1.3.0-beta7 已修复的万相源）",
-        "段评来源升级为「跟随主页」（默认，兼容旧值）：起点主页书籍默认起点段评，QQ 阅读主页书籍默认 QQ段评并走 qq-direct 免搜索直连，切换主页后已加书架书籍仍保持各自默认段评源",
-        "仅升级主规则、jsLib 与 review_qq（qq-direct 直连通道），其余 26 个懒加载模块字节级不变；Stable 1.2.9 严格未动"
+        "替换源优胜劣汰（12→8，懒加载模块 27→23）：移除失效/重复的得间（24）、69书吧（33）、速读谷（34）、肥猫（36），保留 5 优选（七猫/书旗/QQ浏览器/酷我/小说迷）+ 3 兜底（顶点/得奇/万相）",
+        "旧书变量与设置向后兼容：24/33/34 自动回退对应类别自动策略，36 与肥猫自动映射至顶点（猫眼）",
+        "新增统一正文质量护栏 QF_ContentGuardV131：每书近 6 章滚动中位数基线、防爬/占位内容拦截、异常偏短拦截（放行感言/请假/番外）、重复块自动去重、连章异常自动截断或拒绝（GUARD_REJECTED），并立即清理 L1/内存失败缓存",
+        "加固万相分页抓取 wxContentByUrlV527：新增重复页前缀指纹停机与 18000 字累计上限，防同章循环与超长拼接",
+        "测活、查本书可用源与登录/详情设置弹窗文案同步升级为 8 源（5 优选 + 3 兜底），移除冗余的 69 验证弹窗开关",
+        "其余 22 个懒加载模块字节级不变；Stable 1.3.0 严格未动"
       ],
-      "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13008",
-      "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=13008",
-      "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13008",
+      "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13101",
+      "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=13101",
+      "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13101",
       "detailUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/rss/data/details/beta/qidian-next.json",
-      "versionCode": 13008,
-      "sha256": "4a646d9560351b97651079a0cde97e9f324231f595dcf2cb38ee2aa69fba09ce",
+      "versionCode": 13101,
+      "sha256": "e1118890a56f211069182eab513517bb3fa170f8d63192909fdf8bbc0ed634fb",
       "sourcePath": "sources/novel/qidian-next/qidian-next-beta.json",
       "bookSourceUrl": "https://m.qidian.com/?qf_source=qidian_next_8d7"
     }
@@ -254,5 +255,5 @@
     "comic": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/subscription/comic.json",
     "rss": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/subscription/rss.json"
   },
-  "generatedAt": "2026-12-28T18:36:34.672+08:00"
+  "generatedAt": "2026-12-28T18:49:04.383+08:00"
 }
