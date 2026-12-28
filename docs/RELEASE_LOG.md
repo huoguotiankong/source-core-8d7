@@ -1,3 +1,9 @@
+## 2026-12-28 · 聚合阅读（qidian-next）1.3.1-beta6 — 修复段评气泡点击延迟变长
+- **移除全局限流瓶颈**：移除 `1.3.1-beta5` 新增的 `concurrentRate: "4/1000"`（后台预加载占满 4/s 队列导致前台点击段评气泡排队等待数秒），恢复与 Stable `1.3.0` 一致的秒开速度。
+- **QQ 签名与对齐提速**：`qfQqSignedHeadersV130` 启用跨 Rhino 上下文内存缓存（`qf_qq_hdr_v131`，TTL 3 分钟），消除重复 bcrypt 签名耗时；`qfQqBuildAlignMapV131` 锚点上限收紧为 3 个、总预算 3s，锚点/热评单次超时收紧至 2.5s / 2s。
+- **隔离保障**：其余 22 个懒加载模块字节级不变；Stable `1.3.0` 严格未动。
+- **SHA-256**：`053254ce2f0827c83e82e96939b1b65c1bba444244ee6eea9a9eb0fbc21ed792`（1101830 bytes）；`versionCode: 13106`。
+
 ## 2026-12-28 · 聚合阅读（qidian-next）1.3.1-beta5 — 高级搜索指令 + 双主页自定义按钮 + 气泡安全净化 + 限流保护
 - **高级搜索指令**：新增 `qfParseSearchCmdV131`，支持 `ID直达`（纯数字 / `qd:ID` / `qq:ID`）、`@条件筛选/排序`（`完本/连载/3更/7更/30更/免费/精品/30万~200万字` + `更新/收藏/字数/推荐/月票`）与 `@角色名`（如 `@萧炎`）；起点直连 `majax/search/list` JSON，QQ 支持 `cardtype=43` 角色卡提取及本地筛选/排序。
 - **双主页按钮与净化**：`callBackJs` 自定义按钮单击改为 `qfReadCustomBtnClickV131`（起点书进书友圈，QQ 书进本章章评/段评）；`QF_ContentCleaner` 与 `ruleContent.replaceRegex` 增加气泡安全尾注净化（清除残留 `(本章完)/🎭` 且保护紧随的段评气泡）。

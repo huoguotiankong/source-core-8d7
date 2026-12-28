@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "source-core-8d7",
-  "updatedAt": "2026-12-28T19:50:11.704+08:00",
+  "updatedAt": "2026-12-28T20:25:19.335+08:00",
   "channels": {
     "stable": {
       "catalog": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/subscription/stable.json",
@@ -219,32 +219,31 @@
       "artifactType": "bookSource",
       "id": "qidian-next-beta",
       "name": "🌈 聚合阅读 · Beta",
-      "summary": "Beta 1.3.1-beta5：新增高级搜索指令（@筛选/@排序/@角色名/ID直达）+ 阅读页自定义按钮双主页对称分流与气泡安全尾注净化 + 4/1000 并发限流保护。",
+      "summary": "Beta 1.3.1-beta6：紧急修复点击段评气泡等待过久（移除全局 concurrentRate: 4/1000 排队瓶颈 + QQ 签名头跨上下文缓存 3 分钟 + 收紧对齐与热评超时预算）。",
       "icon": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/assets/juhe-yuedu-icon.svg",
       "channel": "beta",
-      "version": "1.3.1-beta5",
-      "updatedAt": "2026-12-28T19:50:11.704+08:00",
+      "version": "1.3.1-beta6",
+      "updatedAt": "2026-12-28T20:25:19.335+08:00",
       "tags": [
         "聚合阅读",
         "双主页",
         "测试版",
-        "高级搜索",
-        "限流保护",
+        "性能优化",
+        "段评秒开",
         "MAX适配"
       ],
       "changelog": [
-        "新增高级搜索指令 qfParseSearchCmdV131：支持书籍 ID 直达（纯数字 / qd:ID / qq:ID）、@条件筛选与排序（完本/连载/3更/7更/30更/免费/精品/30万~200万字 + 更新/收藏/字数/推荐/月票）以及 @角色名搜书（如 @萧炎）",
-        "双主页搜索联动：起点筛选/角色检索直连实测可用的 majax/search/list JSON API；QQ 主页解析 cardtype=43 角色推荐书并支持本地过滤与字数排序",
-        "阅读页 callBackJs 自定义按钮单击实现双主页对称分流（起点书打开书友圈，QQ书打开本章章评/段评）；登录页使用说明同步补充高级搜索速查",
-        "正文净化加固：在 QF_ContentCleaner 与 ruleContent.replaceRegex 新增安全净化规则，去除残留（本章完）/🎭 且使用正向前瞻保护紧随其后的段评气泡图片",
-        "新增温和并发限流 concurrentRate: 4/1000，降低批量缓存触发限流/403 的风险；全部 23 个懒加载模块字节级不变；Stable 1.3.0 严格未动"
+        "修复段评气泡点击变慢根因：移除 1.3.1-beta5 引入的全局限流 concurrentRate: 4/1000（后台预加载占满令牌桶导致前台段评请求排队数秒），恢复起点/QQ 段评秒开体验",
+        "优化 QQ 段评签名性能：qfQqSignedHeadersV130 新增跨 Rhino 上下文内存缓存（qf_qq_hdr_v131，TTL 3 分钟），避免点击气泡重复执行纯 JS bcrypt 计算",
+        "收紧后台对齐与热评预览预算：qfQqBuildAlignMapV131 最多抽样 3 个锚点且总耗时上限 3s，锚点/热评单次超时收紧至 2.5s / 2s，避免争抢前台线程",
+        "其余 22 个懒加载模块与 Stable 1.3.0 严格未动"
       ],
-      "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13105",
-      "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=13105",
-      "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13105",
+      "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13106",
+      "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=13106",
+      "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13106",
       "detailUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/rss/data/details/beta/qidian-next.json",
-      "versionCode": 13105,
-      "sha256": "2c97c26c37480de0dc4150c92f13ae09dbd0e7ebe619362670137c11fa1f7f90",
+      "versionCode": 13106,
+      "sha256": "053254ce2f0827c83e82e96939b1b65c1bba444244ee6eea9a9eb0fbc21ed792",
       "sourcePath": "sources/novel/qidian-next/qidian-next-beta.json",
       "bookSourceUrl": "https://m.qidian.com/?qf_source=qidian_next_8d7"
     }
@@ -254,5 +253,5 @@
     "comic": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/subscription/comic.json",
     "rss": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/subscription/rss.json"
   },
-  "generatedAt": "2026-12-28T19:50:11.704+08:00"
+  "generatedAt": "2026-12-28T20:25:19.335+08:00"
 }
