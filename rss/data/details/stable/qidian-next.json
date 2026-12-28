@@ -1,25 +1,25 @@
 {
   "kind": "source",
   "title": "🌈 起点增强",
-  "summary": "正式版 1.2.9：由 1.2.9-beta11 原样晋升正式版作为稳定兜底基线；含 SUM 版阅读 MAX 深度适配、12 源多正文引擎（6优选+6兜底）、一键查可用源对比与笔名变更章节指纹校验。",
+  "summary": "正式版 1.3.0：由 1.3.0-beta8 原样晋升。新增可切换「QQ阅读主页」（发现榜单/全量分类 + 搜索同步 + 免费章直读/VIP 走 12 源替换），段评默认「跟随主页」；含 QQ段评楼中楼修复与章节防错配、液态玻璃弹窗、万相分页连章修复。",
   "badges": [
     "Stable",
-    "1.2.9",
-    "MAX适配",
-    "12源引擎",
-    "笔名指纹校验"
+    "1.3.0",
+    "QQ阅读主页",
+    "QQ段评",
+    "MAX适配"
   ],
-  "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next.json?v=12900",
-  "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next.json?v=12900",
-  "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next.json?v=12900",
+  "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next.json?v=13000",
+  "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next.json?v=13000",
+  "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next.json?v=13000",
   "sections": [
     {
       "title": "本版更新",
-      "text": "由 1.2.9-beta11 运行代码原样晋升 Stable 1.2.9 正式版，不新增任何业务修改，作为后续 Beta 升级的稳定兜底基线；SUM 版阅读 MAX 深度适配：默认 MAX原生段评气泡、全链路日夜间主题跟随、一体化快捷面板、12源并发测活与纯净链接复制；12 源多正文引擎（6优选+6兜底）：新增肥猫(36)/顶点(31)/小说迷(26)，修复七猫/书旗/万相搜索与检测，移除失效限免/STV/服务器评论；新增详情页「查可用源」与「笔名变更/作者合并章节指纹交叉校验引擎」，解决《全职法师》等改笔名书籍搜不到并严防同名异书误配"
+      "text": "由 1.3.0-beta8 真机确认后原样晋升 Stable 1.3.0 正式版（versionCode: 13000），全部运行代码与 27 个懒加载模块字节级一致；新增可切换「QQ阅读主页」：发现页顶部一键切换起点/QQ主页，支持 QQ 男频/女频四大榜单（会员/热门/新书/完结）及全量分类与细分；登录页同步提供切换主页按钮；搜索自动随主页切换；原生 QQ 详情页、目录（自动提取章节指纹）与免费章直读，VIP 章自动路由 12 源替换链；段评来源默认「跟随主页」（起点书用起点段评，QQ书用 QQ段评并走 qq-direct 免搜索直连）；QQ段评全面打磨：修复楼中楼正文为空并补齐头像/回复对象/时间/IP/复制原文/复制评论与收起展开；重构分层防错配算法解决上架感言/分卷重置/双章号前缀整章错位；诊断面板新增起点章/QQ章/匹配模式/正文源；稳定与体验修复：修复设置页中文 DOM ID 冲突导致开关无法保存、修复段评首开失败、新增可选液态玻璃弹窗皮肤与诊断面板、修复万相替换源误把「下一章」当「下一页」连拼多章 Bug"
     },
     {
       "title": "版本状态",
-      "text": "正式版 1.2.9（versionCode: 12900）。由 1.2.9-beta11 原运行代码直接晋升 Stable，作为稳定兜底版本。"
+      "text": "正式版 1.3.0（versionCode: 13000）。由 1.3.0-beta8 原运行代码直接晋升 Stable。"
     },
     {
       "title": "更新方式",

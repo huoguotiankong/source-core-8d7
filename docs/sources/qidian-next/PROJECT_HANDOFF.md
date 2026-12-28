@@ -1,3 +1,8 @@
+## 2026-12-28 · Stable 1.3.0 — 当前正式版基线
+- 由 `1.3.0-beta8`（`f68882f`）原样晋升（`versionCode: 13000`），零运行时改动；SHA-256：`e666d8eaee67baad3e0545f7bdb9155ee0cbeed8a4139b50bd2bd235e4e8ceb2`。
+- 汇总 Beta6..8：`beta6`（QQ段评章节防错配 + 诊断起点章/QQ章）、`beta7`（万相 `fallback_wx` 同章 `_N.html` 分页强校验）、`beta8`（可切换 QQ阅读主页 + 搜索同步 + 段评跟随主页 + `qq-direct`）。
+- Beta 通道 `1.3.0-beta8` 严格未动，后续新功能继续先走 Beta 验证。
+
 ## 2026-12-27 · 1.3.0-beta5 — QQ段评楼中楼修复与 UI 统一
 - 基线：`1.3.0-beta4`（`66e2faa`）；**Stable `1.2.9` 严格未动**。
 - 仅升级 `review_qq` 弹窗：修复 `originalContent` 楼中楼正文、补齐头像/回复对象/时间/IP/复制原文/复制评论/收起展开与 SVG 点赞；其余 26 个模块字节级不变。
