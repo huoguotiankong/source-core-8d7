@@ -1,3 +1,9 @@
+## 2026-12-28 · 聚合阅读（qidian-next）1.3.1-beta5 — 高级搜索指令 + 双主页自定义按钮 + 气泡安全净化 + 限流保护
+- **高级搜索指令**：新增 `qfParseSearchCmdV131`，支持 `ID直达`（纯数字 / `qd:ID` / `qq:ID`）、`@条件筛选/排序`（`完本/连载/3更/7更/30更/免费/精品/30万~200万字` + `更新/收藏/字数/推荐/月票`）与 `@角色名`（如 `@萧炎`）；起点直连 `majax/search/list` JSON，QQ 支持 `cardtype=43` 角色卡提取及本地筛选/排序。
+- **双主页按钮与净化**：`callBackJs` 自定义按钮单击改为 `qfReadCustomBtnClickV131`（起点书进书友圈，QQ 书进本章章评/段评）；`QF_ContentCleaner` 与 `ruleContent.replaceRegex` 增加气泡安全尾注净化（清除残留 `(本章完)/🎭` 且保护紧随的段评气泡）。
+- **并发限流保护**：新增 `concurrentRate: "4/1000"` 防批量缓存触发风控；全部 23 个懒加载模块字节级不变；Stable `1.3.0` 严格未动。
+- **SHA-256**：`2c97c26c37480de0dc4150c92f13ae09dbd0e7ebe619362670137c11fa1f7f90`（1101603 bytes）；`versionCode: 13105`。
+
 ## 2026-12-28 · 聚合阅读（qidian-next）1.3.1-beta4 — 死代码/注释瘦身 + 每日定时接口巡检 Action
 - **安全瘦身**：书源体积 `1220836` → `1087672` bytes（减少 **130.0 KB**）；词法级清理块注释与多余空行（jsLib 360 处、loginUrl 10 处、exploreUrl 0 处），Gzip 压缩 `provider_common`（节省 4364 bytes，解压字节 100% 一致），移除 13 项零引用废弃存根/设置项（`setting:69验证时弹窗, qfCommentPrefV315, QF_COMMENT_ROUTE470, qfCommentRouteL1PutV470, qfCommentRouteL1GetV470, qfServerCoreFnV82, qfSmCommentApiV315, qfServerDataV319, qfQtAuthorSayV332, qfServerSummaryV315, qfServerChapterPackV315, qfShowServerCommentV315, QF_LegacyCompatibility`）。
 - **定时巡检 Action**：新增 `tools/health_check_sources.mjs` 与 `.github/workflows/health-check-sources.yml`（每日 06:00 UTC+8 + 手动触发），巡检双主页 6 个核心接口（含动态签名 QQ 段评）、8 个替换源与离线完整性门禁；异常自动开/更新告警 Issue，恢复后自动关闭。
