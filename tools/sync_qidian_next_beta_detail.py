@@ -18,11 +18,11 @@ sections = []
 if changes:
     sections.append({'title': '本版更新', 'text': '；'.join(changes)})
 sections.append({'title': '版本状态', 'text': '当前为 Beta / 测试通道，需真机确认后才会晋升正式版。'})
-sections.append({'title': '更新方式', 'text': '从本订阅页重新导入/更新即可覆盖现有 🌈 起点增强 · Beta。'})
+sections.append({'title': '更新方式', 'text': f"从本订阅页重新导入/更新即可覆盖现有 {item.get('name') or '🌈 聚合阅读 · Beta'}。"})
 
 detail = {
     'kind': 'source',
-    'title': sanitize_text(item.get('name') or '🌈 起点增强 · Beta'),
+    'title': sanitize_text(item.get('name') or '🌈 聚合阅读 · Beta'),
     'summary': sanitize_text(item.get('summary') or ''),
     'badges': ['Beta', item.get('version') or ''] + ([tags[2]] if len(tags) > 2 else []),
     'sections': sections,

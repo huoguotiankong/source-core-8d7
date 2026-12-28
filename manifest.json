@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "source-core-8d7",
-  "updatedAt": "2026-12-28T19:32:42.215+08:00",
+  "updatedAt": "2026-12-28T19:38:28.463+08:00",
   "channels": {
     "stable": {
       "catalog": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/subscription/stable.json",
@@ -219,32 +219,32 @@
       "artifactType": "bookSource",
       "id": "qidian-next-beta",
       "name": "🌈 聚合阅读 · Beta",
-      "summary": "Beta 1.3.1-beta3：正式更名为「聚合阅读」并配套专属图标；新增 5 套内置 SVG 段评气泡皮肤（默认仍为 MAX原生）+ QQ 章节热评条预览 + QQ书详情「QQ章评」直达入口。",
+      "summary": "Beta 1.3.1-beta4：死代码/冗余注释瘦身（体积减少 130.0 KB，行为零改动）+ 每日定时接口巡检 GitHub Action（6 核心接口 + 8 替换源 + 自动告警 Issue）。",
       "icon": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/assets/juhe-yuedu-icon.svg",
       "channel": "beta",
-      "version": "1.3.1-beta3",
-      "updatedAt": "2026-12-28T19:32:42.215+08:00",
+      "version": "1.3.1-beta4",
+      "updatedAt": "2026-12-28T19:38:28.463+08:00",
       "tags": [
         "聚合阅读",
         "双主页",
         "测试版",
-        "气泡皮肤",
-        "QQ热评预览",
+        "瘦身优化",
+        "定时巡检",
         "MAX适配"
       ],
       "changelog": [
-        "品牌升级为「聚合阅读 · Beta」（保持原 bookSourceUrl 与 id 不变，无缝覆盖升级），新增专属双源聚合矢量图标 assets/juhe-yuedu-icon.svg，并在订阅源卡片与快捷面板展示",
-        "段评气泡新增 4 套轻量 SVG 皮肤（胶囊气泡 / 墨韵圆章 / 软萌猫耳 / 极简线框），连同原兼容SVG 共 5 套（默认仍为 MAX原生零开销），起点与 QQ 段评共用并适配亮暗与热评",
-        "新增 QQ 章节热评条预览 qqHotCardSvgV131（受「热评显示」开关控制，6 小时缓存与非阻塞降级），并在 QQ阅读书籍详情页补齐「QQ章评」快捷直达入口",
-        "订阅源仓库升级至 UI Beta 21，书源卡片支持展示各源专属 icon 图标",
-        "仅更新 review_common、review_qq、jsLib、ruleBookInfo、loginUi/loginUrl 与订阅源 UI；其余 21 个懒加载模块字节级不变；Stable 1.3.0 严格未动"
+        "安全瘦身约 130.0 KB：词法级清理 jsLib/loginUrl/exploreUrl 历史块注释与多余空行，Gzip 压缩 provider_common 模块（解压字节 100% 一致）",
+        "移除 13 项经静态验证零引用的历史废弃存根与冗余设置项（含 69验证时弹窗 / qfServer*V315 存根 / QF_LegacyCompatibility 等），全部 23 个模块运行时行为零变化",
+        "新增 tools/health_check_sources.mjs 与每日定时 GitHub Action（health-check-sources.yml，北京时间 06:00 + 手动触发），自动巡检双主页 6 个核心接口（含动态签名 QQ 段评）、8 个替换源连通性与离线完整性门禁",
+        "巡检异常（核心失败或替换源失败满 2 个）自动创建/更新告警 Issue，恢复后自动关闭并保留 14 天报告 Artifact",
+        "同步更新 tools/sync_qidian_next_beta_detail.py 的「聚合阅读」品牌回退文案；Stable 1.3.0 严格未动"
       ],
-      "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13103",
-      "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=13103",
-      "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13103",
+      "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13104",
+      "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=13104",
+      "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13104",
       "detailUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/rss/data/details/beta/qidian-next.json",
-      "versionCode": 13103,
-      "sha256": "d7e04c3f556f380959fc68b2cce2ddc8c716ba8bc6825772d1bacd9693416985",
+      "versionCode": 13104,
+      "sha256": "8472fa517d1d02a03f0e00c34c18bf209eaeb63ebf1df712641e2848350fcb7a",
       "sourcePath": "sources/novel/qidian-next/qidian-next-beta.json",
       "bookSourceUrl": "https://m.qidian.com/?qf_source=qidian_next_8d7"
     }
@@ -254,5 +254,5 @@
     "comic": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/subscription/comic.json",
     "rss": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/subscription/rss.json"
   },
-  "generatedAt": "2026-12-28T19:32:42.215+08:00"
+  "generatedAt": "2026-12-28T19:38:28.463+08:00"
 }

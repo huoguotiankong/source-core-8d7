@@ -1,0 +1,72 @@
+name: health-check-sources
+on:
+  schedule:
+    # Daily 06:00 UTC+8 (22:00 UTC)
+    - cron: '0 22 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  health-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Run 聚合阅读 API & integrity health check
+        run: node tools/health_check_sources.mjs --out health-report.json
+
+      - name: Upload health report artifact
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: health-report
+          path: health-report.json
+          retention-days: 14
+
+      - name: Open/update or auto-close alert issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('node:fs');
+            const title = '[巡检告警] 聚合阅读接口异常';
+            const report = JSON.parse(fs.readFileSync('health-report.json', 'utf8'));
+            const { owner, repo } = context.repo;
+            const issues = await github.rest.issues.listForRepo({
+              owner,
+              repo,
+              state: 'open',
+              per_page: 50
+            });
+            const existing = issues.data.find(i => i.title === title && !i.pull_request);
+            const runUrl = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
+            const body = `${report.markdown}\n> 运行链接：${runUrl}\n`;
+
+            if (report.alert) {
+              if (existing) {
+                await github.rest.issues.createComment({ owner, repo, issue_number: existing.number, body });
+                core.info(`Updated existing alert issue #${existing.number}`);
+              } else {
+                const created = await github.rest.issues.create({ owner, repo, title, body });
+                core.info(`Created alert issue #${created.data.number}`);
+              }
+            } else if (existing) {
+              await github.rest.issues.createComment({
+                owner,
+                repo,
+                issue_number: existing.number,
+                body: `✅ 接口巡检已恢复健康。\n\n${body}`
+              });
+              await github.rest.issues.update({ owner, repo, issue_number: existing.number, state: 'closed' });
+              core.info(`Closed recovered alert issue #${existing.number}`);
+            } else {
+              core.info('All healthy; no open alert issue.');
+            }

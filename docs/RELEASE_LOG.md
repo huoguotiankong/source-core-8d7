@@ -1,3 +1,9 @@
+## 2026-12-28 · 聚合阅读（qidian-next）1.3.1-beta4 — 死代码/注释瘦身 + 每日定时接口巡检 Action
+- **安全瘦身**：书源体积 `1220836` → `1087672` bytes（减少 **130.0 KB**）；词法级清理块注释与多余空行（jsLib 360 处、loginUrl 10 处、exploreUrl 0 处），Gzip 压缩 `provider_common`（节省 4364 bytes，解压字节 100% 一致），移除 13 项零引用废弃存根/设置项（`setting:69验证时弹窗, qfCommentPrefV315, QF_COMMENT_ROUTE470, qfCommentRouteL1PutV470, qfCommentRouteL1GetV470, qfServerCoreFnV82, qfSmCommentApiV315, qfServerDataV319, qfQtAuthorSayV332, qfServerSummaryV315, qfServerChapterPackV315, qfShowServerCommentV315, QF_LegacyCompatibility`）。
+- **定时巡检 Action**：新增 `tools/health_check_sources.mjs` 与 `.github/workflows/health-check-sources.yml`（每日 06:00 UTC+8 + 手动触发），巡检双主页 6 个核心接口（含动态签名 QQ 段评）、8 个替换源与离线完整性门禁；异常自动开/更新告警 Issue，恢复后自动关闭。
+- **CI 同步**：`tools/sync_qidian_next_beta_detail.py` 默认标题/更新文案同步为「聚合阅读」；其余 22 个懒加载模块字节级不变；Stable `1.3.0` 严格未动。
+- **SHA-256**：`8472fa517d1d02a03f0e00c34c18bf209eaeb63ebf1df712641e2848350fcb7a`（1087672 bytes）；`versionCode: 13104`。
+
 ## 2026-12-28 · 聚合阅读（qidian-next）1.3.1-beta3 — 品牌升级 + 专属图标 + 5 套气泡皮肤 + QQ热评预览
 - **品牌与图标**：正式更名为 `🌈 聚合阅读 · Beta`（保留原 `bookSourceUrl` / `id` 无缝覆盖更新），新增专属双源聚合矢量图标 `assets/juhe-yuedu-icon.svg`；订阅源仓库升级 `UI Beta 21`，卡片支持渲染各源 `icon` 图标，快捷面板标题同步嵌入迷你图标。
 - **气泡皮肤**：`review_common` 与 `review_qq` 共同支持 5 套内置轻量 SVG 皮肤（`兼容SVG` / `胶囊气泡` / `墨韵圆章` / `软萌猫耳` / `极简线框`，均适配亮暗与热评），默认仍为 `MAX原生` 零开销。
