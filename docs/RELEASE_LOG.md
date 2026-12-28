@@ -1,3 +1,9 @@
+## 2026-12-28 · 聚合阅读（qidian-next）1.3.1-beta7 — 修复段评气泡偏小（对齐阅读MAX标准 TEXT 宽度）
+- **根因修复**：`Suml-1/Legado_Max` 的 `TextChapterLayout.kt` 对 `style` 区分大小写（`"TEXT"` 分配 `1.5556x reviewCharWidth`，小写 `"text"` 仅分配 `1.0x`）。已将 `review_common`（`qdBubbleDataV20`）与 `review_qq`（`qqQqBubbleDataV130`）全部 4 处气泡（起点/QQ 的 `MAX原生` 与 SVG 皮肤分支）统一改为 `"style":"TEXT"`，升级后请将阅读MAX全局气泡缩放恢复默认 `1.0x`。
+- **SVG 皮肤比例微调**：按各自 `viewBox` 比例调整 5 套内置 SVG 皮肤尺寸（胶囊气泡 `180×110`、墨韵圆章 `168×148`、软萌猫耳 `180×150`、极简线框 `180×120`、兼容SVG `180×142`）。
+- **文案与隔离**：更新设置与帮助提示文案（并清理帮助文本重复措辞）；其余 21 个懒加载模块字节级不变；Stable `1.3.0` 严格未动。
+- **SHA-256**：`dcda1b83ab62af9245fa231cbb77f94495668d9db5dfdbc2fb180c23f2e95801`（1101964 bytes）；`versionCode: 13107`。
+
 ## 2026-12-28 · 聚合阅读（qidian-next）1.3.1-beta6 — 修复段评气泡点击延迟变长
 - **移除全局限流瓶颈**：移除 `1.3.1-beta5` 新增的 `concurrentRate: "4/1000"`（后台预加载占满 4/s 队列导致前台点击段评气泡排队等待数秒），恢复与 Stable `1.3.0` 一致的秒开速度。
 - **QQ 签名与对齐提速**：`qfQqSignedHeadersV130` 启用跨 Rhino 上下文内存缓存（`qf_qq_hdr_v131`，TTL 3 分钟），消除重复 bcrypt 签名耗时；`qfQqBuildAlignMapV131` 锚点上限收紧为 3 个、总预算 3s，锚点/热评单次超时收紧至 2.5s / 2s。
