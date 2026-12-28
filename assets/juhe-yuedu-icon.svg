@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="48" y1="32" x2="464" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="52%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="pageL" x1="96" y1="190" x2="256" y2="395" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FFEFE8"/>
+    </linearGradient>
+    <linearGradient id="pageR" x1="416" y1="190" x2="256" y2="395" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E6F6FF"/>
+    </linearGradient>
+    <linearGradient id="spineL" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FF9A6C"/>
+      <stop offset="100%" stop-color="#FF6B4A"/>
+    </linearGradient>
+    <linearGradient id="spineR" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5CE1FF"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+    <linearGradient id="starG" x1="226" y1="114" x2="286" y2="196" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="100%" stop-color="#FDE047"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#1E1B4B" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <!-- Main squircle background -->
+  <rect x="20" y="20" width="472" height="472" rx="124" fill="url(#bg)"/>
+  <!-- Soft top-left specular highlight -->
+  <path d="M144 20 H368 C436 20 492 76 492 144 V200 C370 156 170 218 20 280 V144 C20 76 76 20 144 20 Z" fill="url(#sheen)"/>
+
+  <!-- Converging 3-arc aggregation signal prism above the book -->
+  <g fill="none" stroke-linecap="round" opacity="0.92">
+    <path d="M174 172 A90 90 0 0 1 338 172" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="10"/>
+    <path d="M200 176 A62 62 0 0 1 312 176" stroke="#FFFFFF" stroke-opacity="0.58" stroke-width="10"/>
+    <path d="M226 180 A34 34 0 0 1 286 180" stroke="#FDE68A" stroke-opacity="0.95" stroke-width="9"/>
+  </g>
+
+  <!-- Central 4-point luminous aggregation star -->
+  <path d="M256 96 C260 128 270 138 302 142 C270 146 260 156 256 188 C252 156 242 146 210 142 C242 138 252 128 256 96 Z" fill="url(#starG)"/>
+
+  <!-- Luminous open book with dual-accent spine (Qidian coral-amber + QQ sky-cyan) -->
+  <g filter="url(#softShadow)">
+    <!-- Left page -->
+    <path d="M98 204 C156 186 210 202 256 244 V400 C206 364 156 352 98 370 C92 372 88 367 88 361 V216 C88 210 92 206 98 204 Z" fill="url(#pageL)"/>
+    <!-- Right page -->
+    <path d="M414 204 C356 186 302 202 256 244 V400 C306 364 356 352 414 370 C420 372 424 367 424 361 V216 C424 210 420 206 414 204 Z" fill="url(#pageR)"/>
+    <!-- Subtle page lines representing text aggregation -->
+    <g fill="none" stroke-linecap="round" stroke-width="10">
+      <path d="M126 246 C158 242 188 250 218 268" stroke="#FDBA9B"/>
+      <path d="M126 286 C158 282 188 290 218 308" stroke="#FCD5C5"/>
+      <path d="M126 326 C154 323 178 329 202 342" stroke="#FDE2D6"/>
+      <path d="M386 246 C354 242 324 250 294 268" stroke="#7DD3FC"/>
+      <path d="M386 286 C354 282 324 290 294 308" stroke="#BAE6FD"/>
+      <path d="M386 326 C358 323 334 329 310 342" stroke="#D8F1FE"/>
+    </g>
+    <!-- Dual-accent central spine -->
+    <rect x="247" y="238" width="9" height="168" rx="4.5" fill="url(#spineL)"/>
+    <rect x="256" y="238" width="9" height="168" rx="4.5" fill="url(#spineR)"/>
+    <!-- Bottom binding curve -->
+    <path d="M108 386 C158 370 206 382 256 414 C306 382 354 370 404 386" fill="none" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="10" stroke-linecap="round"/>
+  </g>
+
+  <!-- Segment-comment rounded speech-bubble badge at top-right -->
+  <g transform="translate(346, 92)" filter="url(#softShadow)">
+    <rect x="0" y="0" width="96" height="68" rx="34" fill="#FFFFFF"/>
+    <path d="M22 60 L12 80 L40 65 Z" fill="#FFFFFF"/>
+    <circle cx="29" cy="34" r="6.5" fill="#FF7A59"/>
+    <circle cx="48" cy="34" r="6.5" fill="#4F46E5"/>
+    <circle cx="67" cy="34" r="6.5" fill="#0EA5E9"/>
+  </g>
+</svg>
