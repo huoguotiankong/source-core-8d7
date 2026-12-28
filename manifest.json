@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "source-core-8d7",
-  "updatedAt": "2026-12-27T22:53:17.252+08:00",
+  "updatedAt": "2026-12-28T18:23:24.264+08:00",
   "channels": {
     "stable": {
       "catalog": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/subscription/stable.json",
@@ -222,32 +222,32 @@
       "artifactType": "bookSource",
       "id": "qidian-next-beta",
       "name": "🌈 起点增强 · Beta",
-      "summary": "Beta 1.3.0-beta7：紧急修复万相替换源误把「下一章」当「下一页」连拼多章（3 千字变 1.2 万字）的 Bug，新增同章 _N.html 分页强校验；其余 26 个懒加载模块字节级不变。",
+      "summary": "Beta 1.3.0-beta8：新增可切换「QQ阅读主页」（发现页一键切起点/QQ、男频女频榜单与全量分类、搜索自动跟随、原生详情/目录/免费章直读）；段评来源默认「跟随主页」（哪个主页的书就默认用哪个源的段评）。",
       "icon": "",
       "channel": "beta",
-      "version": "1.3.0-beta7",
-      "updatedAt": "2026-12-27T22:53:17.252+08:00",
+      "version": "1.3.0-beta8",
+      "updatedAt": "2026-12-28T18:23:24.264+08:00",
       "tags": [
         "起点",
+        "QQ阅读主页",
         "测试版",
-        "万相修复",
-        "分页校验",
-        "QQ段评",
+        "双主页切换",
+        "发现榜单",
         "MAX适配"
       ],
       "changelog": [
-        "修复万相替换源（fallback_wx）误把章节末尾「下一章」按钮当成「下一页」连拼 8 页（约 4 章 / 1.2 万字）的严重 Bug",
-        "新增 wxChapterStemV527 与 wxIsSameChapterNextV527 强校验：仅跟随文本为「下一页」（不含「下一章」）且 URL 属同章 _N.html 的分页链接，翻页循环增加硬终止保护",
-        "同步完善正文首尾「上一页 / 下一页 / 上一章 / 下一章」残留导航文本清理",
-        "已排查其余 5 个兜底源（69书吧 / 得奇 / 速读谷 / 顶点 / 肥猫），均无同类连章 Bug",
-        "仅更新 fallback_wx 模块，其余 26 个懒加载模块（含 1.3.0-beta6 QQ段评章节对齐修复）字节级不变；Stable 1.2.9 严格未动"
+        "发现页顶部新增「主页」下拉（起点主页 / QQ阅读主页），QQ 主页同步提供「频道」切换（男频 / 女频），覆盖四大榜单（会员榜 / 热门榜 / 新书榜 / 完结榜）及男频 15 大类 / 女频 11 大类与全部细分分类；登录页同步增加「切换主页」快捷按钮",
+        "搜索自动跟随当前主页：QQ 阅读主页直搜 commontgw 签名接口（支持分页），起点主页保持原 m.qidian.com 搜索",
+        "新增 QQ 原生详情页、目录（自动提取章节指纹兼容笔名校验）与免费章直读（book.qq.com/api/book/read）；VIP 章自动走 12 源替换链（含 1.3.0-beta7 已修复的万相源）",
+        "段评来源升级为「跟随主页」（默认，兼容旧值）：起点主页书籍默认起点段评，QQ 阅读主页书籍默认 QQ段评并走 qq-direct 免搜索直连，切换主页后已加书架书籍仍保持各自默认段评源",
+        "仅升级主规则、jsLib 与 review_qq（qq-direct 直连通道），其余 26 个懒加载模块字节级不变；Stable 1.2.9 严格未动"
       ],
-      "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13007",
-      "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=13007",
-      "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13007",
+      "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13008",
+      "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=13008",
+      "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13008",
       "detailUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/rss/data/details/beta/qidian-next.json",
-      "versionCode": 13007,
-      "sha256": "b47a6c550929b52294609442d4db9f5bece513388ed5d527bd70c6ea70133c24",
+      "versionCode": 13008,
+      "sha256": "4a646d9560351b97651079a0cde97e9f324231f595dcf2cb38ee2aa69fba09ce",
       "sourcePath": "sources/novel/qidian-next/qidian-next-beta.json",
       "bookSourceUrl": "https://m.qidian.com/?qf_source=qidian_next_8d7"
     }
@@ -257,5 +257,5 @@
     "comic": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/subscription/comic.json",
     "rss": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/subscription/rss.json"
   },
-  "generatedAt": "2026-12-27T22:53:17.252+08:00"
+  "generatedAt": "2026-12-28T18:23:24.264+08:00"
 }
