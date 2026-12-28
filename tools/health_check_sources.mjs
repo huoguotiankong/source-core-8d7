@@ -2,9 +2,9 @@
 'use strict';
 /**
  * Daily health check for 聚合阅读 (qidian-next Beta):
- * - Offline integrity gate (parse, vm.Script compile, Registry=9, SHA-256 sync)
+ * - Offline integrity gate (parse, vm.Script compile, Registry=10, SHA-256 sync)
  * - 6 Core dual-home API probes (including dynamically signed QQ paragraph comment count)
- * - 9 Active replacement provider reachability probes (5 优选 + 4 兜底)
+ * - 9 Active automatic replacement provider reachability probes (5 优选 + 4 兜底; 69书吧为手动终极兜底不自动探测)
  *
  * Pure Node.js 20+ built-ins, zero external dependencies.
  */
@@ -111,7 +111,7 @@ function runStaticGate() {
 
     const pack = getPack(beta.jsLib);
     modCount = Object.keys(pack).length;
-    if (modCount !== 24) issues.push(`module count=${modCount} (expected 24)`);
+    if (modCount !== 25) issues.push(`module count=${modCount} (expected 25)`);
 
     const sb = {
       console, Date, Math, JSON, Object, Array, String, Number, Boolean, RegExp, Error,
@@ -126,7 +126,7 @@ function runStaticGate() {
     vm.runInContext(beta.jsLib, sb);
     const rv = sb.QF_ProviderRegistry.validate();
     registryCount = rv.count;
-    if (!rv.ok || rv.count !== 9) issues.push(`registry invalid: ${JSON.stringify(rv)}`);
+    if (!rv.ok || rv.count !== 10) issues.push(`registry invalid: ${JSON.stringify(rv)}`);
 
     // Extract dynamic QQ signed headers from review_qq module
     if (pack.review_qq) {
@@ -297,7 +297,7 @@ function buildMarkdown(report) {
     lines.push(`| ${c.name} | ${c.ok ? '✅' : '❌'} | ${c.status} | ${c.ms}ms | ${c.detail} |`);
   }
   lines.push('');
-  lines.push('#### 9 个替换源连通性');
+  lines.push('#### 9 个自动替换源连通性（另含 1 个手动终极兜底：69书吧）');
   lines.push('| 类别 | 代码 | 源 | 状态 | HTTP | 耗时 | 详情 |');
   lines.push('| :--- | :--- | :--- | :--- | :--- | :--- | :--- |');
   for (const p of report.providers) {
