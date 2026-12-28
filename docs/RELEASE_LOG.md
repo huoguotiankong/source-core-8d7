@@ -1,3 +1,9 @@
+## 2026-12-28 · 聚合阅读（qidian-next）1.3.1-beta8 — 新增飘天文学兜底源（code 37）
+- **新增兜底源**：新增 `fallback_pt`（飘天文学 `https://www.piaotia.com/`，代码 `37`），兜底源增至 4 源，全源升至 **9 源**（5 优选 + 4 兜底），懒加载模块 `23 → 24`。主打补强老牌长篇大书干净单页正文。
+- **协议与解析**：完整适配 GBK 搜索与转码，兼容多结果列表（`table.grid`）与单书直跳 302 双响应形态，支持作者检索兜底及笔名变更指纹校验；精准提取飘天无 `body`/`content` 容器章节正文，剔除顶部广告表及导航噪声。
+- **全链路集成**：同步更新快捷面板、9源并发测活、一键查可用源及 `tools/health_check_sources.mjs` 每日定时巡检；其余 23 个懒加载模块字节级不变，Stable `1.3.0` 严格未动。
+- **SHA-256**：`b87a441e9bde89a600475992468af4f5d4a19c05782db460d9624869aa0b6e16`（1110669 bytes）；`versionCode: 13108`。
+
 ## 2026-12-28 · 聚合阅读（qidian-next）1.3.1-beta7 — 修复段评气泡偏小（对齐阅读MAX标准 TEXT 宽度）
 - **根因修复**：`Suml-1/Legado_Max` 的 `TextChapterLayout.kt` 对 `style` 区分大小写（`"TEXT"` 分配 `1.5556x reviewCharWidth`，小写 `"text"` 仅分配 `1.0x`）。已将 `review_common`（`qdBubbleDataV20`）与 `review_qq`（`qqQqBubbleDataV130`）全部 4 处气泡（起点/QQ 的 `MAX原生` 与 SVG 皮肤分支）统一改为 `"style":"TEXT"`，升级后请将阅读MAX全局气泡缩放恢复默认 `1.0x`。
 - **SVG 皮肤比例微调**：按各自 `viewBox` 比例调整 5 套内置 SVG 皮肤尺寸（胶囊气泡 `180×110`、墨韵圆章 `168×148`、软萌猫耳 `180×150`、极简线框 `180×120`、兼容SVG `180×142`）。
