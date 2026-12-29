@@ -3,7 +3,7 @@
 /**
  * Daily health check for 聚合阅读 (qidian-next Beta):
  * - Offline integrity gate (parse, vm.Script compile, Registry=10, SHA-256 sync)
- * - 6 Core dual-home API probes (including dynamically signed QQ paragraph comment count)
+ * - 8 Core tri-home API probes (Qidian / QQ Reading / Qimao including dynamically signed endpoints)
  * - 9 Active automatic replacement provider reachability probes (5 优选 + 4 兜底; 69书吧为手动终极兜底不自动探测)
  *
  * Pure Node.js 20+ built-ins, zero external dependencies.
@@ -30,7 +30,7 @@ const MANIFEST_PATH = path.join(ROOT, 'manifest.json');
 const SUB_BETA_PATH = path.join(ROOT, 'subscription/beta.json');
 const UA_MOBILE = 'Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36';
 
-function requestUrl(urlStr, headers = {}, timeoutMs = 10000) {
+function requestUrl(urlStr, headers = {}, timeoutMs = 10000, method = 'GET', bodyStr = '') {
   return new Promise((resolve, reject) => {
     let parsed;
     try { parsed = new URL(urlStr); } catch (e) { return reject(e); }
@@ -40,8 +40,8 @@ function requestUrl(urlStr, headers = {}, timeoutMs = 10000) {
       hostname: parsed.hostname,
       port: parsed.port || (parsed.protocol === 'http:' ? 80 : 443),
       path: parsed.pathname + parsed.search,
-      method: 'GET',
-      headers: Object.assign({ 'User-Agent': UA_MOBILE }, headers),
+      method: method || 'GET',
+      headers: Object.assign({ 'User-Agent': UA_MOBILE }, headers, bodyStr ? { 'Content-Length': Buffer.byteLength(bodyStr) } : {}),
       timeout: timeoutMs
     }, res => {
       const chunks = [];
@@ -62,16 +62,17 @@ function requestUrl(urlStr, headers = {}, timeoutMs = 10000) {
     });
     req.on('timeout', () => req.destroy(new Error(`timeout(${timeoutMs}ms)`)));
     req.on('error', reject);
+    if (bodyStr) req.write(bodyStr);
     req.end();
   });
 }
 
-async function fetchWithRetry(url, headers = {}, timeoutMs = 10000) {
+async function fetchWithRetry(url, headers = {}, timeoutMs = 10000, method = 'GET', bodyStr = '') {
   const t0 = Date.now();
   let lastErr = null;
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      const res = await requestUrl(url, headers, timeoutMs);
+      const res = await requestUrl(url, headers, timeoutMs, method, bodyStr);
       return { ...res, ms: Date.now() - t0 };
     } catch (e) {
       lastErr = e;
@@ -111,7 +112,7 @@ function runStaticGate() {
 
     const pack = getPack(beta.jsLib);
     modCount = Object.keys(pack).length;
-    if (modCount !== 25) issues.push(`module count=${modCount} (expected 25)`);
+    if (modCount !== 27) issues.push(`module count=${modCount} (expected 27)`);
 
     const sb = {
       console, Date, Math, JSON, Object, Array, String, Number, Boolean, RegExp, Error,
@@ -243,6 +244,69 @@ async function runCoreChecks(qqHeaders) {
   return results;
 }
 
+
+const QM_HC_SECRET = 'd3dGiJc651gSQ8w1';
+const QM_HC_APP_VER = '80400';
+const QM_HC_CHANNEL = 'qm-guanfang_lf';
+const QM_HC_APP_ID = 'com.kmxs.reader';
+const QM_HC_B64 = '+/0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+const QM_HC_PMAP = 'PXMUlErYWbdJ9saI0oy_HGitgNA8Fk3hfRqC4pmBOuc6Kx5T-2zSZ1VvjQ7DwnLe';
+const QM_HC_CMAP = '5NhEilDnz01JC67qSmT89-FkGKor4stuHvBwxOILcdMeAfgPQRbyU2p3VjWX_YZa';
+function qmHcMd5(s) { return crypto.createHash('md5').update(String(s)).digest('hex'); }
+function qmHcSign(s) { return qmHcMd5(String(s) + QM_HC_SECRET); }
+function qmHcUrlSign(o) { return qmHcSign(Object.keys(o).sort().map(k => k + '=' + o[k]).join('')); }
+function qmHcMap(s, f, t) { let r = ''; for (const ch of String(s)) { const i = f.indexOf(ch); r += i >= 0 ? t[i] : ch; } return r; }
+function qmHcDecode(v) { let b = qmHcMap(v, QM_HC_CMAP, QM_HC_B64); while (b.length % 4) b += '='; return Buffer.from(b, 'base64').toString('utf8'); }
+function qmHcParse(txt) { const j = JSON.parse(String(txt || '').replace(/^\uFEFF/, '').trim()); return j && j.v ? JSON.parse(qmHcDecode(j.v)) : j; }
+function qmHcHeaders(token, uid) {
+  const dev = { gender: '0', static_score: '0.4', uuid: crypto.randomUUID(), 'device-id': '20261229000000' + crypto.randomBytes(24).toString('hex'), mac: '02:11:22:33:44:55', sourceuid: crypto.randomBytes(8).toString('hex'), 'sys-ver': '12', 'phone-level': 'M', app_ver: QM_HC_APP_VER, imei: '', model: '23117RK66C', 'wlb-imei': '', 'wlb-uid': 'hc1', 'client-id': 'hc1', brand: 'Redmi', make: 'Redmi', net_env: '1' };
+  const qp = qmHcMap(Buffer.from(JSON.stringify(dev)).toString('base64').replace(/[=\r\n]/g, ''), QM_HC_B64, QM_HC_PMAP);
+  const vals = { AUTHORIZATION: token || '', 'app-version': QM_HC_APP_VER, 'application-id': QM_HC_APP_ID, channel: QM_HC_CHANNEL, 'is-white': '0', 'net-env': '1', platform: 'android', 'qm-params': qp, reg: '' };
+  const order = ['AUTHORIZATION','app-version','application-id','channel','is-white','net-env','platform','qm-params','reg'];
+  const now = Math.floor(Date.now() / 1000);
+  return { authorization: token || '', 'app-version': QM_HC_APP_VER, 'application-id': QM_HC_APP_ID, channel: QM_HC_CHANNEL, 'is-white': '0', 'net-env': '1', platform: 'android', 'qm-params': qp, reg: '', sign: qmHcSign(order.map(k => k + '=' + vals[k]).join('')), 'qm-uaf': '20261229-' + (uid || ''), 'qm-it': String(now), 'qm-ii': String(now % 1e10), 'no-permiss': '3', 'user-agent': 'webviewversion/0', 'qm-request-id': qmHcSign(String(Date.now())) };
+}
+async function runQimaoCoreChecks() {
+  const out = [];
+  const t0 = Date.now();
+  let token = '', uid = '';
+  try {
+    const f = { cancell_check: '1', gender: '0' };
+    f.sign = qmHcUrlSign(f);
+    const body = Object.keys(f).sort().map(k => encodeURIComponent(k) + '=' + encodeURIComponent(f[k])).join('&');
+    const hdr = Object.assign(qmHcHeaders('', ''), { 'content-type': 'application/x-www-form-urlencoded' });
+    const lr = await fetchWithRetry('https://xiaoshuo.wtzw.com/api/v1/login/tourist', hdr, 10000, 'POST', body);
+    const lj = qmHcParse(lr.body);
+    token = (lj.data && lj.data.token) || '';
+    uid = String((lj.data && lj.data.id) || '');
+    if (!token) {
+      out.push({ name: '七猫游客登录+推荐榜', status: lr.status, ok: false, ms: Date.now() - t0, detail: 'tourist login failed' });
+      out.push({ name: '七猫书籍书评', status: 0, ok: false, ms: 0, detail: 'skipped (no token)' });
+      return out;
+    }
+    const rp = { rank_type: 'rec_list', category_id: '0', tab_type: '1', category_type: '0', read_preference: '4', from: '6', new_user: '1', refresh_state: '4', book_privacy: '1' };
+    const rq = Object.keys(rp).sort().map(k => encodeURIComponent(k) + '=' + encodeURIComponent(rp[k])).concat('sign=' + qmHcUrlSign(rp)).join('&');
+    const rr = await fetchWithRetry('https://api-bc.wtzw.com/api/v1/leader-board?' + rq, qmHcHeaders(token, uid), 10000);
+    const rj = qmHcParse(rr.body);
+    const bn = (rj.data && Array.isArray(rj.data.books) && rj.data.books.length) || 0;
+    out.push({ name: '七猫游客登录+推荐榜', status: rr.status, ok: bn > 0, ms: Date.now() - t0, detail: 'books=' + bn });
+  } catch (e) {
+    out.push({ name: '七猫游客登录+推荐榜', status: 0, ok: false, ms: Date.now() - t0, detail: String(e && e.message || e) });
+  }
+  const t1 = Date.now();
+  try {
+    const bp = { circle_id: '195631', need_common: '0', tag_id: '1', book_id: '195631', sort: '0' };
+    const bq = Object.keys(bp).sort().map(k => encodeURIComponent(k) + '=' + encodeURIComponent(bp[k])).concat('sign=' + qmHcUrlSign(bp)).join('&');
+    const br = await fetchWithRetry('https://api-cmnt.wtzw.com/api/v2/community/book-evaluates?' + bq, qmHcHeaders(token, uid), 10000);
+    const bj = qmHcParse(br.body);
+    const ln = (bj.data && Array.isArray(bj.data.list) && bj.data.list.length) || 0;
+    out.push({ name: '七猫书籍书评', status: br.status, ok: ln > 0, ms: Date.now() - t1, detail: 'list=' + ln });
+  } catch (e) {
+    out.push({ name: '七猫书籍书评', status: 0, ok: false, ms: Date.now() - t1, detail: String(e && e.message || e) });
+  }
+  return out;
+}
+
 async function runProviderChecks() {
   const providers = [
     { tier: '优选', code: '21', name: '七猫', url: 'https://api-bc.wtzw.com/' },
@@ -290,7 +354,7 @@ function buildMarkdown(report) {
   lines.push(`- 替换源：${report.summary.providerOk}/${report.summary.providerTotal} 正常（${report.summary.providerWarn} 告警，${report.summary.providerFail} 失败）`);
   lines.push(`- 告警状态：${report.alert ? '⚠️ **需要关注**' : '✅ 全部健康'}`);
   lines.push('');
-  lines.push('#### 双主页核心接口');
+  lines.push('#### 三主页核心接口（起点 / QQ阅读 / 七猫）');
   lines.push('| 接口 | 状态 | HTTP | 耗时 | 详情 |');
   lines.push('| :--- | :--- | :--- | :--- | :--- |');
   for (const c of report.core) {
@@ -309,10 +373,12 @@ function buildMarkdown(report) {
 
 (async () => {
   const staticRes = runStaticGate();
-  const [core, providers] = await Promise.all([
+  const [coreBase, qmCore, providers] = await Promise.all([
     runCoreChecks(staticRes.qqHeaders),
+    runQimaoCoreChecks(),
     runProviderChecks()
   ]);
+  const core = coreBase.concat(qmCore);
 
   const coreOk = core.filter(x => x.ok).length;
   const coreFailed = core.length - coreOk;
