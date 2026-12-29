@@ -9,7 +9,62 @@
 - 书源 jsLib 的 QF_MOD38_PACK 含 28 个懒加载模块。读取时只在内存对 gz: 内容做 Base64 与 gzip 解码。以下函数及模块行号针对解码后文本。独立页面在 circle，段评在 review、review_common、review_local_ui、review_align，详情还需查看 ruleBookInfo 和 qidian_app。
 - 只记录可复核的行为和聚合统计。不上传 APK、用户发言、账号、凭证、设备标识、请求头、游标原值或整份响应。
 
-## 官方新版书评列表
+## 实测结论 · 2026-12-30（北京时间）
+
+**首选路径为 getcircledetailV2 → Data.ShuPingId → getcirclepostlistV2 的 postCategoryId。** 旧接口在三个样本上都返回 ShuPingId=0。书评分类应按书动态读取，不能固定写 3，也不要拿“读书感想”子分类代替。静态定位可补查 0x54803C 的 ShuPingId 解析。
+
+测试使用本机 Node 在内存读取 beta19 的 QF_OfficialClient.argusSpec 和 parseJson，适配运行环境并发送只读 GET。未提供登录 Cookie，未改书源，未在阅读 WebView 中运行。下表为该环境的实际响应，不保证其他版本、地区或账户的返回相同。以下 ID 均须作为十进制字符串保留，尤其是 17–19 位字段。先保留原始整数精度再解析，不能先转 JS Number 再拼字符串。
+
+### 1. 分类定位
+
+对同一 bookId 和 bookType=1 分别访问 /argus/api/v1/circle/getcircledetail 和 /argus/api/v1/circle/getcircledetailV2。V2 的 Data.CircleBasicInfo.Id 用作 circleId，Data.ShuPingId 用作 postCategoryId。
+
+|作品|bookId|circleId|旧 ShuPingId|V2 ShuPingId|
+|---|---|---|---|---|
+|诡秘之主|1010868264|9069458404256003|0|12284194304381320|
+|宿命之环|1036370336|25583693309808304|0|25717621709972840|
+|斗破苍穹|1209977|22344671000280502|0|12293014203306025|
+
+《诡秘之主》保持 pg=1、pz=20、sortType=8，只切换 postCategoryId 的对照结果如下。
+
+|分类输入|观测|
+|---|---|
+|V2 ShuPingId|20 条，全部 SubType=5000，有 Cursor|
+|3|业务成功但 0 条，无 Cursor|
+|0|20 条中 14 条 SubType=5000，TotalCount=175269，无 Cursor，存在混流|
+|“读书感想” 12354521104284284|两次均 HTTP 500、Result=-999。不要自动重复重试这个值|
+
+PostCategoryListV2 在《宿命之环》和《斗破苍穹》没有名为“书评”的分类，仍可使用顶层 ShuPingId 获取书评。若字段缺失或为 0，先提示独立书评暂不可用；普通讨论需明确另列。
+
+### 2. 三种排序与翻页
+
+列表为 /argus/api/v1/circle/getcirclepostlistV2。每组从 pg=1 开始，pz=20，首请求不传 cursor 和 anchorId；每次成功后 pg 加一，cursor 传上一次 Data.Cursor 原值。所有组均按原始返回顺序统计。表中摘要是各页按顺序将 Id 以英文逗号连接，取 SHA-256 前 12 位，供同一批次排查重复页。动态列表后续刷新会变化。
+
+|作品|sortType|第 1 / 2 / 3 页条数|三页唯一 ID|带标签标题|三页 ID 顺序摘要|
+|---|---|---|---|---|---|
+|诡秘之主|8 默认推荐|20/20/20|60|58|01ffcbcc68a3 · 4da5164ee52e · 4fe0cdd28d5f|
+|诡秘之主|6 最新回复|20/20/20|60|59|b560d7ef4672 · 5d13fe48858f · 14acb4f74fdc|
+|诡秘之主|7 最新发布|20/20/20|60|59|a04899ed7811 · 022ee5cd773d · 05588e9c04de|
+|宿命之环|8 默认推荐|20/20/20|60|59|2fb63a88f774 · 204a347714c6 · f5af977454fc|
+|宿命之环|6 最新回复|20/20/20|60|39|51fbc044311d · 173c442a2528 · 003912c77923|
+|宿命之环|7 最新发布|20/20/20|60|39|8135bf11f2e5 · 4b9f6e585b96 · 115170443940|
+|斗破苍穹|8 默认推荐|20/20/20|60|20|671a71b01ab5 · 613a092f7689 · 83fd56ff2aa9|
+|斗破苍穹|6 最新回复|20/20/20|60|5|93409635a9d6 · 247406cc39af · 7f99d940aa97|
+|斗破苍穹|7 最新发布|20/20/20|60|8|4f618a4ee01e · c4fc250908d0 · 0b5cdf3a96f1|
+
+- 27 页全部业务成功，540 条返回记录均为 SubType=5000。组内逐页无重复，各排序之间允许重叠。不能据此将 5000 永久硬编码为唯一过滤条件。BookReviewTagPage.Title 可为阅读分钟数或订阅章节数相关标识，允许为空，不能当成必有的题材标签。
+- 三本书的 sortType=7 跨三页 PostDate 均非递增。6 与 7 的列表顺序有区别，6 的业务名称来自 APK 枚举，返回条目未提供足够的最后回复时间证据，无法独立证明每一项都按回复时间排列。8 保留服务端顺序。
+- 27 页中 TotalCount 每页都是 20，且均有新游标。不要将 20 当全书总数或用累计条数达到 TotalCount 作为停止条件。可展示“已加载 N 条”。未测试自然末页。
+- 另取《诡秘之主》默认推荐连续 5 页，累计唯一 ID 为 20、40、60、80、100。将第二页仅改为 pg=2 而省略 cursor，20 条全部与首屏重叠。必须保存每组的游标。失败保留已读内容和原游标，不提前推进页码。
+
+### 3. 官方数据对照与未验证部分
+
+- 三种排序、页大小、字段和游标行为与 7.9.490 的列表代码吻合。实测来自官方服务。没有可用的 Android 客户端会话或对应时间的官方截图，无法确认 UI、个性化推荐与手机逐条顺序完全一致。网页、详情页预览和旧列表都不能替代独立书评页验收。
+- v3/bookdetail/get 的 BookCircleScope.BookCircleDetail 各书取到 3 条，9 条 IsPostBookReview 均为 0，未命中各自独立书评默认首屏。v1/bookdetail/get 的 BookReviewList 分别为 6、6、0 条，按 ID 也未命中独立页默认首屏。这些只说明样本不同。
+- 从《诡秘之主》和《宿命之环》默认推荐抽样进入 v1 与 v2 的 circle/getpostdetail，TopicData.Id 与 Subject 和列表一致。首本的列表 Body 与详情 Body 有差异，详情应重新读取。第二本抽样列表 PostCount=25，两个详情版本均返回 TotalCount=26、首屏 20 条回复并带 Cursor。勿据此推断固定差一。未验楼中楼末页。
+- 下一轮真机对照应在短时间内选同书、同排序、相同登录条件，记录首屏与第二页前几项的相对顺序、置顶和阅读标识，按公开帖子 ID 或标题比对，避免上传用户信息。核实阅读 WebView 中的 ID 精度、游标传输、返回位置与空列表。先验证独立入口，再考虑复用到详情预览，避免影响普通书友圈。
+
+## 官方新版书评列表（静态研究）
 
 普通动态由 circlePostListProvider 管理，使用 /argus/api/v1/circle/getcirclepostlist。独立书评由 circleBookReviewListProvider 管理，使用 **/argus/api/v1/circle/getcirclepostlistV2**，V2 位于名称末尾。两者排序和翻页状态分开。界面文案包括“本书真实读者评价”。
 
