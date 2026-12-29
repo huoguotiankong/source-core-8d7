@@ -1,3 +1,10 @@
+## 2026-12-29 · 聚合阅读（qidian-next）1.3.1-beta18 — 精修章名气泡居中、高还原版权页与独立去噪精选书评
+- **章名评论气泡（`review_common` + `review`）**：移除全部 5 种 SVG 气泡样式中被 AndroidSVG 忽略的 `dominant-baseline`，改用精确数值基线；章名默认气泡升级为透明底暖金细框（`viewBox="0 0 56 36"`、`fill="none"`），修复数字顶边偏移，升级 `b18` 快照。
+- **版权信息页（`qidian_app` + `copyright`）**：修复 `qfAppBookDetailV57` 失败结果缓存 6 小时的根因并增加 `v2/bookdetail/get` 兜底；支持 `v2` 顶层字段及书架 `kind` 回退避免「作品」占位；收紧 `560` 宽全宽大字号高还原排版与 `#57BC84` 翡翠绿波浪线。
+- **独立精选书评（`circle`）**：新增 `qfCircleBookReviewHtmlV132` 独立书评视图（「精选长评 / 全部书评 / 高赞书评」），自动过滤领称号、活动、签到、晒票等水贴并支持长评少时平滑回退；普通书友圈保持原三 Tab 视图不变。
+- **隔离保障**：仅更新 `review_common`/`review`/`qidian_app`/`copyright`/`circle` 5 个模块，其余 23 个懒加载模块与 Stable `1.3.0` 严格未动。
+- **SHA-256**：`1a05dab57edb2b4a52caa8c4114b03740356d9c39165c3027df4e479ebd643a4`（1713203 bytes）；`versionCode: 13118`。
+
 ## 2026-12-29 · 聚合阅读（qidian-next）1.3.1-beta17 — 修复版权页字段过滤与双标题、精选书评透传与章名气泡
 - **版权信息页（`qfOfficialMapCopyright` + `copyright`）**：修复适配器剥离 `authorAvatar`/`intro`/`tags`/`publishLabel`/`authCopyRight`/`descCopyRight` 的根因；去除 SVG 重复「版权信息」标题并紧凑重排；修复「作品」占位与空作者简介兜底。
 - **精选书评（`qfOpenQidianCircle` + `circle`）**：修复外层函数丢弃 `opt` 导致与书友圈相同的根因；SSR 直入「精华」长评 Tab 且空时自动拉取；补齐新版分类名。
