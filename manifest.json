@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "source-core-8d7",
-  "updatedAt": "2026-12-29T16:12:59.314Z",
+  "updatedAt": "2026-12-29T16:18:57.423Z",
   "channels": {
     "stable": {
       "catalog": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/subscription/stable.json",
@@ -219,31 +219,29 @@
       "artifactType": "bookSource",
       "id": "qidian-next-beta",
       "name": "🌈 聚合阅读 · Beta",
-      "summary": "Beta 1.3.1-beta20：新增独立「番茄小说主页」（纯 JS 官方协议直读免替换源、仅小说部门），锁定番茄书评/章评/段评/楼中楼，定制暖珊瑚红番茄评论 UI。",
+      "summary": "Beta 1.3.1-beta21：修复番茄书评/章评/段评/回复在阅读端 WebView 桥接报 SyntaxError: \"[object Ob\" 的问题。",
       "icon": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/assets/juhe-yuedu-icon.svg",
       "channel": "beta",
-      "version": "1.3.1-beta20",
-      "updatedAt": "2026-12-29T16:12:59.314Z",
+      "version": "1.3.1-beta21",
+      "updatedAt": "2026-12-29T16:18:57.423Z",
       "tags": [
         "聚合阅读",
         "四主页",
         "番茄小说",
-        "番茄评论UI",
+        "评论修复",
         "官方直读",
         "测试版"
       ],
       "changelog": [
-        "新增第 4 独立主页「🍅 番茄主页」（fanqie_home，模块 28→29）：纯 ES5/Rhino 官方协议直连（SM3/Simon/Speck/AES-128-CBC/GZIP + X-Argus/X-Helios/X-Ladon/X-Khronos），独立隔离 device/dir/sid 缓存绝不覆盖 source.setVariable 设置 JSON",
-        "小说部门专属发现与搜索：14 个官方榜单（巅峰/推荐/口碑/阅读/高分/追更/热评/完本/黑马/热搜/人气/作者/出版飙升/出版典藏）与 54 个小说分类（无短剧/漫画/听书）；双通道搜索（novel.snssdk.com 主路 + search/tab/v 兜底）及 fq:ID 直达",
-        "官方直读免替换源 & 锁定番茄评论：番茄书籍跳过全部替换源并隐藏「查可用源」与跨平台段评来源切换；精确按 <p idx> 对齐段评气泡，章末定制「🍅 番茄章评」矢量卡片",
-        "独立特色番茄评论 WebView UI：暖珊瑚红主题与亮暗自适应、书评顶部评分条/半星评分/「阅读X小时后点评」胶囊、段落原文引用卡、官方徽章与「作者赞过」印章、表情解码、楼中楼分页回复、图片灯箱支持手机返回键逐级回退；其余 28 个模块与 Stable 1.3.0 严格未动"
+        "修复番茄评论桥接序列化 Bug（fanqie_home）：qfFqCommentPageDataModV132 与 qfFqReplyPageDataModV132 全部返回路径（含异常分支）统一改为 JSON.stringify(...)，解决阅读端 showBrowser/run 将 JS 对象强制转字符串为 \"[object Object]\" 导致书评/章评/段评全部报错 SyntaxError 的问题",
+        "加固 WebView parse(v)：兼容对象与 JSON 字符串双形态解析；其余 28 个懒加载模块与 Stable 1.3.0 字节级未动"
       ],
-      "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13120",
-      "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=13120",
-      "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13120",
+      "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13121",
+      "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=13121",
+      "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13121",
       "detailUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/rss/data/details/beta/qidian-next.json",
-      "versionCode": 13120,
-      "sha256": "0dac0614ae1bc36ec95468bb24e9b819d41aff20d63dbc0a216dfb0dced45f9c",
+      "versionCode": 13121,
+      "sha256": "7d540920e49ef84407ed197840b1d03fee3dc2311f80b00da81edb92b97570ca",
       "sourcePath": "sources/novel/qidian-next/qidian-next-beta.json",
       "bookSourceUrl": "https://m.qidian.com/?qf_source=qidian_next_8d7"
     }
@@ -253,5 +251,5 @@
     "comic": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/subscription/comic.json",
     "rss": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/subscription/rss.json"
   },
-  "generatedAt": "2026-12-29T16:12:59.314Z"
+  "generatedAt": "2026-12-29T16:18:57.423Z"
 }

@@ -1,3 +1,8 @@
+## 2026-12-30 · 聚合阅读（qidian-next）1.3.1-beta21 — 修复番茄书评/章评/段评 WebView 桥接序列化 Bug
+- **根因修复（`fanqie_home`）**：阅读端 `showBrowser` 的 `run` 桥接会将 Rhino 返回的 JS 对象强制转为字符串 `"[object Object]"`，导致 `JSON.parse` 报错 `SyntaxError: "[object Ob"`。现将 `qfFqCommentPageDataModV132` 与 `qfFqReplyPageDataModV132` 全部返回路径（含异常分支）统一改为 `JSON.stringify(...)`，并在前端 `parse(v)` 同时兼容对象与 JSON 字符串。
+- **隔离保障**：其余 28 个懒加载模块与 Stable `1.3.0` 字节级未动。
+- **SHA-256**：`7d540920e49ef84407ed197840b1d03fee3dc2311f80b00da81edb92b97570ca`（1779617 bytes）；`versionCode: 13121`。
+
 ## 2026-12-29 · 聚合阅读（qidian-next）1.3.1-beta20 — 新增独立「番茄小说主页」与番茄定制评论 UI
 - **独立第 4 主页（`fanqie_home`，28→29 模块）**：纯 ES5/Rhino 官方协议直连（SM3/Simon/Speck/AES-128-CBC/GZIP + `X-Argus`/`X-Helios`/`X-Ladon`/`X-Khronos`），使用独立 `qf_fq_dev_v1`/`qf_fq_dir_*`/`qf_fq_sid_v1` 存储键，绝不触碰 `source.setVariable()`。
 - **小说部专属发现与搜索**：14 个官方榜单 + 54 个小说分类（无短剧/漫画/听书）；双通道搜索（`novel.snssdk.com` 主路 + `search/tab/v` 兜底）及 `fq:ID` 直达。
