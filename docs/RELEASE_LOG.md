@@ -1,3 +1,10 @@
+## 2026-12-30 · 聚合阅读（qidian-next）1.4.1-beta1 — 升级起点官方 V2 独立书评与书友圈加固
+- **官方 V2 书评流（`circle`）**：按研究文档接入 `getcircledetailV2` → 动态 `ShuPingId` → `getcirclepostlistV2`，支持「默认推荐(8) / 最新回复(6) / 最新发布(7)」三排序与逐页 `Cursor` 游标翻页；全量 16+ 位长整数 ID 按十进制字符串保留；同 ID 合并更新统计；移除 60 条硬截断，显示「已加载 N 条」；无 `ShuPingId` 时显式提示并提供独立「查看书友圈普通讨论」入口。
+- **富卡片、V2 详情与楼中楼**：渲染 `FrameUrl` 头像框、`TitleInfoList` 徽章与 `BookReviewTagPage` 阅读凭证；长评/按赞/隐藏活动均设为默认关闭的可选本地筛选；详情改走 `v2/circle/getpostdetail`（V1 兜底）并支持 `v1/circle/getreviewdetail` 分页展开全部回复，关闭详情恢复列表滚动位置，返回键逐层回退。
+- **书友圈加固与详情均衡**：动态顶部新增 `TopPostV2` 置顶与 `DonateMessage` 打赏条；增加 `feedGen` 防止切 Tab/排序旧响应覆盖；修复 `qfNextFeed` 异常误判到底与重复页未推进；新增可选「隐藏活动」；均衡 `ruleBookInfo.intro` 的 `dataColumnsV1114` 双列数据排布。
+- **隔离保障**：其余 **28 个模块**（含 `fanqie_home` / `qimao_home`）与 Stable `1.4.0` 字节级未动。
+- **SHA-256**：`313cf26efa4f53e9ea8b46336205a8fa2aefc739f53cdf6d223a1963e0cb9a44`（1785027 bytes）；`versionCode: 14101`。
+
 ## 2026-12-30 · 聚合阅读（qidian-next）Stable 1.4.0 — 由 1.3.1-beta21 原样晋升正式版
 - **晋升基线**：由 `1.3.1-beta21`（`e40fc1f`）原运行代码直接晋升 Stable（`versionCode: 14000`），正式更名为「🌈 聚合阅读」并启用专属图标；全部 **29 个懒加载模块**与 `1.3.1-beta21` 字节级一致，`bookSourceUrl` 保持不变，Beta 通道文件严格未动。
 - **核心里程碑**：四主页自由切换（起点 / QQ阅读 / 七猫 / 番茄小说）；新增仅小说部门的独立「番茄小说主页」（纯 JS 官方协议直读免替换源、锁定番茄书评/章评/段评/楼中楼、暖珊瑚红定制 UI 及 WebView 桥接修复）与独立「七猫主页」；10 自动替换源（含飘天、梦溪阁）+ 69 书吧手动终极兜底；起点详情 JSON 解析根治、暖金章名气泡、高还原版权页、独立去噪精选书评与返回键逐级回退。
