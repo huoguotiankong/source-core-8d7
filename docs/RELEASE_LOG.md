@@ -1,3 +1,8 @@
+## 2026-12-30 · 聚合阅读（qidian-next）Stable 1.4.0 — 由 1.3.1-beta21 原样晋升正式版
+- **晋升基线**：由 `1.3.1-beta21`（`e40fc1f`）原运行代码直接晋升 Stable（`versionCode: 14000`），正式更名为「🌈 聚合阅读」并启用专属图标；全部 **29 个懒加载模块**与 `1.3.1-beta21` 字节级一致，`bookSourceUrl` 保持不变，Beta 通道文件严格未动。
+- **核心里程碑**：四主页自由切换（起点 / QQ阅读 / 七猫 / 番茄小说）；新增仅小说部门的独立「番茄小说主页」（纯 JS 官方协议直读免替换源、锁定番茄书评/章评/段评/楼中楼、暖珊瑚红定制 UI 及 WebView 桥接修复）与独立「七猫主页」；10 自动替换源（含飘天、梦溪阁）+ 69 书吧手动终极兜底；起点详情 JSON 解析根治、暖金章名气泡、高还原版权页、独立去噪精选书评与返回键逐级回退。
+- **SHA-256**：`89ce05709116f2b894cffda677347f36e218b5cfe88cd7afd19104e74b70866c`（1780104 bytes）；`bookSourceUrl` 保持不变。
+
 ## 2026-12-30 · 聚合阅读（qidian-next）1.3.1-beta21 — 修复番茄书评/章评/段评 WebView 桥接序列化 Bug
 - **根因修复（`fanqie_home`）**：阅读端 `showBrowser` 的 `run` 桥接会将 Rhino 返回的 JS 对象强制转为字符串 `"[object Object]"`，导致 `JSON.parse` 报错 `SyntaxError: "[object Ob"`。现将 `qfFqCommentPageDataModV132` 与 `qfFqReplyPageDataModV132` 全部返回路径（含异常分支）统一改为 `JSON.stringify(...)`，并在前端 `parse(v)` 同时兼容对象与 JSON 字符串。
 - **隔离保障**：其余 28 个懒加载模块与 Stable `1.3.0` 字节级未动。
