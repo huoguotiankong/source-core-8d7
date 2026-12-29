@@ -112,7 +112,7 @@ function runStaticGate() {
 
     const pack = getPack(beta.jsLib);
     modCount = Object.keys(pack).length;
-    if (modCount !== 28) issues.push(`module count=${modCount} (expected 28)`);
+    if (modCount !== 29) issues.push(`module count=${modCount} (expected 29)`);
 
     const sb = {
       console, Date, Math, JSON, Object, Array, String, Number, Boolean, RegExp, Error,
@@ -307,6 +307,30 @@ async function runQimaoCoreChecks() {
   return out;
 }
 
+
+async function runFanqieCoreChecks() {
+  const out = [];
+  const t0 = Date.now();
+  try {
+    const r = await fetchWithRetry('https://novel.snssdk.com/api/novel/channel/homepage/new_category/book_list/v1/?aid=1967&category_id=262&offset=0&limit=5&gender=-1&creation_status=-1&word_count=-1&sort=0', {}, 10000);
+    const j = JSON.parse(r.body);
+    const n = (j.data && Array.isArray(j.data.data) && j.data.data.length) || 0;
+    out.push({ name: '番茄书城分类', status: r.status, ok: r.status === 200 && n > 0, ms: Date.now() - t0, detail: 'books=' + n });
+  } catch (e) {
+    out.push({ name: '番茄书城分类', status: 0, ok: false, ms: Date.now() - t0, detail: String(e && e.message || e) });
+  }
+  const t1 = Date.now();
+  try {
+    const r = await fetchWithRetry('https://api5-normal-sinfonlineb.fqnovel.com/reading/ugc/novel_comment/book/v/?book_id=7276384138653862966&count=5&offset=0&aid=1967', {}, 10000);
+    const j = JSON.parse(r.body);
+    const n = (j.data && Array.isArray(j.data.comment) && j.data.comment.length) || 0;
+    out.push({ name: '番茄书籍书评', status: r.status, ok: r.status === 200 && n > 0, ms: Date.now() - t1, detail: 'comments=' + n });
+  } catch (e) {
+    out.push({ name: '番茄书籍书评', status: 0, ok: false, ms: Date.now() - t1, detail: String(e && e.message || e) });
+  }
+  return out;
+}
+
 async function runProviderChecks() {
   const providers = [
     { tier: '优选', code: '21', name: '七猫', url: 'https://api-bc.wtzw.com/' },
@@ -355,7 +379,7 @@ function buildMarkdown(report) {
   lines.push(`- 替换源：${report.summary.providerOk}/${report.summary.providerTotal} 正常（${report.summary.providerWarn} 告警，${report.summary.providerFail} 失败）`);
   lines.push(`- 告警状态：${report.alert ? '⚠️ **需要关注**' : '✅ 全部健康'}`);
   lines.push('');
-  lines.push('#### 三主页核心接口（起点 / QQ阅读 / 七猫）');
+  lines.push('#### 四主页核心接口（起点 / QQ阅读 / 七猫 / 番茄）');
   lines.push('| 接口 | 状态 | HTTP | 耗时 | 详情 |');
   lines.push('| :--- | :--- | :--- | :--- | :--- |');
   for (const c of report.core) {
@@ -374,12 +398,13 @@ function buildMarkdown(report) {
 
 (async () => {
   const staticRes = runStaticGate();
-  const [coreBase, qmCore, providers] = await Promise.all([
+  const [coreBase, qmCore, fqCore, providers] = await Promise.all([
     runCoreChecks(staticRes.qqHeaders),
     runQimaoCoreChecks(),
+    runFanqieCoreChecks(),
     runProviderChecks()
   ]);
-  const core = coreBase.concat(qmCore);
+  const core = coreBase.concat(qmCore, fqCore);
 
   const coreOk = core.filter(x => x.ok).length;
   const coreFailed = core.length - coreOk;

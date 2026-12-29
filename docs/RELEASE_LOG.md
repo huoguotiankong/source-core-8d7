@@ -1,3 +1,11 @@
+## 2026-12-29 · 聚合阅读（qidian-next）1.3.1-beta20 — 新增独立「番茄小说主页」与番茄定制评论 UI
+- **独立第 4 主页（`fanqie_home`，28→29 模块）**：纯 ES5/Rhino 官方协议直连（SM3/Simon/Speck/AES-128-CBC/GZIP + `X-Argus`/`X-Helios`/`X-Ladon`/`X-Khronos`），使用独立 `qf_fq_dev_v1`/`qf_fq_dir_*`/`qf_fq_sid_v1` 存储键，绝不触碰 `source.setVariable()`。
+- **小说部专属发现与搜索**：14 个官方榜单 + 54 个小说分类（无短剧/漫画/听书）；双通道搜索（`novel.snssdk.com` 主路 + `search/tab/v` 兜底）及 `fq:ID` 直达。
+- **免替换源 & 锁定番茄评论**：番茄书籍直读 `batch_full/v`，隐藏替换源设置、「查可用源」与跨平台段评切换；精确 `<p idx>` 段评气泡对齐，章末定制「🍅 番茄章评」矢量卡片。
+- **定制番茄评论 UI**：暖珊瑚红主题与亮暗自适应、书评评分条与半星评分、「阅读X小时后点评」、段落原文引用卡、官方徽章与「作者赞过」印章、表情解码、楼中楼分页回复、图片灯箱支持返回键逐级回退。
+- **隔离保障**：其余 28 个懒加载模块与 Stable `1.3.0` 字节级未动。
+- **SHA-256**：`0dac0614ae1bc36ec95468bb24e9b819d41aff20d63dbc0a216dfb0dced45f9c`（1779642 bytes）；`versionCode: 13120`。
+
 ## 2026-12-29 · 聚合阅读（qidian-next）1.3.1-beta19 — 根治详情 JSON 解析失效、精修章名气泡与书评排版及返回键
 - **详情 JSON 解析根治（`QF_OfficialClient.parseJson`）**：修复正则误改转义字符串内 `origin_logid` 长整数导致 `v3/bookdetail/get` 静默返回空对象的根因，并增加原始 `JSON.parse` 兜底，同步修复版权页与书籍详情页数据。
 - **章名评论气泡（`review_common` + `review`）**：消除扁宽留白，按位数自适应 `44×36` / `52×36` 透明暖金细框并放大居中数字，升级 `b19` 快照。

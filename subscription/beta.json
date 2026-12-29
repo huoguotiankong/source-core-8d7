@@ -2,36 +2,36 @@
   "schemaVersion": 1,
   "channel": "beta",
   "name": "测试版",
-  "updatedAt": "2026-12-29T15:28:45.422+00:00",
+  "updatedAt": "2026-12-29T16:12:59.314Z",
   "items": [
     {
       "id": "qidian-next-beta",
       "name": "🌈 聚合阅读 · Beta",
-      "summary": "Beta 1.3.1-beta19：根治详情 JSON 解析失效 Bug（同步修复版权页与详情数据）、章名气泡紧凑等比、书评/书友圈富文本净化与表情解码、修复返回键逐级回退。",
+      "summary": "Beta 1.3.1-beta20：新增独立「番茄小说主页」（纯 JS 官方协议直读免替换源、仅小说部门），锁定番茄书评/章评/段评/楼中楼，定制暖珊瑚红番茄评论 UI。",
       "icon": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/assets/juhe-yuedu-icon.svg",
       "channel": "beta",
-      "version": "1.3.1-beta19",
-      "updatedAt": "2026-12-29T15:28:45.422+00:00",
+      "version": "1.3.1-beta20",
+      "updatedAt": "2026-12-29T16:12:59.314Z",
       "tags": [
         "聚合阅读",
-        "三主页",
-        "详情解析根治",
-        "章名气泡",
-        "书评净化",
-        "返回键修复",
+        "四主页",
+        "番茄小说",
+        "番茄评论UI",
+        "官方直读",
         "测试版"
       ],
       "changelog": [
-        "详情 JSON 解析根治（QF_OfficialClient.parseJson）：修复正则误修改转义字符串内 origin_logid 导致 v3/bookdetail/get 返回空对象的 Bug 并增加原样 JSON.parse 兜底，同步恢复版权页真实分类、作者肖像、作者简介、上架时间、标签及书籍详情数据",
-        "章名气泡紧凑等比与版权页防裁切（review_common + review + copyright）：章名气泡按位数自适应 44×36 / 52×36 暖金细框并放大居中数字（升级 b19 快照）；copyright 清洗 VIP/连载噪音词、自适应分类字号与三列间距、头像下载超时收敛至 4.5s",
-        "书评与书友圈净化+返回键修复（circle）：双视图统一将话题 JSON 转为 #话题#、剥离图片元数据 JSON 并保留配图、完整解码 [fn=xx] 表情、修复横向溢出裁切；接入 pushState/popstate/hashchange 使手机返回键从大图→详情→列表逐级回退；其余 24 个模块与 Stable 1.3.0 严格未动"
+        "新增第 4 独立主页「🍅 番茄主页」（fanqie_home，模块 28→29）：纯 ES5/Rhino 官方协议直连（SM3/Simon/Speck/AES-128-CBC/GZIP + X-Argus/X-Helios/X-Ladon/X-Khronos），独立隔离 device/dir/sid 缓存绝不覆盖 source.setVariable 设置 JSON",
+        "小说部门专属发现与搜索：14 个官方榜单（巅峰/推荐/口碑/阅读/高分/追更/热评/完本/黑马/热搜/人气/作者/出版飙升/出版典藏）与 54 个小说分类（无短剧/漫画/听书）；双通道搜索（novel.snssdk.com 主路 + search/tab/v 兜底）及 fq:ID 直达",
+        "官方直读免替换源 & 锁定番茄评论：番茄书籍跳过全部替换源并隐藏「查可用源」与跨平台段评来源切换；精确按 <p idx> 对齐段评气泡，章末定制「🍅 番茄章评」矢量卡片",
+        "独立特色番茄评论 WebView UI：暖珊瑚红主题与亮暗自适应、书评顶部评分条/半星评分/「阅读X小时后点评」胶囊、段落原文引用卡、官方徽章与「作者赞过」印章、表情解码、楼中楼分页回复、图片灯箱支持手机返回键逐级回退；其余 28 个模块与 Stable 1.3.0 严格未动"
       ],
-      "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13119",
-      "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=13119",
-      "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13119",
+      "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13120",
+      "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=13120",
+      "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=13120",
       "detailUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/rss/data/details/beta/qidian-next.json",
-      "versionCode": 13119,
-      "sha256": "7d77f45bba96768b2389d62bcf56d9dc438fce66b256eb2c34b2da5624c6be38",
+      "versionCode": 13120,
+      "sha256": "0dac0614ae1bc36ec95468bb24e9b819d41aff20d63dbc0a216dfb0dced45f9c",
       "sourcePath": "sources/novel/qidian-next/qidian-next-beta.json",
       "bookSourceUrl": "https://m.qidian.com/?qf_source=qidian_next_8d7"
     },
@@ -127,5 +127,5 @@
       "detailUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/rss/data/details/beta/wanxiang.json"
     }
   ],
-  "generatedAt": "2026-12-29T15:28:45.422+00:00"
+  "generatedAt": "2026-12-29T16:12:59.314Z"
 }
