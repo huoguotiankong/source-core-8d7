@@ -1,3 +1,11 @@
+## 2026-12-29 · 聚合阅读（qidian-next）1.3.1-beta16 — 参考起点助手全面优化版权页、详情页、段评、书评与同作者推书
+- **版权页升级（`copyright`）**：修复万字换算除以 `1e6` 的旧 Bug；读取真实作者头像、`JoinTime` 上架时间、UGC 标签与正版文案；复刻波浪分割线、右上角肖像与《书名》翡翠波浪下划线。
+- **详情页与同作者·推书（`qidian_app` + `ruleBookInfo`）**：修复将出圈指数误读为评分的 Bug；直读 `AuthorInfo`/`BookUgcTag`/`HonorTagList`/`FansInfo`/`RoleInfo`；快捷入口升级 3×2，新增「精选书评」与「同作者·推书」（复制 `qd:ID` 直达）。
+- **段评弹窗与章名气泡（`review_local_ui` + `review_common` + `review`）**：支持 `TitleShowType=3` 彩色称号牌、深色徽章图与加载失败文本兜底、右侧竖排点赞栏、`M月D日 HH:MM` 时间格式、回复头像框及中文文本表情；章名气泡暖金主题。
+- **书友圈与书评（`circle`）**：支持 `defaultTab`/`defaultFilter` 直达「书评」精选，补齐精华/书评徽章、IP 属地、全屏看图灯箱与一键复制。
+- **隔离保障**：仅更新 `copyright`/`qidian_app`/`review_common`/`review`/`review_local_ui`/`circle` 6 个模块，其余 22 个懒加载模块与 Stable `1.3.0` 严格未动。
+- **SHA-256**：`e2ea47180cc9f90ba3b0ce0accc5150d0dd7ce91d3e4fbc7c798300da0266432`（1697662 bytes）；`versionCode: 13116`。
+
 ## 2026-12-29 · 聚合阅读（qidian-next）1.3.1-beta15 — 全面优化章节替换匹配与起点/QQ段评智能对齐
 - **章节替换匹配升级（`match` + `QF_ChapterMatcher`）**：剥离卷名前缀与求月票/加更/万字尾注；支持纯数字章号（如 `120. 标题`）；新增 `上/中/下` 与 `1/2·2/2` 分章防误配、Dice 模糊标题匹配及 `±15` 章号漂移容错。
 - **起点段评对齐升级（`review` + `review_align`）**：智能对齐覆盖全部兜底源（含万相/飘天/梦溪阁），优选源段数偏差≥3 或越界时自动升级；跳过开头最多 3 行重复标题/卷名/站点头噪声；新增同行气泡碰撞去重。
