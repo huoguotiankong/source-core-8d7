@@ -1,3 +1,11 @@
+## 2026-12-29 · 聚合阅读（qidian-next）1.3.1-beta19 — 根治详情 JSON 解析失效、精修章名气泡与书评排版及返回键
+- **详情 JSON 解析根治（`QF_OfficialClient.parseJson`）**：修复正则误改转义字符串内 `origin_logid` 长整数导致 `v3/bookdetail/get` 静默返回空对象的根因，并增加原始 `JSON.parse` 兜底，同步修复版权页与书籍详情页数据。
+- **章名评论气泡（`review_common` + `review`）**：消除扁宽留白，按位数自适应 `44×36` / `52×36` 透明暖金细框并放大居中数字，升级 `b19` 快照。
+- **版权信息页（`copyright`）**：`cat()` 清洗 `VIP`/`连载` 等噪音词，4 字分类自适应字号与 `92/280/468` 三列间距，图片抓取超时收敛至 `4.5s`（2 UA）。
+- **书评与书友圈（`circle`）**：话题 JSON 转 `#话题#`、剥离图片元数据 JSON 并提取配图、全量解码 `[fn=xx]` 表情、修复横向溢出裁切；详情页与灯箱接入 `pushState`/`popstate`/`hashchange` 返回键逐级回退。
+- **隔离保障**：仅更新 `review_common`/`review`/`copyright`/`circle` 4 个模块及外层 `parseJson`，其余 24 个懒加载模块与 Stable `1.3.0` 严格未动。
+- **SHA-256**：`7d77f45bba96768b2389d62bcf56d9dc438fce66b256eb2c34b2da5624c6be38`（1716692 bytes）；`versionCode: 13119`。
+
 ## 2026-12-29 · 聚合阅读（qidian-next）1.3.1-beta18 — 精修章名气泡居中、高还原版权页与独立去噪精选书评
 - **章名评论气泡（`review_common` + `review`）**：移除全部 5 种 SVG 气泡样式中被 AndroidSVG 忽略的 `dominant-baseline`，改用精确数值基线；章名默认气泡升级为透明底暖金细框（`viewBox="0 0 56 36"`、`fill="none"`），修复数字顶边偏移，升级 `b18` 快照。
 - **版权信息页（`qidian_app` + `copyright`）**：修复 `qfAppBookDetailV57` 失败结果缓存 6 小时的根因并增加 `v2/bookdetail/get` 兜底；支持 `v2` 顶层字段及书架 `kind` 回退避免「作品」占位；收紧 `560` 宽全宽大字号高还原排版与 `#57BC84` 翡翠绿波浪线。
