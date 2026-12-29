@@ -1,3 +1,10 @@
+## 2026-12-29 · 聚合阅读（qidian-next）1.3.1-beta17 — 修复版权页字段过滤与双标题、精选书评透传与章名气泡
+- **版权信息页（`qfOfficialMapCopyright` + `copyright`）**：修复适配器剥离 `authorAvatar`/`intro`/`tags`/`publishLabel`/`authCopyRight`/`descCopyRight` 的根因；去除 SVG 重复「版权信息」标题并紧凑重排；修复「作品」占位与空作者简介兜底。
+- **精选书评（`qfOpenQidianCircle` + `circle`）**：修复外层函数丢弃 `opt` 导致与书友圈相同的根因；SSR 直入「精华」长评 Tab 且空时自动拉取；补齐新版分类名。
+- **章名评论气泡（`review_common` + `review`）**：修复默认 `MAX原生` 下 `chapter.putImgUrl` 不支持 `bubble://` 导致的章名气泡消失（章名固定走暖金 SVG，正文段内气泡保留 `MAX原生`）；兼容 `pid<=0` 与章末总数兜底，升级 `b17` 快照。
+- **隔离保障**：仅更新 `copyright`/`review_common`/`review`/`circle` 4 个模块，其余 24 个懒加载模块与 Stable `1.3.0` 严格未动。
+- **SHA-256**：`dce02e871fe2a381d7931004628defb8d056d423b3ac7a69d3f780f800fdc96f`（1698497 bytes）；`versionCode: 13117`。
+
 ## 2026-12-29 · 聚合阅读（qidian-next）1.3.1-beta16 — 参考起点助手全面优化版权页、详情页、段评、书评与同作者推书
 - **版权页升级（`copyright`）**：修复万字换算除以 `1e6` 的旧 Bug；读取真实作者头像、`JoinTime` 上架时间、UGC 标签与正版文案；复刻波浪分割线、右上角肖像与《书名》翡翠波浪下划线。
 - **详情页与同作者·推书（`qidian_app` + `ruleBookInfo`）**：修复将出圈指数误读为评分的 Bug；直读 `AuthorInfo`/`BookUgcTag`/`HonorTagList`/`FansInfo`/`RoleInfo`；快捷入口升级 3×2，新增「精选书评」与「同作者·推书」（复制 `qd:ID` 直达）。
