@@ -1,3 +1,8 @@
+## 2026-12-30 · 聚合阅读 1.4.1-beta2 · 起点段评
+
+- 章名和正文段评改用服务端三排序，每页取 50 条，分批显示。配图单独分页，失败可重试原页。
+- 《诡秘之主》首章最新时间恢复，配图总数和部分推荐名次仍与截图有差异。见[实测与交接](research/qidian-paragraph-beta2.md)。正式版未改。
+
 ## 2026-12-30 · 聚合阅读（qidian-next）1.4.1-beta1 — 升级起点官方 V2 独立书评与书友圈加固
 - **官方 V2 书评流（`circle`）**：按研究文档接入 `getcircledetailV2` → 动态 `ShuPingId` → `getcirclepostlistV2`，支持「默认推荐(8) / 最新回复(6) / 最新发布(7)」三排序与逐页 `Cursor` 游标翻页；全量 16+ 位长整数 ID 按十进制字符串保留；同 ID 合并更新统计；移除 60 条硬截断，显示「已加载 N 条」；无 `ShuPingId` 时显式提示并提供独立「查看书友圈普通讨论」入口。
 - **富卡片、V2 详情与楼中楼**：渲染 `FrameUrl` 头像框、`TitleInfoList` 徽章与 `BookReviewTagPage` 阅读凭证；长评/按赞/隐藏活动均设为默认关闭的可选本地筛选；详情改走 `v2/circle/getpostdetail`（V1 兜底）并支持 `v1/circle/getreviewdetail` 分页展开全部回复，关闭详情恢复列表滚动位置，返回键逐层回退。
