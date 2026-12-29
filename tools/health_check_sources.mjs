@@ -4,7 +4,7 @@
  * Daily health check for 聚合阅读 (qidian-next Beta):
  * - Offline integrity gate (parse, vm.Script compile, Registry=10, SHA-256 sync)
  * - 8 Core tri-home API probes (Qidian / QQ Reading / Qimao including dynamically signed endpoints)
- * - 9 Active automatic replacement provider reachability probes (5 优选 + 4 兜底; 69书吧为手动终极兜底不自动探测)
+ * - 10 Active automatic replacement provider reachability probes (5 优选 + 5 兜底; 69书吧为手动终极兜底不自动探测)
  *
  * Pure Node.js 20+ built-ins, zero external dependencies.
  */
@@ -112,7 +112,7 @@ function runStaticGate() {
 
     const pack = getPack(beta.jsLib);
     modCount = Object.keys(pack).length;
-    if (modCount !== 27) issues.push(`module count=${modCount} (expected 27)`);
+    if (modCount !== 28) issues.push(`module count=${modCount} (expected 28)`);
 
     const sb = {
       console, Date, Math, JSON, Object, Array, String, Number, Boolean, RegExp, Error,
@@ -127,7 +127,7 @@ function runStaticGate() {
     vm.runInContext(beta.jsLib, sb);
     const rv = sb.QF_ProviderRegistry.validate();
     registryCount = rv.count;
-    if (!rv.ok || rv.count !== 10) issues.push(`registry invalid: ${JSON.stringify(rv)}`);
+    if (!rv.ok || rv.count !== 11) issues.push(`registry invalid: ${JSON.stringify(rv)}`);
 
     // Extract dynamic QQ signed headers from review_qq module
     if (pack.review_qq) {
@@ -317,7 +317,8 @@ async function runProviderChecks() {
     { tier: '兜底', code: '31', name: '顶点', url: 'https://d.yutinglu.com/' },
     { tier: '兜底', code: '32', name: '得奇', url: 'https://www.deqixs.cc/' },
     { tier: '兜底', code: '35', name: '万相', url: 'https://www.wwxsc.com/plus/search.php?q=%E5%85%A8%E8%81%8C%E6%B3%95%E5%B8%88', expectText: '全职法师' },
-    { tier: '兜底', code: '37', name: '飘天', url: 'https://www.piaotia.com/' }
+    { tier: '兜底', code: '37', name: '飘天', url: 'https://www.piaotia.com/' },
+    { tier: '兜底', code: '38', name: '梦溪阁', url: 'https://s.folongteng.com/' }
   ];
   const results = [];
   for (const p of providers) {
@@ -361,7 +362,7 @@ function buildMarkdown(report) {
     lines.push(`| ${c.name} | ${c.ok ? '✅' : '❌'} | ${c.status} | ${c.ms}ms | ${c.detail} |`);
   }
   lines.push('');
-  lines.push('#### 9 个自动替换源连通性（另含 1 个手动终极兜底：69书吧）');
+  lines.push('#### 10 个自动替换源连通性（另含 1 个手动终极兜底：69书吧）');
   lines.push('| 类别 | 代码 | 源 | 状态 | HTTP | 耗时 | 详情 |');
   lines.push('| :--- | :--- | :--- | :--- | :--- | :--- | :--- |');
   for (const p of report.providers) {
