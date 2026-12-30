@@ -1,16 +1,16 @@
 {
   "kind": "source",
   "title": "🌈 聚合阅读 · Beta",
-  "summary": "Beta 1.4.1-beta4 起点段评恢复多接口兜底，VIP 优先读取网页文字段评，改进三种排序、翻页去重与楼中楼回复。",
+  "summary": "Beta 1.4.1-beta5 修复起点章名气泡点击加载失败，区分章名段评和本章说。",
   "badges": [
     "Beta",
-    "1.4.1-beta4",
+    "1.4.1-beta5",
     "起点段评"
   ],
   "sections": [
     {
       "title": "本版更新",
-      "text": "起点免费章优先 App V2，VIP 章优先 majax，保留多路回退。翻页按主评 ID 去重，失败可重试，支持分批追加和补查其他来源；App 使用官方推荐、热门、最新。网页保留推荐顺序，热门和最新对已加载主评按赞数或时间排序，切换复用数据；楼中楼保留预览，按根评论匹配并合并分页回复，支持 H5 兜底。保留 beta3 的番茄修复和起点气泡样式"
+      "text": "有独立章名段评时保留原入口，使用本章说数量时直接打开本章说；兼容旧章名气泡，修复快速摘要遗漏章名段评；本章说按主评合并同组回复，重复页停止加载"
     },
     {
       "title": "版本状态",
@@ -21,7 +21,7 @@
       "text": "从本订阅页重新导入/更新即可覆盖现有 🌈 聚合阅读 · Beta。"
     }
   ],
-  "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14104",
-  "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=14104",
-  "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14104"
+  "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14105",
+  "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=14105",
+  "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14105"
 }
