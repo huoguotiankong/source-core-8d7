@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "source-core-8d7",
-  "updatedAt": "2026-12-29T23:53:02.542Z",
+  "updatedAt": "2026-12-30T15:33:18.578Z",
   "channels": {
     "stable": {
       "catalog": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/subscription/stable.json",
@@ -219,31 +219,29 @@
       "artifactType": "bookSource",
       "id": "qidian-next-beta",
       "name": "🌈 聚合阅读 · Beta",
-      "summary": "Beta 1.4.1-beta3 修复番茄评论图片/头像 HEIC 裂图、回复丢失与假加载按钮、总数与章评分页断链及弹窗缩放；起点章名气泡改为统一紧凑比例并支持 999+，热评条按视觉宽度截断防重叠。",
+      "summary": "Beta 1.4.1-beta4 起点段评恢复多接口兜底，VIP 优先读取网页文字段评，改进三种排序、翻页去重与楼中楼回复。",
       "icon": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/assets/juhe-yuedu-icon.svg",
       "channel": "beta",
-      "version": "1.4.1-beta3",
-      "updatedAt": "2026-12-30T14:42:03.378Z",
+      "version": "1.4.1-beta4",
+      "updatedAt": "2026-12-30T15:33:18.578Z",
       "tags": [
         "聚合阅读",
         "四主页",
-        "番茄评论",
-        "气泡优化",
+        "起点段评",
+        "楼中楼",
         "测试版"
       ],
       "changelog": [
-        "番茄评论/回复专用参数下发 os_api=26/os_version=8.0，消除 HEIC 裂图并兼容多字段去重、no-referrer 与图片失败点击重试；头像失败回退首字圆标防止错位缩进",
-        "番茄段评/章末回复默认传 comment_type=1（空时兜底 null）修复带图评论丢楼中楼；章评有 endIdx>=10000 时优先走新版接口并修复游标第 2 页断链；严格校验 hasMore 与 nextCursor，修复假「加载更多回复」按钮",
-        "番茄评论补齐 cli.total 真实总数、锁定 viewport 防误缩放、修复 scrollHeight 计算与底部按钮禁用态",
-        "起点章名暖金气泡改为统一紧凑 viewBox 48×36（方案 A），超过 999 显示 999+，全部 5 套 SVG 皮肤升级 3 档字号防溢出",
-        "起点热评条改为按全角/半角视觉宽度截断（上限 18.5），消除长热评与右侧 ♡ 999+ 重叠；快照升级 b20"
+        "起点免费章优先 App V2，VIP 章优先 majax，保留多路回退。翻页按主评 ID 去重，失败可重试，支持分批追加和补查其他来源",
+        "App 使用官方推荐、热门、最新。网页保留推荐顺序，热门和最新对已加载主评按赞数或时间排序，切换复用数据",
+        "楼中楼保留预览，按根评论匹配并合并分页回复，支持 H5 兜底。保留 beta3 的番茄修复和起点气泡样式"
       ],
-      "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14103",
-      "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=14103",
-      "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14103",
+      "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14104",
+      "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=14104",
+      "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14104",
       "detailUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/rss/data/details/beta/qidian-next.json",
-      "versionCode": 14103,
-      "sha256": "6c66a31d3281be677c77a298f2ce3266190fd873cc7084d5e45d628a06c17345",
+      "versionCode": 14104,
+      "sha256": "2f2342171c765277a9fdad067313f627482526e1239f386e637fc9a0bfc56f87",
       "sourcePath": "sources/novel/qidian-next/qidian-next-beta.json",
       "bookSourceUrl": "https://m.qidian.com/?qf_source=qidian_next_8d7"
     }
@@ -253,5 +251,5 @@
     "comic": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/subscription/comic.json",
     "rss": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/subscription/rss.json"
   },
-  "generatedAt": "2026-12-30T14:42:03.378Z"
+  "generatedAt": "2026-12-30T15:33:18.578Z"
 }
