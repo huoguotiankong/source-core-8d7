@@ -1,16 +1,16 @@
 {
   "kind": "source",
   "title": "🌈 聚合阅读 · Beta",
-  "summary": "Beta 1.4.1-beta2 改用起点段评服务端三排序，修正章名最新列表滞后，支持配图连续翻页。",
+  "summary": "Beta 1.4.1-beta3 修复番茄评论图片/头像 HEIC 裂图、回复丢失与假加载按钮、总数与章评分页断链及弹窗缩放；起点章名气泡改为统一紧凑比例并支持 999+，热评条按视觉宽度截断防重叠。",
   "badges": [
     "Beta",
-    "1.4.1-beta2",
-    "起点段评"
+    "1.4.1-beta3",
+    "番茄评论"
   ],
   "sections": [
     {
       "title": "本版更新",
-      "text": "章名和正文段评按默认、热门、最新分别请求，每页取 50 条，分批显示并按评论 ID 去重，切换排序重置分页；配图使用独立接口返回的总数与列表，滚动或点击加载后续图片，失败可重试原页；《诡秘之主》首章实测最新时间恢复。配图计数、默认及热门名次仍与官方截图有差异"
+      "text": "番茄评论/回复专用参数下发 os_api=26/os_version=8.0，消除 HEIC 裂图并兼容多字段去重、no-referrer 与图片失败点击重试；头像失败回退首字圆标防止错位缩进；番茄段评/章末回复默认传 comment_type=1（空时兜底 null）修复带图评论丢楼中楼；章评有 endIdx=10000 时优先走新版接口并修复游标第 2 页断链；严格校验 hasMore 与 nextCursor，修复假「加载更多回复」按钮；番茄评论补齐 cli.total 真实总数、锁定 viewport 防误缩放、修复 scrollHeight 计算与底部按钮禁用态；起点章名暖金气泡改为统一紧凑 viewBox 48×36（方案 A），超过 999 显示 999+，全部 5 套 SVG 皮肤升级 3 档字号防溢出；起点热评条改为按全角/半角视觉宽度截断（上限 18.5），消除长热评与右侧 ♡ 999+ 重叠；快照升级 b20"
     },
     {
       "title": "版本状态",
@@ -21,7 +21,7 @@
       "text": "从本订阅页重新导入/更新即可覆盖现有 🌈 聚合阅读 · Beta。"
     }
   ],
-  "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14102",
-  "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=14102",
-  "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14102"
+  "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14103",
+  "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=14103",
+  "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14103"
 }
