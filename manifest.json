@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "source-core-8d7",
-  "updatedAt": "2026-12-30T15:49:28.075Z",
+  "updatedAt": "2026-12-30T16:03:08.624Z",
   "channels": {
     "stable": {
       "catalog": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/subscription/stable.json",
@@ -219,11 +219,11 @@
       "artifactType": "bookSource",
       "id": "qidian-next-beta",
       "name": "🌈 聚合阅读 · Beta",
-      "summary": "Beta 1.4.1-beta5 修复起点章名气泡点击加载失败，区分章名段评和本章说。",
+      "summary": "Beta 1.4.1-beta6 仅在起点摘要有独立章名段评时显示气泡，章末本章说独立保留。",
       "icon": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/assets/juhe-yuedu-icon.svg",
       "channel": "beta",
-      "version": "1.4.1-beta5",
-      "updatedAt": "2026-12-30T15:49:28.075Z",
+      "version": "1.4.1-beta6",
+      "updatedAt": "2026-12-30T16:03:08.624Z",
       "tags": [
         "聚合阅读",
         "四主页",
@@ -232,16 +232,16 @@
         "测试版"
       ],
       "changelog": [
-        "有独立章名段评时保留原入口，使用本章说数量时直接打开本章说",
-        "兼容旧章名气泡，修复快速摘要遗漏章名段评",
-        "本章说按主评合并同组回复，重复页停止加载"
+        "章名气泡仅使用独立章名段评计数，保留多接口兜底",
+        "取消章名与本章说互相代替，章末单独加载、排序和重试",
+        "更新正文气泡快照，避免复用旧版入口"
       ],
-      "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14105",
-      "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=14105",
-      "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14105",
+      "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14106",
+      "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=14106",
+      "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14106",
       "detailUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/rss/data/details/beta/qidian-next.json",
-      "versionCode": 14105,
-      "sha256": "4fbc3e046631fd92a662e8cda10bcb71a54d67e26850e07519edaf449bd21035",
+      "versionCode": 14106,
+      "sha256": "321d0c1d8569ea018f19f16bed300e678c826e8cac2bdda2a1103cb4492726a2",
       "sourcePath": "sources/novel/qidian-next/qidian-next-beta.json",
       "bookSourceUrl": "https://m.qidian.com/?qf_source=qidian_next_8d7"
     }
@@ -251,5 +251,5 @@
     "comic": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/subscription/comic.json",
     "rss": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/subscription/rss.json"
   },
-  "generatedAt": "2026-12-30T15:49:28.075Z"
+  "generatedAt": "2026-12-30T16:03:08.624Z"
 }
