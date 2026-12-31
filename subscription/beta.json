@@ -2,16 +2,16 @@
   "schemaVersion": 1,
   "channel": "beta",
   "name": "测试版",
-  "updatedAt": "2026-12-31T11:36:15.752Z",
+  "updatedAt": "2026-12-31T15:46:14.642Z",
   "items": [
     {
       "id": "qidian-next-beta",
       "name": "🌈 聚合阅读 · Beta",
-      "summary": "Beta 1.4.1-beta12 修复同作者与推书卡片点击只复制 ID 的问题。",
+      "summary": "Beta 1.4.1-beta13 同作者与推书改为直接打开聚合阅读书籍详情。",
       "icon": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/assets/juhe-yuedu-icon.svg",
       "channel": "beta",
-      "version": "1.4.1-beta12",
-      "updatedAt": "2026-12-31T11:36:15.752Z",
+      "version": "1.4.1-beta13",
+      "updatedAt": "2026-12-31T15:46:14.642Z",
       "tags": [
         "聚合阅读",
         "四主页",
@@ -20,15 +20,15 @@
         "测试版"
       ],
       "changelog": [
-        "点击作者作品、书友推荐或同类精选的封面与书名，优先按起点 ID 搜索",
-        "保留独立复制 ID 和复制书名按钮，增加操作提示和起点详情入口"
+        "作者其他作品、书友还看过、同类精选优先使用当前聚合阅读书源打开阅读器原生详情",
+        "取消搜索和网页跳转，保留独立复制按钮，不支持原生跳转时在弹窗内提示"
       ],
-      "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14112",
-      "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=14112",
-      "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14112",
+      "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14113",
+      "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=14113",
+      "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14113",
       "detailUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/rss/data/details/beta/qidian-next.json",
-      "versionCode": 14112,
-      "sha256": "4ddaec1c5405459a89c5cdc03583496e771b1470a857885ca6d7f7756b6a197f",
+      "versionCode": 14113,
+      "sha256": "146d8592b14f923362b167e1a828226d6c3c92dcac18103443fc1dfe8e44eea0",
       "sourcePath": "sources/novel/qidian-next/qidian-next-beta.json",
       "bookSourceUrl": "https://m.qidian.com/?qf_source=qidian_next_8d7"
     },
@@ -124,5 +124,5 @@
       "detailUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/rss/data/details/beta/wanxiang.json"
     }
   ],
-  "generatedAt": "2026-12-31T11:36:15.752Z"
+  "generatedAt": "2026-12-31T15:46:14.642Z"
 }
