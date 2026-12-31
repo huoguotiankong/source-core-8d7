@@ -1,3 +1,9 @@
+## 2027-01-01 · 聚合阅读 1.4.1-beta14 · 同作者推书使用 MAX 站内链接
+- 推书卡片改用阅读 MAX 的 legado://import/addToBookshelf 协议，传入当前聚合阅读书源标识。移除 beta13 的原生跳转脚本，保留复制 ID、复制书名，不打开搜索或官方网页。
+- 核对阅读 MAX 3.26.123121 的 [弹窗链接处理](https://github.com/Suml-1/Legado_Max/blob/fc6bc7a3b9477ecb237d289133b0c6cc71fd9e84/app/src/main/java/io/legado/app/ui/widget/dialog/BottomWebViewDialog.kt) 和 [详情打开流程](https://github.com/Suml-1/Legado_Max/blob/fc6bc7a3b9477ecb237d289133b0c6cc71fd9e84/app/src/main/java/io/legado/app/ui/association/AddToBookshelfDialog.kt)。已存在的书籍按地址打开，新书走详情解析和搜索记录保存，不自动加入书架。
+- Edge 模拟触摸三组推书卡片及两个复制按钮，拦截链接检查 origin、书名特殊字符和书籍 ID，使用样例数据执行书源详情初始化。未在安卓真机验证页面跳转。
+- SHA-256 为 f64c871415f30cc137ff49b9a6986bd4545d32678afff150ce5d254581372610，1802095 bytes，versionCode 14114。
+
 ## 2026-12-31 · 聚合阅读 1.4.1-beta13 · 推书直达站内详情
 - 作者其他作品、书友还看过、同类精选优先使用当前聚合阅读书源打开阅读器原生详情。取消搜索和网页跳转，保留独立复制按钮，不支持原生跳转时在弹窗内提示。
 - 对照 [阅读 R 原生详情传参](https://github.com/refgd/legado/blob/accef33f047d6b3236a9e4291fec4fee2a575fbb/app/src/main/java/io/legado/app/ui/book/SearchBookOpenHelper.kt)，使用当前详情页的弱引用和书源标识。通过 WebView run 桥接，限定本次列表内的书籍 ID。
