@@ -1,3 +1,9 @@
+## 2027-01-01 · 聚合阅读 1.4.1-beta15 · 推书弹窗与角色档案
+- 固定推书弹窗底部，窄屏两列，保留站内链接与复制操作。调整角色档案布局，星耀守护按角色单独加载，展示等级、星耀值、守护人数和可用的升级进度，失败可重试。
+- 实测《千秋契》lookfor 和 v1/bookrole/starinfo，按字符串保留角色 ID。角色总值取 RoleStar.RoleStarValue 或 TotalNum，避免混用榜单数值、比心和总值。金绛云 661 星耀值、93 位守护者，慕寻真 2289151 星耀值、2709 位守护者，数值随时间变化。
+- Edge 模拟触摸，回放接口响应验证跨角色切换、重复点击、错配重试及推书链接和复制操作。安卓原生弹窗与桥接仍待真机确认。
+- SHA-256 为 7595ad32543bb73624d70f3d9039399039dde2c8ad809db50f328269324f1d48，1804918 bytes，versionCode 14115。
+
 ## 2027-01-01 · 聚合阅读 1.4.1-beta14 · 同作者推书使用 MAX 站内链接
 - 推书卡片改用阅读 MAX 的 legado://import/addToBookshelf 协议，传入当前聚合阅读书源标识。移除 beta13 的原生跳转脚本，保留复制 ID、复制书名，不打开搜索或官方网页。
 - 核对阅读 MAX 3.26.123121 的 [弹窗链接处理](https://github.com/Suml-1/Legado_Max/blob/fc6bc7a3b9477ecb237d289133b0c6cc71fd9e84/app/src/main/java/io/legado/app/ui/widget/dialog/BottomWebViewDialog.kt) 和 [详情打开流程](https://github.com/Suml-1/Legado_Max/blob/fc6bc7a3b9477ecb237d289133b0c6cc71fd9e84/app/src/main/java/io/legado/app/ui/association/AddToBookshelfDialog.kt)。已存在的书籍按地址打开，新书走详情解析和搜索记录保存，不自动加入书架。
