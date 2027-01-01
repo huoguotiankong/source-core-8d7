@@ -1,16 +1,16 @@
 {
   "kind": "source",
   "title": "🌈 聚合阅读 · Beta",
-  "summary": "Beta 1.4.2-beta4 修复七猫文字书漏搜。",
+  "summary": "Beta 1.4.2-beta5 加快起点详情、正文气泡和段评加载。",
   "badges": [
     "Beta",
-    "1.4.2-beta4",
+    "1.4.2-beta5",
     "同作者与推书"
   ],
   "sections": [
     {
       "title": "本版更新",
-      "text": "修复七猫搜索和换源漏掉附带听书专辑的文字小说，继续过滤纯音频和短剧"
+      "text": "起点详情复用页面解析结果，并发补充资料，减少慢请求等待；正文按章读取气泡样式，短时复用段评计数；推荐和热门段评首屏在内存保留30秒，最新排序不使用该缓存"
     },
     {
       "title": "版本状态",
@@ -21,7 +21,7 @@
       "text": "从本订阅页重新导入/更新即可覆盖现有 🌈 聚合阅读 · Beta。"
     }
   ],
-  "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14204",
-  "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=14204",
-  "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14204"
+  "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14205",
+  "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=14205",
+  "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14205"
 }
