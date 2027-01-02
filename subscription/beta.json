@@ -2,34 +2,34 @@
   "schemaVersion": 1,
   "channel": "beta",
   "name": "测试版",
-  "updatedAt": "2027-01-02T08:35:29.665Z",
+  "updatedAt": "2027-01-02T10:14:42.122Z",
   "items": [
     {
       "id": "qidian-next-beta",
       "name": "🌈 聚合阅读 · Beta",
-      "summary": "Beta 1.4.2-beta12 起点角色卡新增档案、星耀守护和衍生三栏，补全角色目录、关系、大事记和卡牌。",
+      "summary": "Beta 1.4.3-beta1 书源瘦身与 Rhino 加载优化：外层常驻 JS 缩减 42.9%，启动 IIFE 由 41 降至 24，总体积由 1.82MB 降至 1.56MB。",
       "icon": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/assets/juhe-yuedu-icon.svg",
       "channel": "beta",
-      "version": "1.4.2-beta12",
-      "updatedAt": "2027-01-02T08:35:29.665Z",
+      "version": "1.4.3-beta1",
+      "updatedAt": "2027-01-02T10:14:42.122Z",
       "tags": [
         "聚合阅读",
         "四主页",
-        "角色档案",
-        "星耀守护",
+        "性能优化",
+        "瘦身",
         "测试版"
       ],
       "changelog": [
-        "按需补充角色资料、关系预览、精彩大事记、标签和角色卡牌，目录可加载更多角色",
-        "区分本周与历史星耀值，展示周榜、最强助力、角色圈及守护规则",
-        "衍生作品支持按类型和热度或最新筛选、翻页去重、图片放大和音视频播放"
+        "拆出 runtime_diag / catalog / ui_panels / bookinfo_parse 4 个懒加载模块（29→33），外层常驻 JS 590KB→337KB（-42.9%），启动期顶层 IIFE 41→24",
+        "升级 qfModuleUnpackV41 为 8KB ByteArrayOutputStream 缓冲解压（异常回退 Scanner）；移除启动期 QF_MOD85_MANIFEST 遍历 IIFE 改为惰性构建",
+        "对全部 JS（排除 qimao_emoji）执行词法安全去注释与行空白压缩，总 JSON 由 1,820,094B 降至 1,558,307B（-14.4%），完整保留 103 枚七猫离线表情与全部功能"
       ],
-      "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14212",
-      "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=14212",
-      "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14212",
+      "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14301",
+      "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=14301",
+      "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14301",
       "detailUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/rss/data/details/beta/qidian-next.json",
-      "versionCode": 14212,
-      "sha256": "4567aadeb5df088706d130a364c2b54b5b7f209ab545cbfae9e39d21ccf95c93",
+      "versionCode": 14301,
+      "sha256": "2b46ca6bd2975fb9e0608d8e9aff7a327d15d1c45910e0e768daf6c03d94103d",
       "sourcePath": "sources/novel/qidian-next/qidian-next-beta.json",
       "bookSourceUrl": "https://m.qidian.com/?qf_source=qidian_next_8d7"
     },
@@ -125,5 +125,5 @@
       "detailUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/rss/data/details/beta/wanxiang.json"
     }
   ],
-  "generatedAt": "2027-01-01T09:43:17.755Z"
+  "generatedAt": "2027-01-02T10:14:42.122Z"
 }

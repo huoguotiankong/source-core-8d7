@@ -1,3 +1,12 @@
+## 2027-01-02 · 聚合阅读 1.4.3-beta1 · 书源瘦身与 Rhino 加载优化
+
+- 基于 `1.4.2-beta12`（`437cf4a`，功能零删减，保留 103 枚七猫离线表情与 Stable `1.4.2` 不变），聚焦 Rhino 启动解析开销与单文件体积治理。
+- **懒加载拆分（29 → 33 模块）**：将 `runtime_diag`（54KB/24KB gz）、`catalog`（73KB/28KB gz）、`ui_panels`（44KB/20KB gz）、`bookinfo_parse`（17KB/8KB gz）从外层 `jsLib` 移入 `QF_MOD38_PACK`，外层仅保留单行代理函数与轻量 `QF_CatalogReport` 存储代理（键 `qf_catalog_report_v41`）。
+- **Rhino 热路径优化**：`qfModuleUnpackV41` 升级为 8KB `ByteArrayOutputStream` 缓冲解压（异常自动回退 `Scanner("\\A")`）；移除启动期 `QF_MOD85_MANIFEST` 遍历 IIFE，改为 `qfMod85ManifestEnsure()` 惰性构建并在模块释放前记录元数据；保持 `eval` 作用域不变以确保 Rhino 词法访问安全。
+- **词法安全压缩**：在不重命名任何标识符、不合并 ASI 换行的前提下，去除外层 `jsLib`、32 个 JS 懒加载模块（排除 `qimao_emoji`）、`ruleBookInfo.init` 与 `loginUrl` 的注释、缩进与空行。
+- **量化对比**：总 JSON `1,820,094 → 1,558,307 bytes`（`-14.4%`）；外层常驻 `jsLib` `590,037 → 337,122 chars`（`-42.9%`）；启动期顶层 IIFE `41 → 24`；`ruleBookInfo.init` `37,815 → 36,040 chars`；`loginUrl` `29,445 → 27,598 chars`。
+- SHA-256 为 2b46ca6bd2975fb9e0608d8e9aff7a327d15d1c45910e0e768daf6c03d94103d，1558307 bytes，versionCode 14301。待阅读 MAX 安卓真机验证冷启动与各面板打开耗时。
+
 ## 2027-01-02 · 聚合阅读正式版 1.4.2
 
 - 由 `1.4.2-beta12`（`437cf4a`）原样晋升，书源地址保持不变，正式版归入小说分组；全部 29 个懒加载模块字节级一致。
