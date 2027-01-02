@@ -1,16 +1,16 @@
 {
   "kind": "source",
   "title": "🌈 聚合阅读 · Beta",
-  "summary": "Beta 1.4.2-beta8 参考起点段评清爽三栏排版，统一美化 QQ（晴空星海蓝）、七猫（暖阳橘猫）、番茄（暖珊瑚红）评论界面并保留各自特色与全部原有交互。",
+  "summary": "Beta 1.4.2-beta9 精简重建 QQ 阅读评论样式表，修复历史层叠冲突与点赞图标填充问题，补齐 no-referrer 与灯箱返回键。",
   "badges": [
     "Beta",
-    "1.4.2-beta8",
-    "评论UI"
+    "1.4.2-beta9",
+    "QQ段评"
   ],
   "sections": [
     {
       "title": "本版更新",
-      "text": "QQ 阅读（review_qq · 晴空星海蓝）：对齐起点清爽三栏排版、1px 细线连续列表、蓝色渐变笔触下划线、精简方框「文」与半圆主题图标、右侧竖排线性点赞、左竖线缩进楼中楼、长按评论复制提示及长按栏标题查看诊断，保留液态玻璃模式；七猫（qimao_home · 暖阳橘猫）：温润米白纸感连续列表、橘猫标与精简顶栏、琥珀金笔触「热门|最新」切换与神评猫耳微书签、右侧竖排点赞、头像失败首字兜底、左竖线缩进楼中楼、长按复制提示、灯箱返回键及回到顶部，保留全套身份徽章与表情包；番茄（fanqie_home · 暖珊瑚红）：纯白/暖炭连续列表、精简番茄顶栏与评分卡片、作者评论珊瑚细线与头像光环、右侧竖排线性点赞、左竖线缩进楼中楼、长按复制提示及回到顶部，完整保留 HEIC/重试/回复/游标修复与原文偏好记忆"
+      "text": "精简重建 review_qq 评论页样式表（移除 4 层历史冲突样式，单一清爽源），修复吸顶栏、居中蓝色笔触下划线、引用卡片、连续分隔线列表及楼中楼在各宽度/暗色/液态玻璃模式下的层叠错乱；修复 QQ LIKE_SVG 缺少 fill=\"none\" stroke=\"currentColor\" 导致点赞图标实心变黑的问题，统一为起点同款 20px/13px 线性镂空图标；补齐 QQ 评论配图与灯箱 referrerpolicy=\"no-referrer\"，新增灯箱返回键逐级回退（#qq-lb），其余 28 个模块及正式版 1.4.1 未动"
     },
     {
       "title": "版本状态",
@@ -21,7 +21,7 @@
       "text": "从本订阅页重新导入/更新即可覆盖现有 🌈 聚合阅读 · Beta。"
     }
   ],
-  "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14208",
-  "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=14208",
-  "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14208"
+  "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14209",
+  "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=14209",
+  "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14209"
 }
