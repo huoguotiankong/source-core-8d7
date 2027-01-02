@@ -2,16 +2,16 @@
   "schemaVersion": 1,
   "channel": "stable",
   "name": "正式版",
-  "updatedAt": "2026-12-31T17:49:59.323Z",
+  "updatedAt": "2027-01-02T09:40:12.429Z",
   "items": [
     {
       "id": "qidian-next",
       "name": "🌈 聚合阅读",
-      "summary": "正式版 1.4.1 优化四主页段评、起点书评和书友圈，新增角色星耀守护与同作者作品站内跳转。",
+      "summary": "正式版 1.4.2 全面升级四主页评论 UI、聚合搜索与换源速度，并优化起点书友圈分类、精选书评及角色档案。",
       "icon": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/assets/juhe-yuedu-icon.svg",
       "channel": "stable",
-      "version": "1.4.1",
-      "updatedAt": "2026-12-31T17:49:59.323Z",
+      "version": "1.4.2",
+      "updatedAt": "2027-01-02T09:40:12.429Z",
       "tags": [
         "聚合阅读",
         "四主页",
@@ -22,18 +22,17 @@
         "MAX适配"
       ],
       "changelog": [
-        "段评随书籍主页切换，统一章名与正文气泡样式，精简章末入口和作品资料",
-        "优化起点段评连续翻页、去重、楼中楼回复和推荐评论，章名段评与章末本章说独立显示",
-        "更新起点书评、书友圈和角色档案，按需加载星耀守护数据",
-        "同作者作品和推荐书籍支持在阅读 MAX 内打开详情，调整推书弹窗底部布局",
-        "修复番茄评论图片、回复及分页问题"
+        "四主页评论 UI 全面升级：对齐起点三栏排版美化 QQ / 七猫 / 番茄评论页与章末入口，跨段/跨章记住原文开关偏好",
+        "搜索与换源优化：主页限定当前平台，阅读搜索与换源聚合四平台并标注来源；修复七猫文字书漏搜与万相跨页缺文，加快切源和起点详情/章节/段评加载",
+        "起点社区体验升级：书友圈按书动态生成分类与子分类、精华逐帖校验与独立翻页去重；修复「精选书评」直连按书独立官方 V2 书评分类并恢复置顶/打赏栏",
+        "起点角色卡升级：新增档案、星耀守护与衍生作品三栏，支持目录补全、关系预览、大事记、卡牌及音视频衍生"
       ],
-      "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next.json?v=14100",
-      "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next.json?v=14100",
-      "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next.json?v=14100",
+      "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next.json?v=14200",
+      "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next.json?v=14200",
+      "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next.json?v=14200",
       "detailUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/rss/data/details/stable/qidian-next.json",
-      "versionCode": 14100,
-      "sha256": "9aa20751a95dedbd521ded2032b04413cf6f52d2983fc0e63b59c8dad5ad70a1",
+      "versionCode": 14200,
+      "sha256": "4921b70bc2a5c0d76684bf22363894c18223cdced1b8e1898f82c04f7e090966",
       "sourcePath": "sources/novel/qidian-next/qidian-next.json",
       "bookSourceUrl": "https://m.qidian.com/?qf_source=qidian_next_8d7"
     },
@@ -103,5 +102,5 @@
       "type": "comic"
     }
   ],
-  "generatedAt": "2026-12-31T17:49:59.323Z"
+  "generatedAt": "2027-01-02T09:40:12.429Z"
 }
