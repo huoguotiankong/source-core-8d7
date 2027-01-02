@@ -1,3 +1,9 @@
+## 2027-01-03 · 聚合阅读 1.4.4-beta3 · 修复 QQ 浏览器检测源与 VIP 试读截断漏检
+- 基于 `1.4.4-beta2`（`9f195ce`），仅修改懒加载模块 `preferred_qq`，其余 **34 个懒加载模块**及 Stable `1.4.3` 字节级不变。
+- **正文拦截试读截断**：新增 `qfQQ50Inspect` 检查 `ads-read` 返回的 `Code` / `ErrMsg`（如 `Code=15 ads read is not supported`）及省略号试读残缺特征，杜绝返回 40–53 字试读残缺文本，立即触发自动切源；命中后记忆 `bind.noAdsVip = true` 0ms 跳过后续付费章。
+- **检测源实测尾章/VIP章**：`qfProbeBookV129` 不再只看目录存在，跳过末尾免费抽奖/公告后实测最后一个 VIP 章（全本免费书测有效尾章）正文完整性，准确拦截「后续VIP章仅试读(N章不可读)」的书籍。
+- SHA-256 为 01507925f061ab7d46c4c0f33989e4724aec4a8ec61c0c2bfbaf18eee3c6879f，1657921 bytes，versionCode 14403。待安卓真机复测。
+
 ## 2027-01-03 · 聚合阅读 1.4.4-beta2 · 修复「账号管理」白屏与动作回传
 - 基于 `1.4.4-beta1`（`451f91d`），仅修改 `weread_home` 与 `loginUrl`，其余 **34 个懒加载模块**及 Stable `1.4.3` 字节级不变。
 - **修复账号管理白屏**：`data:text/html` 页面改用标准 3 参 `startBrowserAwait(pageUrl, title, false)` 并去除 `base64Encode` 换行符，补齐异常 Toast；同步修复 `weread_home` 中 `wrAwaitBrowserHtml` 对 `data:` URL 误传 4 参的问题。
