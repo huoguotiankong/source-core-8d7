@@ -1,16 +1,16 @@
 {
   "kind": "source",
   "title": "🌈 聚合阅读 · Beta",
-  "summary": "Beta 1.4.4-beta3 修复 QQ 浏览器检测源与 VIP 试读截断漏检：精准拦截 ads-read Code=15 与省略号试读残缺正文，查可用源改为实测末尾 VIP/尾章完整性。",
+  "summary": "Beta 1.4.4-beta4 为 STV 替换源新增书籍可用性检测与尾章正文实测（含作者校验、章节指纹、密钥检查与净化字数验证），避免误绑定后加载失败。",
   "badges": [
     "Beta",
-    "1.4.4-beta3",
-    "QQ浏览器修复"
+    "1.4.4-beta4",
+    "STV检测"
   ],
   "sections": [
     {
       "title": "本版更新",
-      "text": "修复 QQ 浏览器正文中后期 VIP 章节试读截断误当完整正文返回的 Bug：新增 qfQQ50Inspect 统一校验 ads-read 返回的 Code/ErrMsg（拦截 Code=15 ads read is not supported 等）及试读省略号截断特征，立即抛错触发自动切源；新增本书级 noAdsVip 快速跳过标记：当某书 VIP 章节首次命中 Code=15 后自动记忆，后续付费章 0ms 直接跳过试读请求并切源，提升阅读切源速度；升级 QQ 浏览器 qfProbeBookV129（查本书可用源）：不再仅查搜索与目录存在，改为跳过末尾免费抽奖/公告后实测最后一个 VIP 章（全本免费书测有效尾章）正文完整性，精准标出「后续VIP章仅试读(N章不可读)」并标记不可用；保留 1.4.4-beta2 的评论高度自定义（默认 80%）与统一账号管理修复；仅修改 preferred_qq，其余 34 个懒加载模块与正式版 1.4.3 字节级未动"
+      "text": "为 fallback_stv 新增 qfProbeBookV129 书籍与尾章正文实测：未填密钥 0ms 返回提示；起点书直连目录快路、非起点书走搜索匹配并加固同名异作者校验与章节指纹校验；跳过末尾抽奖/请假/公告后实测真实尾章正文并验证净化后有效字数，精准拦截密钥无效/未收录/锁定失败；「🔍 查本书可用源」接入 STV（手动标签）：新增独立按钮「🔍 检测 STV 本书可用性（含尾章正文实测）」支持单独快速测活，同时随「检测兜底源 + STV」与「刷新全部源」自动检测，实测通过可直接点「锁定此源」；保留 1.4.4-beta3 的 QQ 浏览器 VIP 试读截断拦截、1.4.4-beta2 统一账号管理修复与评论高度自定义（默认 80%）；仅修改 fallback_stv 与 ui_panels，其余 33 个懒加载模块与正式版 1.4.3 字节级未动"
     },
     {
       "title": "版本状态",
@@ -21,7 +21,7 @@
       "text": "从本订阅页重新导入/更新即可覆盖现有 🌈 聚合阅读 · Beta。"
     }
   ],
-  "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14403",
-  "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=14403",
-  "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14403"
+  "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14404",
+  "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=14404",
+  "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14404"
 }
