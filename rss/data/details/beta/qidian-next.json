@@ -10,7 +10,7 @@
   "sections": [
     {
       "title": "本版更新",
-      "text": "修复 qfOfficialMapCircleSet 丢弃 shuPingId、topPosts、donateMsgs 的问题，恢复「精选书评」直连各书独立官方 V2 书评分类及书友圈置顶/打赏栏；在 circle 模块补齐从 PostCategoryList / PostCategoryListV2「书评」项提取精确字符串 JsId 的兜底，并在 categoryMeta 与 view 层安全透传；qfBookInfoOpenBookReviewV132 默认筛选标为「书评」；普通讨论兜底分页参数对齐 subCategoryId/pg/pz 并增加新增条数防重复循环保护。"
+      "text": "修复 qfOfficialMapCircleSet 丢弃 shuPingId、topPosts、donateMsgs 的问题，恢复「精选书评」直连各书独立官方 V2 书评分类及书友圈置顶/打赏栏；在 circle 模块补齐从 PostCategoryList / PostCategoryListV2「书评」项提取精确字符串 JsId 的兜底，并在 categoryMeta 与 view 层安全透传；qfBookInfoOpenBookReviewV132 默认筛选标为「书评」；普通讨论兜底分页参数对齐 subCategoryId/pg/pz 并增加新增条数防重复循环保护"
     },
     {
       "title": "版本状态",
