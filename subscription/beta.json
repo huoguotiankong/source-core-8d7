@@ -2,34 +2,34 @@
   "schemaVersion": 1,
   "channel": "beta",
   "name": "测试版",
-  "updatedAt": "2027-01-02T08:19:47.136Z",
+  "updatedAt": "2027-01-02T08:35:29.665Z",
   "items": [
     {
       "id": "qidian-next-beta",
       "name": "🌈 聚合阅读 · Beta",
-      "summary": "Beta 1.4.2-beta11 修复「精选书评」未透传 ShuPingId 导致无法接入按书独立官方 V2 书评分类的问题，补齐书评 ID 兜底并保留书友圈置顶与打赏栏。",
+      "summary": "Beta 1.4.2-beta12 起点角色卡新增档案、星耀守护和衍生三栏，补全角色目录、关系、大事记和卡牌。",
       "icon": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/assets/juhe-yuedu-icon.svg",
       "channel": "beta",
-      "version": "1.4.2-beta11",
-      "updatedAt": "2027-01-02T08:19:47.136Z",
+      "version": "1.4.2-beta12",
+      "updatedAt": "2027-01-02T08:35:29.665Z",
       "tags": [
         "聚合阅读",
         "四主页",
-        "精选书评",
-        "书友圈",
+        "角色档案",
+        "星耀守护",
         "测试版"
       ],
       "changelog": [
-        "修复 qfOfficialMapCircleSet 丢弃 shuPingId、topPosts、donateMsgs 的问题，恢复「精选书评」直连各书独立官方 V2 书评分类及书友圈置顶/打赏栏",
-        "在 circle 模块补齐从 PostCategoryList / PostCategoryListV2「书评」项提取精确字符串 JsId 的兜底，并在 categoryMeta 与 view 层安全透传",
-        "qfBookInfoOpenBookReviewV132 默认筛选标为「书评」；普通讨论兜底分页参数对齐 subCategoryId/pg/pz 并增加新增条数防重复循环保护"
+        "按需补充角色资料、关系预览、精彩大事记、标签和角色卡牌，目录可加载更多角色",
+        "区分本周与历史星耀值，展示周榜、最强助力、角色圈及守护规则",
+        "衍生作品支持按类型和热度或最新筛选、翻页去重、图片放大和音视频播放"
       ],
-      "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14211",
-      "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=14211",
-      "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14211",
+      "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14212",
+      "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=14212",
+      "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14212",
       "detailUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/rss/data/details/beta/qidian-next.json",
-      "versionCode": 14211,
-      "sha256": "9a911ca40e3a20264e80f0e578b04799def17a86d5fc037298c730da55cebebd",
+      "versionCode": 14212,
+      "sha256": "4567aadeb5df088706d130a364c2b54b5b7f209ab545cbfae9e39d21ccf95c93",
       "sourcePath": "sources/novel/qidian-next/qidian-next-beta.json",
       "bookSourceUrl": "https://m.qidian.com/?qf_source=qidian_next_8d7"
     },
