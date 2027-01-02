@@ -2,40 +2,40 @@
   "schemaVersion": 1,
   "channel": "stable",
   "name": "正式版",
-  "updatedAt": "2027-01-02T17:38:06.958Z",
+  "updatedAt": "2027-01-02T18:12:58.455Z",
   "items": [
     {
       "id": "qidian-next",
       "name": "🌈 聚合阅读",
-      "summary": "正式版 1.4.3 新增微信读书主页与「墨韵青松」评论体系、独立手动 STV 正文替换源与广告净化，并优化 QQ 评论页与加载性能。",
+      "summary": "正式版 1.4.4 新增评论页面高度自定义（40%–100%，默认 80%）、统一账号管理（整合微信读书登录与 STV 密钥），修复 QQ 浏览器 VIP 试读截断漏检并新增 STV 尾章正文实测。",
       "icon": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/assets/juhe-yuedu-icon.svg",
       "channel": "stable",
-      "version": "1.4.3",
-      "updatedAt": "2027-01-02T17:38:06.958Z",
+      "version": "1.4.4",
+      "updatedAt": "2027-01-02T18:12:58.455Z",
       "tags": [
         "聚合阅读",
         "五主页",
         "正式版",
-        "微信读书",
-        "STV替换源",
-        "QQ阅读",
-        "MAX适配"
+        "评论高度自定义",
+        "账号管理",
+        "QQ浏览器修复",
+        "STV检测"
       ],
       "changelog": [
-        "性能优化与架构瘦身：优化 Rhino 懒加载与解压开销，提升多主页切换、目录与正文加载速度",
-        "QQ 阅读评论页升级：对齐起点三栏排版与平铺楼中楼，补齐筛选计数、内联回复对象、相对时间与配图适配",
-        "新增微信读书主页（五主页）：支持 14 榜单与 21 分类免登录浏览、五平台聚合搜索与 wr:ID 直达、正文替换 + 官方加密直读双通道、全新「墨韵青松」评论 UI 与章评入口，并完善扫码/游客登录与双层凭证持久化",
-        "新增独立手动 STV 正文替换源：书籍变量 40 / 兜底源→STV 手动启用（不参与自动轮询），提供「🔑 STV替换源 · 密钥设置」面板、密钥错误拦截与正文推广广告自动净化"
+        "评论页面高度自由自定义：支持 40%–100% 滑块 / 数值输入 / 快捷预设调节，未修改默认 80%，五平台通用（同步修复微信读书评论页读取高度）；入口覆盖「评论显示」「界面提示」「快捷面板」",
+        "统一「🔐 账号管理」面板：将微信读书登录（扫码/游客/验证/折叠抓包/退出）与 STV 密钥设置（输入/清空/域名/保存/测试）全部整合进账号管理，精简登录页为 11 项对称布局并修复 data:text/html 白屏与回传",
+        "QQ 浏览器检测与截断修复：拦截 ads-read Code=15 及试读省略号残缺正文并立即自动切源，缓存本书 noAdsVip 快速跳过后续付费章；查可用源改为实测末尾 VIP/尾章正文完整性",
+        "STV 替换源书籍检测与尾章实测：查可用源支持单独一键检测 STV 及随兜底源/全源自动检测，含起点直连快路、非起点书同名异作者严格过滤、章节指纹与真实尾章净化净字数校验"
       ],
-      "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next.json?v=14300",
-      "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next.json?v=14300",
-      "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next.json?v=14300",
+      "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next.json?v=14400",
+      "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next.json?v=14400",
+      "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next.json?v=14400",
       "detailUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/rss/data/details/stable/qidian-next.json",
-      "versionCode": 14300,
-      "sha256": "44e4663009b0dcdd2c603c69c1f8e761bc6e6915d639d61dddf2e00563f40252",
+      "versionCode": 14400,
+      "sha256": "f4889a03feba1909c7359f93113457600e07a9e0c9cf0bfc105f8d18ba859fdb",
       "sourcePath": "sources/novel/qidian-next/qidian-next.json",
       "bookSourceUrl": "https://m.qidian.com/?qf_source=qidian_next_8d7",
-      "size": 1637313
+      "size": 1659454
     },
     {
       "id": "picacg",
