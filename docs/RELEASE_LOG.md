@@ -1,3 +1,11 @@
+## 2027-01-02 · 聚合阅读 1.4.2-beta11 · 精选书评接入按书书评分类
+
+- 根因：外层 `jsLib` 的 `qfOfficialMapCircleSet(raw)` 映射圈子数据时漏掉了 `shuPingId`、`topPosts`、`donateMsgs`，导致 `qfCircleView` 读取 `legacy.shuPingId` 恒为空，所有作品点击「📖 精选书评」都误判为无独立官方 V2 书评分类（`ShuPingId=0`），且普通书友圈的置顶与打赏栏一并丢失。
+- 修复：在 `qfOfficialMapCircleSet` 顶层与 `legacy` 中透传 `shuPingId`、`topPosts`、`donateMsgs`；`qfBookInfoOpenBookReviewV132` 的 `defaultFilter` 改为 `"书评"`；在 `circle` 模块新增 `qfCircleExtractShuPingId(d)`，优先取 `d.ShuPingId`，为空/0 时兜底从 `PostCategoryList` / `PostCategoryListV2` 的 `Name==="书评"` 项取精确字符串 `JsId`（并同步挂到 `categoryMeta.shuPingId` 与 `qfCircleView`/`qfCircleBookReviewHtmlV132` 取值链）；对齐 `fallbackMode` 分页参数为 `subCategoryId`/`pg`/`pz` 并增加新增条数 `added===0` 停止保护。
+- 隔离保障：基于远端 `1.4.2-beta10`（`9ebafd8`），仅修改外层 `jsLib` 两处函数及 `circle` 1 个懒加载模块，其余 **28 个模块**与 Stable 正式版字节级未动。
+- 校验：Node `vm` 跑通 `qfCircleApiProbe2970 → qfOfficialMapCircleSet → qfCircleView`，联网实测《诡秘之主》（`12284194304381320`）、《宿命之环》（`25717621709972840`）及 `1016572786`（奇数 17 位 ID `15091515905810275`），均精确透传 `shuPingId`（无舍入）、恢复 `topPosts`/`donateMsgs` 渲染，`v1/circle/getcirclepostlistV2` 的 `sortType=8` 两页各 20 条全部 `SubType=5000` 且无重复 ID，`sortType=6/7` 各 20 条；并在 `v1/circle/getcircledetail` 仅含 `PostCategoryList`「书评」项时验证兜底提取成功；未混入书友圈 `filters`。
+- SHA-256 为 9a911ca40e3a20264e80f0e578b04799def17a86d5fc037298c730da55cebebd，1812386 bytes，versionCode 14211。待安卓真机复核。
+
 ## 2027-01-02 · 聚合阅读 1.4.2-beta10 · 起点书友圈动态分类与连续翻页
 
 - 基于 beta9，仅替换 circle 模块，保留其他 28 个模块与正式版。按书生成动态、精华和同人分类，支持展开筛选、子分类、夜间模式与活动过滤提示。
