@@ -218,30 +218,30 @@
       "artifactType": "bookSource",
       "id": "qidian-next-beta",
       "name": "🌈 聚合阅读 · Beta",
-      "summary": "Beta 1.4.3-beta2 参考起点评论页优化 QQ 阅读评论页：中性底色+晴空蓝点缀、笔触下划线与计数、平铺液态玻璃、楼中楼单按钮折叠缓存、内联回复对象、分页与分割线、单图/多图自适应与 0 赞隐藏。",
+      "summary": "Beta 1.4.3-beta3 新增「微信读书主页」（五主页）：免登录榜单/搜索/热门划线、正文替换与登录后官方直读、重绘「墨韵青松」评论页与章评/热评 SVG 入口。",
       "icon": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/assets/juhe-yuedu-icon.svg",
       "channel": "beta",
-      "version": "1.4.3-beta2",
-      "updatedAt": "2027-01-02T14:04:39.455Z",
+      "version": "1.4.3-beta3",
+      "updatedAt": "2027-01-02T16:58:11.269Z",
       "tags": [
         "聚合阅读",
-        "四主页",
-        "QQ段评",
+        "五主页",
+        "微信读书",
         "UI优化",
         "测试版"
       ],
       "changelog": [
-        "参考起点 .qdReader 对齐 QQ 评论页配色与排版：中性灰白/深灰底色+晴空蓝强调色、左对齐笔触下划线与标签计数（#nPara/#nChap）、去除 Row 2 蓝点、15px/16px 字号层次、4px 直角精致徽章与完整 Emoji 字体栈",
-        "液态玻璃（qf-glass）改为与起点一致的平铺无卡片样式：仅吸顶栏、加载更多胶囊与回到顶部圆钮保留玻璃质感（含 @supports 回退）",
-        "重构楼中楼交互与样式：单按钮折叠/展开并缓存已加载回复、去除左侧蓝条和底色框改平铺开放排版、“回复 XX：”移入正文首行内联、支持底部分页“查看更多回复”与“已加载全部回复”分割线",
-        "细节打磨：图片区分单图大图与多图宫格、统一相对时间与 YYYY年M月D日 格式、0 赞隐藏数字、长按诊断/复制与灯箱 #qq-lb 返回键保持不变；其余 32 个模块与正式版 1.4.2 字节级未动"
+        "新增第 34 个懒加载模块 weread_home 与「微信读书主页」（五主页：起点/QQ/七猫/番茄/微信读书）：14 个官方榜单与 21 个图书分类免登录浏览、全局五平台聚合搜索与 wr:ID 直达",
+        "微信读书正文支持与起点/QQ 相同的完整换源替换（优选源/兜底源/全源智能 + 查可用源 + 章节指纹对齐），登录后自动优先尝试官方加密章节直读（AES-CBC + ZipCrypto），失败或付费无权限无缝回退换源",
+        "评论体系全面接入微信读书（本段段评/本章章评/本书书评 + 书评分类排序/标签筛选 + 楼中楼分页），重绘「墨韵青松」平面编辑风评论页与章评/热评 SVG 卡片，支持引用原文块、单/多图自适应、灯箱返回键与未登录公开热门划线降级展示",
+        "账号管理集成微信读书登录面板（微信扫码/游客含腾讯验证码/抓包参数验证/退出），凭证使用 wr_ 前缀独立存储不覆盖其他设置；仅修改 review 分流（+6行），其余 32 个模块与正式版 1.4.2 字节级未动"
       ],
-      "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14302",
-      "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=14302",
-      "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14302",
+      "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14303",
+      "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=14303",
+      "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14303",
       "detailUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/rss/data/details/beta/qidian-next.json",
-      "versionCode": 14302,
-      "sha256": "f9f0c88c3fb35c2921f797aa2b354056d111edd87604a351a15dc0800c639db4",
+      "versionCode": 14303,
+      "sha256": "ef21fb99ff9300e58622466bc9c4db9296905cf92e9dbc1078309ee555e47202",
       "sourcePath": "sources/novel/qidian-next/qidian-next-beta.json",
       "bookSourceUrl": "https://m.qidian.com/?qf_source=qidian_next_8d7"
     }
@@ -251,5 +251,5 @@
     "comic": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/subscription/comic.json",
     "rss": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/subscription/rss.json"
   },
-  "generatedAt": "2027-01-02T14:04:39.455Z"
+  "generatedAt": "2027-01-02T16:58:11.269Z"
 }
