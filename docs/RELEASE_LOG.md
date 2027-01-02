@@ -1,3 +1,9 @@
+## 2027-01-03 · 聚合阅读 1.4.4-beta2 · 修复「账号管理」白屏与动作回传
+- 基于 `1.4.4-beta1`（`451f91d`），仅修改 `weread_home` 与 `loginUrl`，其余 **34 个懒加载模块**及 Stable `1.4.3` 字节级不变。
+- **修复账号管理白屏**：`data:text/html` 页面改用标准 3 参 `startBrowserAwait(pageUrl, title, false)` 并去除 `base64Encode` 换行符，补齐异常 Toast；同步修复 `weread_home` 中 `wrAwaitBrowserHtml` 对 `data:` URL 误传 4 参的问题。
+- **加固动作回传**：状态提示条 `#stBox` 置顶显示；仅当 `cache.putMemory` 写入成功时才自动关闭，否则高亮按钮并提示「请点击右上角 ✓ 确认执行」，杜绝无 `cache` 时自动关闭丢动作。
+- SHA-256 为 218fa4c24064531d919eedbd224247d8a91d2fa6233bbffeed20b5f8403e987b，1656335 bytes，versionCode 14402。待安卓真机复测。
+
 ## 2027-01-03 · 聚合阅读 1.4.4-beta1 · 评论页面高度自定义与账号管理统一整合
 - 基于 `1.4.3-beta5`（`a88f8e6`），仅更新 `weread_home` / `qimao_home` / `fanqie_home` / `ui_panels` / `fallback_stv` 共 5 个模块，其余 **30 个懒加载模块**及 Stable `1.4.3` 字节级不变。
 - **评论页面高度自由自定义**：支持 `40%–100%` 滑块 + 数值输入 + 快捷预设（`60/70/80默认/90/100`），未修改或留空默认 `80%`；同步接入「评论显示」「界面提示」「快捷面板」三处入口与设置概览。
