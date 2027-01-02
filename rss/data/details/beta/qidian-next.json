@@ -1,16 +1,16 @@
 {
   "kind": "source",
   "title": "🌈 聚合阅读 · Beta",
-  "summary": "Beta 1.4.3-beta4 修复微信读书登录（游客登录含腾讯验证码 / 微信扫码 / 抓包校验 / 登录态持久化）：修复 HTTP 499 吞错、startBrowserAwait 自动关闭异常，新增直达登录快捷按钮与账号菜单自动返回。",
+  "summary": "Beta 1.4.3-beta5 新增独立手动 STV 正文替换源（需手动填写密钥，不参与自动轮询）：内置双层持久化密钥设置与测试面板，自动识别拦截「密钥提示」错误页，完整净化正文头部加群/咸鱼/链接/本地版推广广告。",
   "badges": [
     "Beta",
-    "1.4.3-beta4",
-    "微信读书"
+    "1.4.3-beta5",
+    "STV替换源"
   ],
   "sections": [
     {
       "title": "本版更新",
-      "text": "修复 wrHttpGet/wrHttpPost 在 j.post 返回 HTTP 499（errcode=-2041）时被 j.ajax 误判为 status 200 吞掉导致游客登录不弹腾讯验证码的关键 Bug；兼容 3/4 参 MAX 与 2/3 参标准 Legado 签名；修复 startBrowserAwait 自动关闭抛异常阻断读取验证码/扫码结果的 Bug：统一 try/catch 保护 + cache/全局cache/page.body 多重回读，并补齐游客登录与扫码登录后的 store/search 实时校验及全程 Toast 诊断提示；新增双层凭证持久化（source.put(\"qf_wr_auth_v143\") + loginInfo 合并写入，清 QF_CFG40 缓存），退出登录双层同步清理且不破坏其他设置；修复设置概览里微信读书账号状态行未输出的问题；登录页、微信读书发现页与书籍详情页新增免二级跳转的「📱 微信扫码」「👤 微信游客登录」直达按钮；账号菜单新增「✅ 验证登录态」、按钮高亮、状态提示、自动返回与 nested startBrowserAwait 380ms 过渡延时；其余 33 个模块与正式版 1.4.2 字节级未动"
+      "text": "新增第 35 个懒加载模块 fallback_stv，接入独立手动 STV 替换源（书籍变量 40 / 正文设置→兜底源→STV / 查可用源→手动锁定 STV），设为 manualOnly 绝不参与自动轮询；登录页新增「🔑 STV替换源 · 密钥设置」独立面板，支持手动填写 API 密钥（脱敏展示）、双层持久化（source.put + loginInfo 合并写入不破坏其他设置）、可选 STV 搜索域名及一键保存并测试/清空密钥；起点书走官方 bookId/chapterId 直连 STV 接口免搜索；QQ阅读 / 微信读书等非起点书自动通过 STV 搜索与目录匹配（优先 oridata / enckey 原文标题）获取正文；精准识别「密钥提示 / 🔑 密钥未配置」响应，避免把错误页当正文显示；内置 stvCleanAdsV143 正文广告净化器，支持抗空格变形匹配，自动清除加群号、此书源、纯本地版书源、stv会员、咸鱼/闲鱼、m.tb.cn 链接、更新链接、关闭净化提示、段评推广等与正文无关内容，完整保留正文；同步更新设置概览（新增 STV 密钥脱敏状态行）、书籍变量说明与快捷面板；仅新增 fallback_stv 并微调 ui_panels，其余 33 个懒加载模块与正式版 1.4.2 字节级未动"
     },
     {
       "title": "版本状态",
@@ -21,7 +21,7 @@
       "text": "从本订阅页重新导入/更新即可覆盖现有 🌈 聚合阅读 · Beta。"
     }
   ],
-  "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14304",
-  "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=14304",
-  "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14304"
+  "sourceUrl": "https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14305",
+  "backupUrl": "https://cdn.jsdelivr.net/gh/huoguotiankong/source-core-8d7@main/sources/novel/qidian-next/qidian-next-beta.json?v=14305",
+  "importUrl": "legado://import/importonline?src=https://raw.githubusercontent.com/huoguotiankong/source-core-8d7/main/sources/novel/qidian-next/qidian-next-beta.json?v=14305"
 }
