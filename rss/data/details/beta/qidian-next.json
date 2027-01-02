@@ -10,7 +10,7 @@
   "sections": [
     {
       "title": "本版更新",
-      "text": "拆出 runtime_diag / catalog / ui_panels / bookinfo_parse 4 个懒加载模块（29→33），外层常驻 JS 590KB→337KB（-42.9%），启动期顶层 IIFE 41→24；升级 qfModuleUnpackV41 为 8KB ByteArrayOutputStream 缓冲解压（异常回退 Scanner）；移除启动期 QF_MOD85_MANIFEST 遍历 IIFE 改为惰性构建；对全部 JS（排除 qimao_emoji）执行词法安全去注释与行空白压缩，总 JSON 由 1,820,094B 降至 1,558,307B（-14.4%），完整保留 103 枚七猫离线表情与全部功能。"
+      "text": "拆出 runtime_diag / catalog / ui_panels / bookinfo_parse 4 个懒加载模块（29→33），外层常驻 JS 590KB→337KB（-42.9%），启动期顶层 IIFE 41→24；升级 qfModuleUnpackV41 为 8KB ByteArrayOutputStream 缓冲解压（异常回退 Scanner）；移除启动期 QF_MOD85_MANIFEST 遍历 IIFE 改为惰性构建；对全部 JS（排除 qimao_emoji）执行词法安全去注释与行空白压缩，总 JSON 由 1,820,094B 降至 1,558,307B（-14.4%），完整保留 103 枚七猫离线表情与全部功能"
     },
     {
       "title": "版本状态",
